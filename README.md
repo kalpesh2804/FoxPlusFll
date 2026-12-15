@@ -26,71 +26,15 @@ This repository holds the documentation and releases only. The source code is pr
 
 ## Contents
 
-**Start here**
-[Getting started](#getting-started) ·
-[What works automatically](#what-works-automatically) ·
-[Feature overview](#feature-overview)
-
-**Text, screens and reports**
-[Unicode](#unicode-text) ·
-[Message boxes](#message-boxes) ·
-[Reports](#unicode-reports) ·
-[Animated GIFs](#animated-gifs) ·
-[Dialogs and web browser](#file-dialogs-and-web-browser)
-
-**Tables and databases**
-[2–4 GB tables](#tables-from-2-gb-to-4-gb) ·
-[Tables over 4 GB](#tables-over-4-gb) ·
-[Table encryption](#table-encryption) ·
-[Check and repair](#table-check-and-repair) ·
-[SQLite](#sqlite) ·
-[64-bit ODBC](#64-bit-odbc)
-
-**Documents and data formats**
-[Excel and CSV](#excel-and-csv) ·
-[PDF](#pdf) ·
-[JSON](#json) ·
-[XML](#xml) ·
-[ZIP](#zip) ·
-[QR codes and barcodes](#qr-codes-and-barcodes) ·
-[Images](#images)
-
-**Internet**
-[HTTP, JWT and WebSocket](#http-jwt-and-websocket) ·
-[Built-in web server](#built-in-web-server) ·
-[Email](#email) ·
-[FTP and SFTP](#ftp-ftps-and-sftp)
-
-**Security**
-[Hashing](#hashing) ·
-[Encryption](#encryption) ·
-[2FA and password vault](#two-factor-codes-and-password-vault) ·
-[EXE protection](#exe-protection) ·
-[Digital signing](#digital-signing)
-
-**Power tools**
-[Multi-threading](#multi-threading) ·
-[.NET](#net-without-com-registration) ·
-[64-bit memory](#64-bit-memory) ·
-[64-bit controls](#64-bit-windows-controls-in-vfp-forms) ·
-[Large strings](#large-strings) ·
-[Large files](#large-files) ·
-[Regex](#regular-expressions) ·
-[Hash maps](#hash-maps) ·
-[Dates and timers](#dates-time-zones-and-timers) ·
-[Base64 and unique IDs](#base64-and-unique-ids) ·
-[Precise maths](#precise-maths)
-
-**Windows and hardware**
-[Windows tools](#windows-tools) ·
-[Receipt printers and serial ports](#receipt-printers-and-serial-ports) ·
-[Folder watcher](#folder-watcher)
-
-**Reference**
-[Status and setup functions](#status-and-setup-functions) ·
-[Settings](#settings-sys50015092-and-foxp_config) ·
-[Licensing and deployment](#licensing-and-deployment) ·
-[Legal disclaimer](#legal-disclaimer)
+- **Start here:** [Getting started](#getting-started) · [What works automatically](#what-works-automatically) · [Feature overview](#feature-overview)
+- **Text, screens and reports:** [Unicode](#unicode-text) · [Message boxes](#message-boxes) · [Reports](#unicode-reports) · [Animated GIFs](#animated-gifs) · [Dialogs and web browser](#file-dialogs-and-web-browser)
+- **Tables and databases:** [2–4 GB tables](#tables-from-2-gb-to-4-gb) · [Tables over 4 GB](#tables-over-4-gb) · [Table encryption](#table-encryption) · [Check and repair](#table-check-and-repair) · [SQLite](#sqlite) · [64-bit ODBC](#64-bit-odbc)
+- **Documents and data formats:** [Excel and CSV](#excel-and-csv) · [PDF](#pdf) · [JSON](#json) · [XML](#xml) · [ZIP](#zip) · [QR codes and barcodes](#qr-codes-and-barcodes) · [Images](#images)
+- **Internet:** [HTTP, JWT and WebSocket](#http-jwt-and-websocket) · [Built-in web server](#built-in-web-server) · [Email](#email) · [FTP and SFTP](#ftp-ftps-and-sftp)
+- **Security:** [Hashing](#hashing) · [Encryption](#encryption) · [2FA and password vault](#two-factor-codes-and-password-vault) · [EXE protection](#exe-protection) · [Digital signing](#digital-signing)
+- **Power tools:** [Multi-threading](#multi-threading) · [.NET](#net-without-com-registration) · [64-bit memory](#64-bit-memory) · [64-bit controls](#64-bit-windows-controls-in-vfp-forms) · [Large strings](#large-strings) · [Large files](#large-files) · [Regex](#regular-expressions) · [Hash maps](#hash-maps) · [Dates and timers](#dates-time-zones-and-timers) · [Base64 and unique IDs](#base64-and-unique-ids) · [Precise maths](#precise-maths)
+- **Windows and hardware:** [Windows tools](#windows-tools) · [Receipt printers and serial ports](#receipt-printers-and-serial-ports) · [Folder watcher](#folder-watcher)
+- **Reference:** [Status and setup functions](#status-and-setup-functions) · [Settings](#settings-sys50015092-and-foxp_config) · [Licensing and deployment](#licensing-and-deployment) · [Legal disclaimer](#legal-disclaimer)
 
 ---
 
