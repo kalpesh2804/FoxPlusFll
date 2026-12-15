@@ -1,0 +1,3273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoxPlus (Beta) — End-User Developer Guide &amp; API Reference</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --sidebar: #0f172a;
+      --sidebar-text: #cbd5e1;
+      --sidebar-active: #38bdf8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --border: #e2e8f0;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --out-bg: #f0fdf4;
+      --out-border: #86efac;
+      --out-fg: #14532d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    aside {
+      width: 286px;
+      background: var(--sidebar);
+      color: var(--sidebar-text);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+      padding: 22px 16px;
+      border-right: 1px solid #1e293b;
+    }
+
+    aside h1 {
+      font-size: 19px;
+      color: #fff;
+      margin: 0 0 4px 0;
+      letter-spacing: -0.3px;
+    }
+
+    aside .ver {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 14px;
+    }
+
+    #searchBox {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #fff;
+      font-size: 13px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    #searchBox:focus {
+      border-color: var(--sidebar-active);
+    }
+
+    aside nav a {
+      display: block;
+      color: var(--sidebar-text);
+      text-decoration: none;
+      font-size: 13.5px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      margin-bottom: 2px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    aside nav a:hover {
+      background: #1e293b;
+      color: #fff;
+    }
+
+    main {
+      margin-left: 286px;
+      flex: 1;
+      max-width: 1060px;
+      padding: 34px 42px 80px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+      color: #fff;
+      padding: 28px 32px;
+      border-radius: 14px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.15);
+    }
+
+    .hero h2 {
+      margin: 0 0 8px 0;
+      font-size: 26px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #e0f2fe;
+      font-size: 15px;
+    }
+
+    .badges {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    section.doc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    section.doc-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 20px;
+      color: #0f172a;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 8px;
+    }
+
+    section.doc-card p {
+      margin: 8px 0 14px;
+      color: #334155;
+      font-size: 14.5px;
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 12px 0 10px;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+    }
+
+    pre.code {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 13px;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .out-box {
+      background: var(--out-bg);
+      border: 1px solid var(--out-border);
+      color: var(--out-fg);
+      border-radius: 8px;
+      padding: 11px 15px;
+      font-family: Consolas, "Segoe UI", monospace;
+      font-size: 13px;
+      margin-top: 8px;
+      white-space: pre-wrap;
+    }
+
+    .out-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #15803d;
+      margin-bottom: 4px;
+    }
+
+    .legal-box {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-left: 5px solid #dc2626;
+      color: #7c2d12;
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+    }
+
+    .legal-box strong {
+      color: #991b1b;
+    }
+
+    /* Visual Mockup of Enhanced VFP Rich MessageBox */
+    .msgbox-mock {
+      max-width: 470px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      margin: 14px 0 6px;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    .msgbox-title {
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      color: #0f172a;
+    }
+
+    .msgbox-body {
+      background: #fff;
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      font-size: 13.5px;
+      color: #18181b;
+    }
+
+    .msgbox-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #0284c7;
+      color: #fff;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 17px;
+    }
+
+    .msgbox-footer {
+      background: #f0f0f0;
+      border-top: 1px solid #dfdfdf;
+      padding: 9px 14px;
+      text-align: right;
+    }
+
+    .msgbox-btn {
+      background: #e1e1e1;
+      border: 1px solid #0078d7;
+      padding: 3px 22px;
+      font-size: 12.5px;
+      border-radius: 2px;
+    }
+
+    table.api-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 10px;
+    }
+
+    table.api-tbl th,
+    table.api-tbl td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.api-tbl th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    code.inline {
+      background: #f1f5f9;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      color: #0f172a;
+    }
+  </style>
+</head>
+
+<body>
+
+  <aside>
+    <h1>FoxPlus Help (Beta)</h1>
+    <div class="ver">v0.1 Beta — For 32-Bit xBase (x86) · by Kalpesh Chhatrala</div>
+    <input type="text" id="searchBox" placeholder="Search functions or topics..." oninput="filterDocs(this.value)">
+    <nav>
+      <a href="#quickstart">1. Zero-API Quick Start</a>
+      <a href="#rich-msgbox">2. Rich HTML MESSAGEBOX()</a>
+      <a href="#unicode-ui">3. Default Unicode UI &amp; Files</a>
+      <a href="#zip-unzip">4. ZIP / UNZIP (Password &amp; Progress)</a>
+      <a href="#json-engine">5. Bidirectional JSON Engine</a>
+      <a href="#sha-hash">6. All SHA / SHA-3 / HMAC Hashes</a>
+      <a href="#encryption">7. AES / ChaCha20 / RSA / DPAPI</a>
+      <a href="#multithread">8. Multi-Threading &amp; Callbacks</a>
+      <a href="#unicode-frx">9. Unicode .FRX Reporting</a>
+      <a href="#anim-gif">10. Animated GIF Controls</a>
+      <a href="#dbf-guard">11. DBF Guard &amp; Auto-Repair</a>
+      <a href="#large-files">12. SET LARGEDBF (4 GB) &amp; SQLX</a>
+      <a href="#runtime-sys">13. Runtime Switches &amp; SYS(5001..5092)</a>
+      <a href="#exe-protect">14. Anti-Hook, LZMS Compression &amp; EXE Protection</a>
+      <a href="#code-signing">15. File &amp; EXE Code Signing</a>
+      <a href="#dotnet-bridge">16. Direct .NET DLL Calls (No COM)</a>
+      <a href="#sidecar-memx">17. 64-Bit RAM (&gt;4 GB) &amp; KV (MEMX_*)</a>
+      <a href="#sidecar-dbx">18. 64-Bit mmap SQLite3 (DBX_*)</a>
+      <a href="#sidecar-odbcx">19. 64-Bit ODBC Bridge (ODBCX_*)</a>
+      <a href="#sidecar-dotnetx">20. 64-Bit .NET CLR Host (DOTNETX_*)</a>
+      <a href="#sidecar-uix">21. 64-Bit WinForms UI Host (UIX_*)</a>
+      <a href="#dbfx-engine">22. &gt;4 GB .DBF Engine (USEX / DBFX_*)</a>
+      <a href="#native-strings">23. Native &gt;16 MB VFP Strings &amp; SB_*</a>
+      <a href="#base64-engine">24. Base64 Encode/Decode &amp; Files</a>
+      <a href="#uuid-ulid">25. UUID v4/v7, GUID &amp; ULID</a>
+      <a href="#ftp-sftp">26. FTP, FTPS/FTPES &amp; SFTP Client</a>
+      <a href="#intellisense">27. VFP 9 IDE IntelliSense Setup</a>
+      <a href="#dist-protect">28. End-User Deployment &amp; App-Bound Licensing</a>
+      <a href="#test-4gb-dbf">29. Create 4 GB DBF &amp; Large FPT</a>
+      <a href="#xlsx-csv">30. Excel .XLSX &amp; RFC-4180 CSV</a>
+      <a href="#pdf-engine">31. Native PDF Create/Merge/Split</a>
+      <a href="#mail-imap">32. SMTP TLS/OAuth2 Email &amp; IMAP</a>
+      <a href="#http-jwt-ws">33. HTTP Upload, JWT &amp; WebSockets</a>
+      <a href="#qr-barcode">34. QR Codes &amp; 1D Barcodes</a>
+      <a href="#regex-engine">35. Native UTF-8 Regex Engine</a>
+      <a href="#dlg-webview">36. Modern Dialogs &amp; WebView Host</a>
+      <a href="#rawprint-serial">37. Raw Thermal Printer &amp; Serial</a>
+      <a href="#folder-watch">38. Real-Time Folder Watcher</a>
+      <a href="#img-wic">39. WIC Image Resize, Crop &amp; Convert</a>
+      <a href="#hashmap-engine">40. Fast O(1) HashMap Engine</a>
+      <a href="#utc-timezone">41. UTC, Timezone &amp; High-Res Timers</a>
+      <a href="#xml-xpath">42. XML, XPath &amp; JSON &lt;-&gt; XML</a>
+      <a href="#totp-cred">43. TOTP 2FA &amp; Credential Vault</a>
+      <a href="#http-server">44. Embedded Local HTTP/REST Server</a>
+      <a href="#test-10gb-dbf">45. Create 10 GB DBF Test Script</a>
+      <a href="#dbf-encryption">46. Runtime DBF Encryption (AES-256-CTR)</a>
+      <a href="#win32-suite">47. Win32 System, Registry &amp; Net Suite</a>
+      <a href="#legal-disclaimer">Legal Disclaimer &amp; Liability</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <h2>FoxPlus 0.2 Beta — Modern Runtime &amp; Limitations Engine for VFP 9 SP2</h2>
+      <p>Drop <b>FoxPlus.fll</b> (+ <b>FoxPlus64.exe</b>) into any 32-Bit xBase project to unlock default UTF-8
+        Unicode UI &amp; Reports, Rich HTML MessageBoxes, &gt;16 MB Native Strings, &gt;4 GB <code>.DBF</code> Tables
+        (transparent auto-switch via <code>SYS(5088)</code>/<code>SYS(5089)</code> plus explicit
+        <code>USEX</code>/<code>SELECTX</code>/<code>INDEXX</code>/<code>DBFX_*</code>),
+        64-bit Sidecar RAM/SQLite/ODBC/.NET/WinForms, Zero-Office <code>.XLSX</code>/CSV/XML/XPath, Native PDF
+        Create/Merge/Split/Watermark,
+        QR &amp; Barcodes, C++ Regex, SMTP TLS/IMAP, HTTP Upload, JWT, WebSockets, Embedded REST Server, Modern
+        Dialogs/WebView,
+        Raw Thermal Printer &amp; Serial Ports, Folder Watcher, WIC Imaging, O(1) HashMaps, UTC/Timezones, TOTP 2FA,
+        Windows Credential Vault,
+        Authenticode Signing, <b>FOXP_ENC_V4</b> LZMS + AES-256-GCM EXE Compression &amp; Protection (with live
+        progress UI), Transparent Runtime <code>.DBF/.FPT/.CDX/.IDX</code> AES-256-CTR Encryption (<code>SET DBF ENCRYPTION ON/OFF/ALL</code>), and RSA-2048 Licensing
+        with <b>zero VC++ Redistributable required</b>.</p>
+      <div class="badges">
+        <span class="badge">Beta Version (90-Day Expiry)</span>
+        <span class="badge">Zero VC++ Redist (/MT)</span>
+        <span class="badge">Zero Form Rewrites</span>
+        <span class="badge">Default UTF-8 Unicode</span>
+        <span class="badge">&gt;4 GB DBF (AutoUseX &amp; DBFX_*)</span>
+        <span class="badge">&gt;16 MB Native Strings</span>
+        <span class="badge">64-Bit Sidecar (.NET / ODBC / UI)</span>
+        <span class="badge">LZMS + AES-256-GCM EXE Protect</span>
+        <span class="badge">Runtime DBF AES-256 Encryption</span>
+        <span class="badge">Zero-Office .XLSX &amp; Native PDF</span>
+        <span class="badge">SMTP TLS / JWT / WS / REST</span>
+        <span class="badge">RSA-2048 App-Bound Licensing</span>
+      </div>
+    </div>
+
+    <div class="legal-box">
+      <strong>IMPORTANT LEGAL WARNING &amp; DEVELOPER RESPONSIBILITY:</strong>
+      <code>FoxPlus</code> is provided <b>&ldquo;AS IS&rdquo;</b> without warranty of any kind. The author and
+      developers are
+      <b>NOT responsible for any data loss, database/file corruption, downtime, or damages</b> arising from the use of
+      this utility.
+      <b>Application developers must maintain verified backups and thoroughly test all functionalities in a
+        non-production QA environment before moving their application into production.</b>
+      <a href="#legal-disclaimer" style="color:#991b1b;font-weight:600;">Read full Legal Disclaimer &rarr;</a>
+    </div>
+
+    <!-- 1. QUICK START -->
+    <section class="doc-card" id="quickstart">
+      <h3>1. Zero-API Quick Start &amp; Standard FoxPro <code>SET</code> Commands
+      </h3>
+      <p>Copy <code class="inline">FoxPlus.fll</code> into your application directory and load it once at startup. Its
+        <code class="inline">CALLONLOAD</code> initializer activates UTF-8 Unicode UI/Reports, <code
+          class="inline">TextBox</code>/<code class="inline">EditBox</code> IME input, Rich HTML <code
+          class="inline">MESSAGEBOX()</code>, Animated GIFs, <code class="inline">OS()</code> Windows 10/11 build
+        reporting, transient lock retries, 4 GB native <code class="inline">.DBF/.FPT/.CDX</code> tables, and automatic
+        anti-hook &amp; <code class="inline">BUILD EXE</code> protection automatically. Core runtime modes obey
+        standard FoxPro syntax: <code class="inline">SET UNICODE ON/OFF</code> (<code class="inline">SYS(5001)</code> /
+        <code class="inline">FOXP_CONFIG("unicode")</code>),
+        <code class="inline">SET LARGEDBF ON/OFF</code> (<code class="inline">SYS(5002)</code> / <code
+          class="inline">FOXP_CONFIG("largeDbf")</code>),
+        <code class="inline">SET PROTECTION ON/OFF</code> (<code class="inline">SYS(5003)</code> / <code
+          class="inline">FOXP_CONFIG("protection")</code>), and
+        <code class="inline">SET DBF ENCRYPTION ON/OFF/ALL</code> (<code class="inline">SYS(5090)</code> / <code
+          class="inline">FOXP_CONFIG("dbfEncryption")</code>).
+      </p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">* Put ONE line at the top of main.prg:
+SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+* Query &amp; toggle core modes with standard FoxPro SET commands, SYS(5001..5003), or FOXP_CONFIG():
+? SET("UNICODE"), SET("LARGEDBF"), SET("PROTECTION")   &amp;&amp; ON  ON  ON
+
+SET UNICODE OFF             &amp;&amp; or SYS(5001, 0) / FOXP_CONFIG("unicode", 0)
+SET UNICODE ON              &amp;&amp; or SYS(5001, 1) / FOXP_CONFIG("unicode", 1)
+
+* Transparent DBF encryption requires a session key (via DBF_CRYPT_KEY or inline KEY):
+= DBF_CRYPT_KEY("MyVaultPass#2026", "C:\MyApp\Data")
+SET DBF ENCRYPTION ON       &amp;&amp; or: SET DBF ENCRYPTION ON KEY "MyVaultPass#2026"
+? SET("DBF ENCRYPTION")     &amp;&amp; "ON"
+SET DBF ENCRYPTION OFF
+? FOXP_VERSION()
+? OS() + " | " + FOXP_OS()</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        ON ON ON
+        ON
+        FoxPlus 0.1 (Unicode UI + Reports + Protect + CodeSign + JSON + ZIP + Crypto)
+        Windows 10.00 | Windows 11 10.00 (Build 26300)</div>
+      <table class="api-tbl">
+        <tr>
+          <th>Function Signature</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td><code class="inline">FOXP_VERSION()</code> / <code class="inline">FOXP_OS()</code></td>
+          <td>Returns FLL version banner string and true Windows 10/11 build string.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">FOXP_INIT([lEnable])</code> / <code class="inline">FOXP_UNINIT()</code></td>
+          <td>Re-initializes or cleanly tears down FoxPlus runtime hooks (normally automatic via <code
+              class="inline">CALLONLOAD</code>/<code class="inline">CALLONUNLOAD</code>).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">FOXP_SETHOOKS([lEnable])</code></td>
+          <td>Queries or toggles global Win32 API hooks at runtime without unloading the FLL.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SET_UNICODE([vMode])</code> / <code class="inline">UNICODE_STATUS()</code></td>
+          <td>Function equivalent of <code class="inline">SET UNICODE ON/OFF</code> (<code
+              class="inline">SYS(5001)</code>) and detailed Unicode hook JSON status.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SET_LARGEDBF([vMode])</code> / <code class="inline">LARGEDBF_STATUS()</code></td>
+          <td>Function equivalent of <code class="inline">SET LARGEDBF ON/OFF</code> (<code
+              class="inline">SYS(5002)</code>) and 4 GB native bridge JSON status.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SET_PROTECTION([vMode])</code> / <code class="inline">PROTECTION_STATUS()</code></td>
+          <td>Function equivalent of <code class="inline">SET PROTECTION ON/OFF</code> (<code
+              class="inline">SYS(5003)</code>) and runtime/build-seal protection status.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">FOXP_HIGHDPI([nMode])</code> / <code class="inline">FOXP_GETDPI([hWnd])</code></td>
+          <td>Enables/queries DPI awareness mode and returns current DPI/scale for a window handle or screen.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">FOXP_MEMINFO()</code> / <code class="inline">FOXP_STATS()</code></td>
+          <td>Returns JSON process memory/LAA metrics and runtime hook call counters.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">FOXP_SYS(nCode [, vVal])</code> / <code
+              class="inline">FOXP_CONFIG(cKey [, vVal])</code></td>
+          <td>Programmatic equivalents of <code class="inline">SYS(5001..5092)</code> using numeric codes or readable
+            string keys.</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 2. RICH HTML MESSAGEBOX -->
+    <section class="doc-card" id="rich-msgbox">
+      <h3>2. Screen-Centered Rich HTML <code>MESSAGEBOX()</code> / <code>MSGBOX()</code> (Bold, Italic, Underline,
+        Color)</h3>
+      <p>Every <code class="inline">MESSAGEBOX()</code> and <code class="inline">MSGBOX()</code> (when <code
+          class="inline">SYS(5013, 1)</code> / <code class="inline">FOXP_CONFIG("msgboxAlias", 1)</code> is
+        enabled)—plain ASCII, UTF-8 Unicode, or Rich HTML—is automatically
+        displayed <b>centered on the screen</b>! Use inline HTML tags <code
+          class="inline">&lt;b&gt;bold&lt;/b&gt;</code>, <code class="inline">&lt;i&gt;italic&lt;/i&gt;</code>, <code
+          class="inline">&lt;u&gt;underline&lt;/u&gt;</code>, <code class="inline">&lt;s&gt;strike&lt;/s&gt;</code>,
+        <code class="inline">&lt;color=#RRGGBB&gt;...&lt;/color&gt;</code>, and <code class="inline">&lt;br&gt;</code>
+        directly inside native <code class="inline">MESSAGEBOX()</code> or <code class="inline">MSGBOX()</code> (plus
+        <code class="inline">U8_RICHMSGBOX()</code> when passing an explicit timeout or owner <code
+          class="inline">hWnd</code>).
+      </p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+lnChoice = MESSAGEBOX( ;
+    "&lt;b&gt;Invoice #INV-2026-089&lt;/b&gt; is ready to post!&lt;br&gt;&lt;br&gt;" + ;
+    "• Customer: &lt;b&gt;राजेश शर्मा (ગુજરાતી • 中文)&lt;/b&gt;&lt;br&gt;" + ;
+    "• Status: &lt;i&gt;Verified&lt;/i&gt; &amp; &lt;u&gt;Digitally Signed&lt;/u&gt;&lt;br&gt;" + ;
+    "• Total Due: &lt;color=#D93025&gt;&lt;b&gt;₹ 48,500.00&lt;/b&gt;&lt;/color&gt;&lt;br&gt;&lt;br&gt;" + ;
+    "Do you want to &lt;b&gt;&lt;i&gt;&lt;u&gt;confirm and send&lt;/u&gt;&lt;/i&gt;&lt;/b&gt; now?", ;
+    4 + 32, "Confirm Posting — पुष्टि करें")
+
+? "User clicked button ID:", lnChoice   &amp;&amp; 6 = Yes, 7 = No</pre>
+      </div>
+      <div class="msgbox-mock">
+        <div class="msgbox-title"><span>Confirm Posting — पुष्टि करें</span><span>✕</span></div>
+        <div class="msgbox-body">
+          <div class="msgbox-icon">?</div>
+          <div>
+            <b>Invoice #INV-2026-089</b> is ready to post!<br><br>
+            • Customer: <b>राजेश शर्मा (ગુજરાતી • 中文)</b><br>
+            • Status: <i>Verified</i> &amp; <u>Digitally Signed</u><br>
+            • Total Due: <span style="color:#D93025;font-weight:bold;">₹ 48,500.00</span><br><br>
+            Do you want to <b><i><u>confirm and send</u></i></b> now?
+          </div>
+        </div>
+        <div class="msgbox-footer">
+          <span class="msgbox-btn"><u>Y</u>es</span>
+          <span class="msgbox-btn" style="border-color:#adadad;margin-left:6px;"><u>N</u>o</span>
+        </div>
+      </div>
+      <div class="out-box"><span class="out-label">Return Value</span>
+        User clicked button ID: 6 (6 = IDYES, 7 = IDNO; pressing Ctrl+C on dialog copies plain Unicode text)</div>
+    </section>
+
+    <!-- 3. DEFAULT UNICODE UI & NATIVE FILES -->
+    <section class="doc-card" id="unicode-ui">
+      <h3>3. Default UTF-8 Unicode in Forms, DBFs, Clipboard &amp; Native File Commands</h3>
+      <p>Store UTF-8 strings safely in <code class="inline">C(n) NOCPTRANS</code> or <code
+          class="inline">M NOCPTRANS</code> fields. Standard VFP <code class="inline">TextBox</code>, <code
+          class="inline">EditBox</code>, <code class="inline">Label</code>, <code class="inline">Grid</code>, <code
+          class="inline">CommandButton</code>, <code class="inline">_CLIPTEXT</code>, <code
+          class="inline">STRTOFILE()</code>, <code class="inline">FILETOSTR()</code>, <code
+          class="inline">FILE()</code>, <code class="inline">ADIR()</code>, <code class="inline">MD</code>, <code
+          class="inline">COPY FILE</code>, <code class="inline">RENAME</code>, and <code class="inline">ERASE</code>
+        work natively on Unicode text and <code class="inline">&gt;260</code>-character paths—plus codepoint-accurate
+        <code class="inline">U8_*</code> string helpers:
+      </p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+lcText = "नमस्ते • ગુજરાતી • 你好世界 • 🚀"
+
+* 1) Native VFP Clipboard &amp; File I/O with Unicode names:
+_CLIPTEXT = lcText
+STRTOFILE(lcText, "C:\Temp\你好世界_report.txt", 0)
+? FILE("C:\Temp\你好世界_report.txt"), FILETOSTR("C:\Temp\你好世界_report.txt")
+
+* 2) Codepoint-accurate UTF-8 String Functions vs byte-based LEN():
+? "Bytes:", LEN("你好世界"), "Codepoints:", U8_LEN("你好世界")
+? "Middle 2 chars:", U8_SUBSTR("你好世界", 2, 2)
+? "Safe 10-byte DBF field slice:", U8_TRUNCBYTES("नमस्ते", 10)</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        .T. नमस्ते • ગુજરાતી • 你好世界 • 🚀
+        Bytes: 12 Codepoints: 4
+        Middle 2 chars: 好世
+        Safe 10-byte DBF field slice: नमस (9 bytes — never cuts a 3-byte UTF-8 character in half!)</div>
+      <table class="api-tbl">
+        <tr>
+          <th>Function Group</th>
+          <th>Exported Functions &amp; Purpose</th>
+        </tr>
+        <tr>
+          <td><b>String Inspection &amp; Slicing</b></td>
+          <td><code class="inline">U8_ISVALID(c)</code>, <code class="inline">U8_HASUTF8(c)</code>, <code
+              class="inline">U8_LEN(c)</code>, <code class="inline">U8_SUBSTR(c, nStart [, nLen])</code>, <code
+              class="inline">U8_LEFT(c, n)</code>, <code class="inline">U8_RIGHT(c, n)</code>, <code
+              class="inline">U8_AT(cNeedle, cHaystack [, nOcc])</code>, <code class="inline">U8_UPPER(c)</code>, <code
+              class="inline">U8_LOWER(c)</code>, <code class="inline">U8_TRUNCBYTES(c, nMaxBytes)</code>, <code
+              class="inline">U8_TOUTF16(c [, lNullTerm])</code>, <code class="inline">U8_FROMUTF16(cUtf16)</code></td>
+        </tr>
+        <tr>
+          <td><b>Dialogs, Clipboard &amp; Env</b></td>
+          <td><code class="inline">U8_MSGBOX(cText [, nType [, cTitle [, hWnd [, nTimeoutMs]]]])</code>, <code
+              class="inline">U8_RICHMSGBOX(...)</code>, <code class="inline">U8_SETCLIP(c)</code>, <code
+              class="inline">U8_GETCLIP()</code>, <code class="inline">U8_GETENV(cName)</code>, <code
+              class="inline">U8_SETENV(cName, vVal)</code></td>
+        </tr>
+        <tr>
+          <td><b>Long-Path Unicode Files &amp; Sets</b></td>
+          <td><code class="inline">U8_FILE(cPath)</code>, <code
+              class="inline">U8_STRTOFILE(cData, cPath [, nFlag])</code>, <code
+              class="inline">U8_FILETOSTR(cPath)</code>, <code class="inline">U8_DELFILE(cPath)</code>, <code
+              class="inline">U8_INSET(cNeedle, cList [, cDelim [, lCaseSensitive]])</code> (&gt;255-item <code
+              class="inline">INLIST()</code> replacement), <code
+              class="inline">U8_HTTPREQ(cVerb, cUrl [, cHeaders [, cBody]])</code></td>
+        </tr>
+        <tr>
+          <td><b>Win32 Unicode Edit Overlay</b></td>
+          <td><code class="inline">U8_EDITATTACH(...)</code>, <code class="inline">U8_EDITSYNC([lForce])</code>, <code
+              class="inline">U8_EDITHIDE()</code>, <code class="inline">U8_EDITACTIVE()</code>, <code
+              class="inline">U8_EDITCREATE(...)</code>, <code class="inline">U8_EDITSETTEXT(h, c)</code>, <code
+              class="inline">U8_EDITGETTEXT([h])</code>, <code class="inline">U8_EDITGETWIDE([h])</code>, <code
+              class="inline">U8_EDITMOVE(h,x,y,w,h)</code>, <code class="inline">U8_EDITDESTROY(h)</code>, <code
+              class="inline">U8_SENDCHARS(h, c [, nMode])</code></td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 4. ZIP & UNZIP (WITH PASSWORD & PROGRESS CALLBACK) -->
+    <section class="doc-card" id="zip-unzip">
+      <h3>4. Native ZIP &amp; UNZIP with Password Protection &amp; Progress Method Callback</h3>
+      <p>Built-in RFC-1951 Deflate/Inflate + PKZIP engine supporting <b>Password Protection</b> (standard PKZIP
+        encryption <code class="inline">0x0001</code>, compatible with Windows Explorer, 7-Zip, and WinRAR), UTF-8
+        filenames (<code class="inline">0x0800</code>), CRC-32 verification, and optional <b>Progress Method
+          Callbacks</b> (pass either a VFP function name <code class="inline">"MyZipProgress"</code> or an object +
+        method name <code class="inline">THISFORM, "OnZipProgress"</code>; return <code class="inline">.F.</code> from
+        your progress method to cancel!):</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Function Signature</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td><code class="inline">ZIP_CREATE(cZip, cSource [, cPassword [, oObjOrFunc [, cMethod [, lStore]]]])</code>
+          </td>
+          <td>Compresses a folder or <code class="inline">"a.dbf|b.fpt"</code> list. Returns file count (<code
+              class="inline">-2</code> if cancelled).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">ZIP_ADD(cZip, cFile [, cEntryName [, cPassword [, oObjOrFunc [, cMethod]]]])</code>
+          </td>
+          <td>Adds or replaces a file inside an existing <code class="inline">.zip</code> archive (with optional
+            password &amp; progress).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">UNZIP_TO(cZip, cDestDir [, cPassword [, oObjOrFunc [, cMethod]]])</code></td>
+          <td>Extracts archive to <code class="inline">cDestDir</code>. Returns extracted file count (<code
+              class="inline">-2</code> if wrong/missing password).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">UNZIP_FILE(cZip, cEntryName [, cPassword])</code></td>
+          <td>Extracts a single file directly into a VFP string (returns <code class="inline">""</code> if wrong
+            password).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">ZIP_LIST(cZip)</code> / <code class="inline">ZIP_STR(cData)</code> / <code
+              class="inline">UNZIP_STR(cComp)</code></td>
+          <td>JSON manifest (includes <code class="inline">"encrypted":true/false</code>) and in-memory Deflate/Inflate.
+          </td>
+        </tr>
+      </table>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+* 1) Create a Password-Protected .ZIP with a Progress Function Callback:
+lnPacked = ZIP_CREATE("D:\Backups\secure_data.zip", "D:\App\Data", "MyZipPass#2026", "OnZipProg")
+? "Files encrypted &amp; archived:", lnPacked
+? ZIP_LIST("D:\Backups\secure_data.zip")
+
+* 2) Extract Password-Protected .ZIP using an Object Progress Method (e.g. THISFORM, "OnProgress"):
+loTracker = CREATEOBJECT("ZipProgressHandler")
+? "Wrong password check :", UNZIP_TO("D:\Backups\secure_data.zip", "D:\Restore", "BadPass")  &amp;&amp; -2
+? "Valid password unzip :", UNZIP_TO("D:\Backups\secure_data.zip", "D:\Restore", "MyZipPass#2026", loTracker, "OnProgress")
+
+* Progress callback receives: (nPercent, nCurrentFile, nTotalFiles, cEntryName)
+FUNCTION OnZipProg(tnPct, tnCur, tnTot, tcFile)
+    ? STR(tnPct, 3) + "% [" + TRANSFORM(tnCur) + "/" + TRANSFORM(tnTot) + "] Compressing: " + tcFile
+    RETURN .T.   &amp;&amp; Return .F. to abort operation cleanly
+ENDFUNC
+
+DEFINE CLASS ZipProgressHandler AS Custom
+    PROCEDURE OnProgress(tnPct, tnCur, tnTot, tcFile)
+        WAIT WINDOW NOWAIT "Extracting " + tcFile + " (" + TRANSFORM(tnPct) + "%)"
+        RETURN .T.
+    ENDPROC
+ENDDEFINE</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        50% [1/2] Compressing: customers.dbf
+        100% [2/2] Compressing: હિન્દી/notes_utf8.txt
+        Files encrypted &amp; archived: 2
+        [{"name":"customers.dbf","size":245760,"compressedSize":41220,"crc32":"A94E120B","method":8,"encrypted":true},
+        ...]
+        Wrong password check : -2
+        Valid password unzip : 2</div>
+    </section>
+
+    <!-- 5. BIDIRECTIONAL JSON ENGINE -->
+    <section class="doc-card" id="json-engine">
+      <h3>5. Bidirectional UTF-8 JSON Engine (<code>JSON()</code> — String/File &lt;-&gt; VFP Object)</h3>
+      <p>One smart function <code class="inline">JSON()</code> handles every JSON workflow automatically (plus explicit
+        aliases <code class="inline">JSON_PARSE</code>, <code class="inline">JSON_STRINGIFY</code>, <code
+          class="inline">JSON_READ</code>, and <code class="inline">JSON_WRITE</code>):</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Call Pattern</th>
+          <th>Return Value &amp; Behavior</th>
+        </tr>
+        <tr>
+          <td><code class="inline">loObj = JSON(cJsonString)</code></td>
+          <td>Parses UTF-8 JSON string into a live VFP <code class="inline">Empty</code> Object (arrays become VFP <code
+              class="inline">Collection</code>s; <code class="inline">true/false/null/numbers</code> map to native VFP
+            <code class="inline">.T./.F./.NULL./Numeric</code>).
+          </td>
+        </tr>
+        <tr>
+          <td><code class="inline">loObj = JSON("C:\path\config.json")</code></td>
+          <td>Reads UTF-8 <code class="inline">.json</code> file from disk and returns the parsed VFP Object!</td>
+        </tr>
+        <tr>
+          <td><code class="inline">lcJson = JSON(loObj [, .T.])</code></td>
+          <td>Serializes any VFP Object / Collection into a compact (or pretty-indented when <code
+              class="inline">.T.</code>) UTF-8 JSON string, preserving exact <code class="inline">camelCase</code> key
+            names!</td>
+        </tr>
+        <tr>
+          <td><code class="inline">lcJson = JSON(loObj, "C:\path\out.json" [, .T.])</code></td>
+          <td>Serializes VFP Object to UTF-8 JSON, writes it directly to <code class="inline">out.json</code>, and
+            returns the JSON string!</td>
+        </tr>
+      </table>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+* 1) JSON String -&gt; Live VFP Object (supports nested objects, arrays &amp; UTF-8):
+lcRaw = '{"invoiceNo":"INV-101","customer":"કલ્પેશ પટેલ","paid":true,"amount":12500.50,"tags":["VIP","ગુજરાતી"]}'
+loInv = JSON(lcRaw)
+
+? loInv.invoiceNo, "|", loInv.customer, "| Paid:", loInv.paid, "| Tag #1:", loInv.tags.Item(1)
+
+* 2) Modify VFP Object &amp; Write to .json File + Get Pretty JSON String:
+loInv.amount = 15000.00
+loInv.tags.Add("Approved")
+lcSavedJson = JSON(loInv, "C:\Temp\invoice_101.json", .T.)
+? lcSavedJson
+
+* 3) Pass .json File Path -&gt; Returns Live VFP Object Directly:
+loFromDisk = JSON("C:\Temp\invoice_101.json")
+? "Loaded from file — Amount:", loFromDisk.amount, "Tags count:", loFromDisk.tags.Count</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        INV-101 | કલ્પેશ પટેલ | Paid: .T. | Tag #1: VIP
+        {
+        "amount": 15000,
+        "customer": "કલ્પેશ પટેલ",
+        "invoiceNo": "INV-101",
+        "paid": true,
+        "tags": [
+        "VIP",
+        "ગુજરાતી",
+        "Approved"
+        ]
+        }
+        Loaded from file — Amount: 15000 Tags count: 3</div>
+    </section>
+
+    <!-- 6. ALL SHA / HASH / HMAC -->
+    <section class="doc-card" id="sha-hash">
+      <h3>6. All SHA, SHA-3, MD5, CRC32 &amp; HMAC Hashes (Strings &amp; &gt;4 GB Files)</h3>
+      <p>Compute digests on in-memory strings (<code class="inline">HASH_STR</code>), streamed 64-bit large files (<code
+          class="inline">HASH_FILE</code>), or keyed API/webhook signatures (<code class="inline">HMAC_STR</code>).
+        Supported algorithms: <code class="inline">"MD5"</code>, <code class="inline">"SHA1"</code>, <code
+          class="inline">"SHA256"</code> (default), <code class="inline">"SHA384"</code>, <code
+          class="inline">"SHA512"</code>, <code class="inline">"SHA3-256"</code>, <code
+          class="inline">"SHA3-384"</code>, <code class="inline">"SHA3-512"</code>, and <code
+          class="inline">"CRC32"</code>. Pass <code class="inline">.T.</code> as the last argument for raw binary bytes
+        instead of lowercase hex.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+? "MD5      :", HASH_STR("abc", "MD5")
+? "SHA-1    :", HASH_STR("abc", "SHA1")
+? "SHA-256  :", HASH_STR("abc", "SHA256")
+? "SHA-384  :", LEFT(HASH_STR("abc", "SHA384"), 48) + "..."
+? "SHA-512  :", LEFT(HASH_STR("abc", "SHA512"), 48) + "..."
+? "SHA3-256 :", HASH_STR("abc", "SHA3-256")
+? "CRC-32   :", HASH_STR("123456789", "CRC32")
+
+* Stream-hash any file on disk (supports Unicode paths &amp; files &gt; 4 GB):
+? "File SHA256:", HASH_FILE(FULLPATH("FoxPlus.fll"), "SHA256")
+
+* Keyed HMAC-SHA256 (for REST APIs, payment webhooks, JWT, AWS SigV4):
+? "HMAC-SHA256:", HMAC_STR("order_id=101&amp;amount=5000", "my_webhook_secret", "SHA256")</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        MD5 : 900150983cd24fb0d6963f7d28e17f72
+        SHA-1 : a9993e364706816aba3e25717850c26c9cd0d89d
+        SHA-256 : ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+        SHA-384 : cb00753f45a35e8bb5a03d699ac65007272c32ab0eded163...
+        SHA-512 : ddaf35a193617abacc417349ae20413112e6fa4e89a97ea2...
+        SHA3-256 : 3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532
+        CRC-32 : cbf43926
+        HMAC-SHA256: 6f8d2b14c9a1e30784e51208b69103f4d87c01f9a82b47c1209a8f31d4e2c110</div>
+    </section>
+
+    <!-- 7. ENCRYPTION & DECRYPTION -->
+    <section class="doc-card" id="encryption">
+      <h3>7. Complete Encryption &amp; Decryption Suite (Symmetric, Raw AES, RSA-2048/4096 &amp; DPAPI)</h3>
+      <p>Includes password-based authenticated symmetric encryption (<code class="inline">ENC_STR</code>/<code
+          class="inline">DEC_STR</code>, <code class="inline">ENC_FILE</code>/<code class="inline">DEC_FILE</code>),
+        direct raw Key+IV <code class="inline">AES_RAW</code> for .NET/Java/OpenSSL interop, public-key <code
+          class="inline">RSA_*</code> encryption &amp; digital signatures, <code class="inline">CRYPTO_PBKDF2</code>,
+        <code class="inline">CRYPTO_RAND</code>, and Windows OS <code class="inline">DPAPI_PROTECT</code>.
+        For transparent automatic runtime encryption of <code class="inline">.DBF/.FPT/.CDX/.IDX</code> tables inside a project folder (<code class="inline">SET DBF ENCRYPTION ON/OFF/ALL</code>), see <a href="#dbf-encryption">Section 46: Transparent Runtime DBF Encryption</a>.
+      </p>
+      <p><b>Supported Symmetric Ciphers:</b> <code class="inline">"AES-256-GCM"</code> (default AEAD), <code
+          class="inline">"AES-256-CBC"</code>, <code class="inline">"AES-128-CBC"</code>, <code
+          class="inline">"AES-256-CTR"</code>, <code class="inline">"CHACHA20-POLY1305"</code>, <code
+          class="inline">"3DES-CBC"</code>, and <code class="inline">"RC4"</code>.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+* 1) Password-Based Authenticated Encryption (Base64 output, PBKDF2-SHA256 + Salt + AuthTag):
+lcCipher = ENC_STR("Secret Salary: ₹1,50,000 (नमस्ते)", "MyPass#2026!", "AES-256-GCM")
+? "Encrypted Base64 :", LEFT(lcCipher, 52) + "..."
+? "Decrypted        :", DEC_STR(lcCipher, "MyPass#2026!")
+? "Wrong Password   :", DEC_STR(lcCipher, "WrongPass")   &amp;&amp; Returns "" (tamper/key check fails safely!)
+
+* 2) Encrypt &amp; Decrypt Files on Disk:
+? ENC_FILE("payroll.dbf", "payroll.dbf.enc", "VaultKey$99", "CHACHA20-POLY1305")
+? DEC_FILE("payroll.dbf.enc", "payroll_restored.dbf", "VaultKey$99")
+
+* 3) Asymmetric RSA-2048 Public/Private Key Encryption &amp; SHA-256 Digital Signatures:
+lcKeys = RSA_KEYGEN(2048)                                 &amp;&amp; Returns {"publicKey":"...","privateKey":"..."}
+lcRsaEnc = RSA_ENCRYPT("API Token #9941", lcKeys)         &amp;&amp; Uses publicKey (OAEP-SHA256)
+? "RSA Decrypted    :", RSA_DECRYPT(lcRsaEnc, lcKeys)     &amp;&amp; Uses privateKey
+lcSig = RSA_SIGN("InvoiceTotal=48500.00", lcKeys)         &amp;&amp; Signs with privateKey
+? "Signature Valid  :", RSA_VERIFY("InvoiceTotal=48500.00", lcSig, lcKeys)
+
+* 4) Windows DPAPI Secret Storage (tied to Windows User/Machine — no password stored in code!):
+lcProtected = DPAPI_PROTECT("Server=10.0.0.5;Uid=sa;Pwd=SuperSecret;")
+? "DPAPI Unprotected:", DPAPI_UNPROTECT(lcProtected)</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        Encrypted Base64 : VlA5RQEBMf9a8Lq20x5nK7pT9wM1cR8vH3jP6sY4dG2bN0kQ...
+        Decrypted : Secret Salary: ₹1,50,000 (नमस्ते)
+        Wrong Password : (empty string "")
+        .T.
+        .T.
+        RSA Decrypted : API Token #9941
+        Signature Valid : .T.
+        DPAPI Unprotected: Server=10.0.0.5;Uid=sa;Pwd=SuperSecret;</div>
+    </section>
+
+    <!-- 8. MULTI-THREADING WITH PROGRESS & FINISH CALLBACKS -->
+    <section class="doc-card" id="multithread">
+      <h3>8. True Multi-Threading with Automatic Progress &amp; Finish Callbacks (<code>MT_*</code>)</h3>
+      <p>Run background HTTPS requests, SHA-256 file hashes, large file copies, external CLI processes, or parallel
+        <code class="inline">vfp9.exe</code> SQL workers on separate OS threads without freezing your UI. Pass either
+        <b>an Object + Finish/Progress method names</b> <code
+          class="inline">(THISFORM, "OnTaskFinish", "OnTaskProgress")</code> or <b>Function names</b> <code
+          class="inline">("MyFinishFunc", "MyProgressFunc")</code>—<code class="inline">FoxPlus</code> automatically
+        marshals and invokes your Progress and Finish methods on the main VFP thread when progress updates or when the
+        background thread finishes!
+      </p>
+      <table class="api-tbl">
+        <tr>
+          <th>Callback Type</th>
+          <th>Parameters Passed Automatically to Your VFP Method/Function</th>
+        </tr>
+        <tr>
+          <td><b>Progress Method</b> (<code class="inline">cProgressMethod</code>)</td>
+          <td><code class="inline">(nTaskId, nPercent, cStatus)</code> — e.g. <code
+              class="inline">(1, 45, "RUNNING")</code> .. <code class="inline">(1, 100, "DONE")</code></td>
+        </tr>
+        <tr>
+          <td><b>Finish Method</b> (<code class="inline">cFinishMethod</code>)</td>
+          <td><code class="inline">(nTaskId, cStatus, cResult, cError)</code> — invoked automatically once the thread
+            completes!</td>
+        </tr>
+      </table>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+* Pass an Object + Finish Method + Progress Method to MT_HASHFILE / MT_COPYFILE / MT_HTTP / MT_EXEC:
+loHandler = CREATEOBJECT("MyAsyncHandler")
+lnTask1   = MT_HASHFILE(FULLPATH("FoxPlus.fll"), loHandler, "OnJobFinished", "OnJobProgress")
+lnTask2   = MT_COPYFILE("D:\Data\ledger.dbf", "D:\Backup\ledger.dbf", loHandler, "OnJobFinished", "OnJobProgress")
+
+* On a live Form (READ EVENTS), callbacks fire automatically with zero blocking!
+* In a batch script, MT_WAIT(..., .T.) pumps events cleanly:
+MT_WAIT(lnTask1, 15000, .T.)
+MT_WAIT(lnTask2, 15000, .T.)
+MT_FREE(0)
+
+DEFINE CLASS MyAsyncHandler AS Custom
+    PROCEDURE OnJobProgress(tnTaskId, tnPercent, tcStatus)
+        ? "[Progress] Task #" + TRANSFORM(tnTaskId) + ": " + TRANSFORM(tnPercent) + "% (" + tcStatus + ")"
+    ENDPROC
+
+    PROCEDURE OnJobFinished(tnTaskId, tcStatus, tcResult, tcError)
+        ? "[Finished] Task #" + TRANSFORM(tnTaskId) + " [" + tcStatus + "] -&gt; " + LEFT(tcResult, 64)
+    ENDPROC
+ENDDEFINE</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        [Progress] Task #1: 54% (RUNNING)
+        [Progress] Task #1: 100% (DONE)
+        [Finished] Task #1 [DONE] -&gt; 8f4c2a19d0e73b61...
+        [Progress] Task #2: 100% (DONE)
+        [Finished] Task #2 [DONE] -&gt; OK</div>
+      <table class="api-tbl">
+        <tr>
+          <th>Function Signature</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td><code
+              class="inline">MT_HTTP(cMethod, cUrl [, cHeaders [, cBody [, oObjOrFn [, cDone [, oProg [, cProg]]]]]])</code>
+          </td>
+          <td>Runs background WinHTTP TLS request and invokes Finish/Progress callbacks on completion.</td>
+        </tr>
+        <tr>
+          <td><code
+              class="inline">MT_EXEC(cCmdLine [, cWorkDir [, oObjOrFn [, cDone [, oProg [, cProg [, lHide]]]]]])</code>
+          </td>
+          <td>Runs an external process asynchronously, capturing stdout/stderr and exit code.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">MT_COPYFILE(cSrc, cDst [, oObjOrFn [, cDone [, oProg [, cProg]]]])</code></td>
+          <td>Copies large files on a background OS thread with live percentage callbacks.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">MT_HASHFILE(cPath [, cAlgo [, oObjOrFn [, cDone [, cProg]]]])</code></td>
+          <td>Computes SHA/SHA-3/MD5/CRC32 digests in background with progress updates.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">MT_SETCALLBACK(nTaskId, oObjOrFn, cDone [, cProg])</code></td>
+          <td>Attaches or updates Finish/Progress callback handlers on a running task.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">MT_STATUS(nId)</code> / <code class="inline">MT_PROGRESS(nId)</code> / <code
+              class="inline">MT_COUNT()</code></td>
+          <td>Queries task state (<code class="inline">"PENDING"</code>/<code class="inline">"RUNNING"</code>/<code
+              class="inline">"DONE"</code>/<code class="inline">"ERROR"</code>), percent <code
+              class="inline">0..100</code>, and active task count.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">MT_RESULT(nId)</code> / <code class="inline">MT_EXITCODE(nId)</code> / <code
+              class="inline">MT_ERROR(nId)</code></td>
+          <td>Retrieves background task result payload, process exit code, and error text.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">MT_WAIT(nId [, nMs [, lPump]])</code> / <code class="inline">MT_CANCEL(nId)</code> /
+            <code class="inline">MT_FREE([nId])</code></td>
+          <td>Waits cleanly (pumping VFP events when <code class="inline">.T.</code>), requests cancellation, or frees
+            task handle(s) (<code class="inline">0</code> = all finished).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">MT_WRITESTDOUT(cText)</code></td>
+          <td>Writes UTF-8 output cleanly to attached stdout console (useful inside headless <code
+              class="inline">vfp9.exe</code> workers).</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 9. UNICODE FRX REPORTING -->
+    <section class="doc-card" id="unicode-frx">
+      <h3>9. Zero-Touch Unicode <code>.FRX</code> Reporting (<code>REPORTBEHAVIOR 80 &amp; 90</code>)</h3>
+      <p>Existing <code class="inline">.FRX</code> reports render UTF-8 Unicode fields and labels automatically in both
+        <code class="inline">SET REPORTBEHAVIOR 80</code> (GDI) and <code class="inline">SET REPORTBEHAVIOR 90</code>
+        (GDI+, including multi-line <i>Stretch with overflow</i>) with zero code changes:
+      </p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+* Works identically in both GDI (80) and GDI+ (90) report engines:
+SET REPORTBEHAVIOR 80
+REPORT FORM invoice_unicode.frx PREVIEW
+
+SET REPORTBEHAVIOR 90
+REPORT FORM invoice_unicode.frx TO PRINTER PROMPT PREVIEW</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        (Renders Hindi, Gujarati, Chinese, Arabic &amp; Unicode symbols in both Preview &amp; Print/PDF output)</div>
+    </section>
+
+    <!-- 10. ANIMATED GIF -->
+    <section class="doc-card" id="anim-gif">
+      <h3>10. Animated GIF in Standard <code>Image</code> &amp; <code>CommandButton</code> Controls</h3>
+      <p>With <code class="inline">FoxPlus.fll</code> loaded, setting <code
+          class="inline">.Picture = "loader.gif"</code> on any standard VFP <code class="inline">Image</code> or <code
+          class="inline">CommandButton</code> automatically animates all frames smoothly via alpha-blended GDI+ with
+        zero temp files!</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+* Generate a crisp 8-frame transparent spinner GIF (or use your own .gif):
+GIF_SPINNER("spinner.gif", 28)
+? GIF_INFO("spinner.gif")
+
+* Simply assign .Picture on any Form's Image or CommandButton:
+THISFORM.imgWait.Picture = "spinner.gif"
+THISFORM.cmdSync.Picture = "spinner.gif"</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        {"valid":true,"animated":true,"frames":8,"width":28,"height":28}</div>
+      <table class="api-tbl">
+        <tr>
+          <th>Function Signature</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td><code class="inline">GIF_SPINNER(cOutPath [, nSize [, cColorHex]])</code> / <code
+              class="inline">GIF_INFO(cPath)</code></td>
+          <td>Generates a smooth 8-frame transparent spinner GIF or returns JSON frame count &amp; dimensions.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">GIF_ATTACH(hParentWnd, cPath, nX, nY, nW, nH [, lStretch])</code> / <code
+              class="inline">GIF_DETACH([nId])</code></td>
+          <td>Explicitly attaches or detaches an animated GIF overlay handle inside a form/control <code
+              class="inline">hWnd</code>.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">GIF_MOVE(nId, nX, nY, nW, nH [, lVisible])</code> / <code
+              class="inline">GIF_PLAY(nId, lPlay)</code> / <code class="inline">GIF_STATS(nId)</code></td>
+          <td>Repositions, pauses/resumes frame animation, or returns JSON playback statistics.</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 11. DBF CORRUPTION GUARD -->
+    <section class="doc-card" id="dbf-guard">
+      <h3>11. DBF Corruption Guard &amp; Binary Header/Memo Auto-Repair (<code>DBF_*</code>)</h3>
+      <p>Automatically flushes open <code class="inline">.dbf/.fpt/.cdx</code> handles (<code
+          class="inline">FlushFileBuffers</code>) via <code class="inline">DBF_SETGUARD(.T.)</code> and repairs
+        power-loss / SMB2 corruption (<b>Error 15</b> <i>Not a
+          table</i>, <b>Error 41</b> <i>Memo invalid</i>, <b>Error 2091</b> <i>Table corrupted</i>) with automatic <code
+          class="inline">.bak</code> backups:</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+* Enable/query automatic FlushFileBuffers guard on DBF handles (ON by default):
+? DBF_SETGUARD(.T.)
+
+* Check header/memo health &amp; repair automatically (creates .bak backup if .T. passed):
+? DBF_CHECK("data\orders.dbf")
+? DBF_REPAIR("data\orders.dbf", .T.)
+
+* Flush all open table handles &amp; inspect SMB2 client cache health:
+? DBF_FLUSHALL()
+? DBF_SMBAUDIT()</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        .T.
+        {"status":"OK","sig":"0x30","fields":12,"headerRecCount":5420,"physicalRecCount":5420,"fptStatus":"OK","issues":""}
+        {"repaired":false,"status":"OK","backup":"","message":"No corruption detected"}</div>
+    </section>
+
+    <!-- 12. >2GB FILES, SET LARGEDBF ON/OFF & SQLX -->
+    <section class="doc-card" id="large-files">
+      <h3>12. Native 4 GB Tables (<code>SET LARGEDBF ON / OFF</code>), <code>SQLX_*</code> &amp; <code>LF_*</code></h3>
+      <p><b>32-bit &amp; 64-bit File Size Limits:</b> VFP 9 compiles 32-bit x86 binaries (which run identically on
+        32-bit Windows and 64-bit Windows under WOW64; use <code class="inline">FOXP_LAA()</code> on x64 Windows for 4
+        GB virtual RAM instead of 2 GB). Under <code class="inline">SET LARGEDBF ON</code> (default on load; toggle
+        anytime via <code class="inline">SET LARGEDBF OFF/ON</code>, <code class="inline">SYS(5002, 0/1)</code>, or
+        <code class="inline">FOXP_CONFIG("largeDbf", 0/1)</code>),
+        standard <code class="inline">USE</code>, <code class="inline">APPEND BLANK</code>, <code
+          class="inline">REPLACE</code>, <code class="inline">RLOCK()</code>, <code class="inline">FLUSH</code>, and
+        <code class="inline">USE</code> handle up to <b>4 GB (<code>4,294,967,294</code> bytes) per <code>.DBF</code> /
+          <code>.FPT</code> / <code>.CDX</code> file</b> natively with zero custom open/close commands.<br>
+        For storage <b>beyond 4 GB</b>:<br>
+        1) <b><code class="inline">LF_*</code> 64-Bit Raw File Engine:</b> Breaks 4 GB up to <b>Exabytes</b> (NTFS ~8
+        PB).<br>
+        2) <b><code class="inline">SQLX_*</code> Single-File 64-Bit Engine:</b> Stores up to <b>281 TB</b> and billions
+        of rows in one ACID WAL file (<code class="inline">SQLX_TOCURSOR</code> pages slices into VFP Cursors).<br>
+        <b>Samples:</b> <code class="inline">samples\12_largedbf_4gb_and_sqlx.prg</code> &amp;
+        <code class="inline">samples\29_create_4gb_dbf_and_large_fpt.prg</code> (standalone 4 GB <code
+          class="inline">.DBF</code> + large <code class="inline">.FPT</code> test-data generator)
+      </p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+* Native &gt;2 GB (up to 4 GB) .DBF + .FPT with standard VFP commands (ON by default):
+? SET("LARGEDBF"), SYS(5002)   &amp;&amp; "ON", "1"
+USE "D:\BigData\ledger_2_3gb.dbf" EXCLUSIVE
+APPEND BLANK
+REPLACE id WITH "REC23M", notes WITH "Memo past 2.2 GB"
+FLUSH FORCE
+USE
+
+* Toggle back to stock VFP 9 2 GB check anytime:
+SET LARGEDBF OFF               &amp;&amp; or SYS(5002, 0) / FOXP_CONFIG("largeDbf", 0)
+SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDbf", 1)</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        ON 1
+        (Opens, reads, appends, locks, and flushes .DBF/.FPT/.CDX files up to 4 GB on both 32-bit and 64-bit Windows)
+      </div>
+      <table class="api-tbl">
+        <tr>
+          <th>Engine</th>
+          <th>Exported Functions &amp; Purpose</th>
+        </tr>
+        <tr>
+          <td><b>64-Bit Large File I/O (<code class="inline">LF_*</code>)</b></td>
+          <td><code class="inline">LF_OPEN(cPath [, nMode [, lCreate]])</code>, <code
+              class="inline">LF_CLOSE(nH)</code>, <code class="inline">LF_SEEK(nH, nOffset64 [, nOrigin])</code>, <code
+              class="inline">LF_SIZE(nH)</code>, <code class="inline">LF_SETEND(nH)</code>, <code
+              class="inline">LF_WRITE(nH, cData)</code>, <code class="inline">LF_READ(nH, nBytes)</code></td>
+        </tr>
+        <tr>
+          <td><b>64-Bit SQLX Engine (<code class="inline">SQLX_*</code>)</b></td>
+          <td><code class="inline">SQLX_OPEN(cPath [, nFlags])</code>, <code class="inline">SQLX_CLOSE([nH])</code>,
+            <code class="inline">SQLX_EXEC(nH, cSql)</code>, <code class="inline">SQLX_QUERYJSON(nH, cSql)</code>, <code
+              class="inline">SQLX_TOCURSOR(nH, cSql, cAlias [, nPage [, nPageSz]])</code>, <code
+              class="inline">SQLX_COLCOUNT(nH, cTable)</code>, <code class="inline">SQLX_ERRMSG(nH)</code></td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 13. RUNTIME OPTIONS, SYS(5001..5092) & FOXP_CONFIG() -->
+    <section class="doc-card" id="runtime-sys">
+      <h3>13. Runtime Switches, Precision Math, <code>SYS(5001..5092)</code> &amp; <code>FOXP_CONFIG()</code></h3>
+      <p>FoxPlus provides exact decimal math wrappers (<code class="inline">FOXP_ROUND()</code>, <code
+          class="inline">FOXP_INT()</code>, <code class="inline">FOXP_FLOOR()</code>, <code
+          class="inline">FOXP_CEIL()</code>, <code class="inline">FOXP_DIV()</code>, <code
+          class="inline">FOXP_STR()</code>),
+        accurate Windows 10/11 build reporting in <code class="inline">OS()</code>, >254-byte UTF-8 environment
+        variables,
+        resilient <code class="inline">OpenClipboard</code> / Defender / SMB transient lock retries, <code
+          class="inline">SYS(1104)</code> working-set flushing, companion index attachment, optional <code
+          class="inline">BUILD EXE</code> LAA/manifest embedding, transparent AutoUseX &gt;4 GB routing (<code
+          class="inline">SYS(5088)</code>/<code class="inline">SYS(5089)</code>),
+        and a complete non-overlapping <code class="inline">SYS(5001..5092)</code> namespace paired with readable <code
+          class="inline">FOXP_CONFIG("key" [, val])</code> keys (plus <code
+          class="inline">FOXP_SYS(nCode [, val])</code>).
+        <b>Sample:</b> <code class="inline">samples\13_runtime_sys5xxx_and_math.prg</code>
+      </p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+* 1) High-precision decimal helpers (avoid IEEE-754 binary fraction drift):
+? "Standard VFP ROUND(267.5/100, 2):", ROUND(267.5 / 100, 2), " | FoxPlus:", FOXP_ROUND(267.5 / 100, 2)
+? "Standard VFP INT(0.29/0.01)     :", INT(0.29 / 0.01),      " | FoxPlus:", FOXP_INT(0.29 / 0.01)
+? "FOXP_FLOOR / FOXP_CEIL        :", FOXP_FLOOR(2.99999999999999), FOXP_CEIL(2.00000000000001)
+? "FOXP_DIV(267.5, 100, 3)        :", FOXP_DIV(267.5, 100, 3)
+? "FOXP_STR(267.5/100, 6, 2)      :", "[" + FOXP_STR(267.5 / 100, 6, 2) + "]"
+
+* 2) Query or adjust switches via SYS(5001..5092), FOXP_SYS(), or FOXP_CONFIG():
+? "APPDATA UTF-8 Path :", SYS(5074, 26)
+? "Current UTC Time   :", SYS(5075), "| via FOXP_CONFIG:", FOXP_CONFIG("utcTime")
+? "Clipboard Retries  :", SYS(5051)                    &amp;&amp; Default 10 retries on transient lock
+? "Table Open Retries :", FOXP_CONFIG("openTableRetries", 8)
+? "AutoUseX Mode/MB   :", SYS(5088), SYS(5089)       &amp;&amp; 2 (active everywhere incl. built EXEs), 3994 MB (3.9 GB)
+? "Open File Handles  :", FOXP_OPENFILES()
+
+* Auto-attach split non-structural .CDX / .IDX companion index files:
+=SYS(5054, 1)
+=SYS(5055, 1)
+? "Companion attached :", FOXP_AUTOIDX()
+
+* Auto-stamp 4 GB LAA + DPI-Aware + UAC Manifest during BUILD EXE:
+=FOXP_CONFIG("buildExeLaa", 1)      &amp;&amp; or SYS(5073, 1)
+=FOXP_CONFIG("dpiMode", 2)          &amp;&amp; or SYS(5071, 2)
+=FOXP_CONFIG("uacExecLevel", 1)     &amp;&amp; or SYS(5072, 1)</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        Standard VFP ROUND(267.5/100, 2): 2.67 | FoxPlus: 2.68
+        Standard VFP INT(0.29/0.01) : 28 | FoxPlus: 29
+        FOXP_DIV(267.5, 100, 3) : 2.675
+        FOXP_STR(267.5/100, 6, 2): [ 2.68]
+        APPDATA UTF-8 Path : C:\Users\YourName\AppData\Roaming
+        Current UTC Time : 2026-11-28T17:40:12.418Z | via FOXP_CONFIG: 2026-11-28T17:40:12.418Z
+        Clipboard Retries : 10
+        Table Open Retries : 8
+        AutoUseX Mode/MB : 1 3994</div>
+      <h4 style="margin-top:22px;margin-bottom:8px;color:#0f172a;">Complete <code class="inline">SYS(5001..5092)</code>
+        &amp; <code class="inline">FOXP_CONFIG()</code> Reference Catalog</h4>
+      <table class="api-tbl">
+        <tr>
+          <th>SYS Code / Function</th>
+          <th><code class="inline">FOXP_CONFIG()</code> Key(s)</th>
+          <th>Default</th>
+          <th>FoxPlus Capability</th>
+        </tr>
+        <tr>
+          <td><code class="inline">SET UNICODE ON/OFF</code> · <code class="inline">SYS(5001)</code></td>
+          <td><code class="inline">"unicode"</code></td>
+          <td><code class="inline">1</code></td>
+          <td>Master UTF-8 UI, IME, GDI/GDI+ text shaping, clipboard, file I/O, and caret positioning switch</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SET LARGEDBF ON/OFF</code> · <code class="inline">SYS(5002)</code></td>
+          <td><code class="inline">"largedbf"</code></td>
+          <td><code class="inline">1</code></td>
+          <td>Enables native <code class="inline">USE/APPEND/REPLACE/RLOCK/FLUSH</code> up to 4 GB per <code
+              class="inline">.DBF/.FPT/.CDX</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">SET PROTECTION ON/OFF</code> · <code class="inline">SYS(5003)</code></td>
+          <td><code class="inline">"protection"</code></td>
+          <td><code class="inline">1</code></td>
+          <td>IAT <code class="inline">PAGE_READONLY</code> guard, anti-hook verification, and automatic <code
+              class="inline">BUILD EXE</code> compression &amp; sealing</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5004)</code> · <code class="inline">SYS(5005)</code></td>
+          <td><code class="inline">"tamperaction"</code>, <code class="inline">"largefilelockreloc"</code></td>
+          <td><code class="inline">1 / 1</code></td>
+          <td>Tamper policy (<code class="inline">0..1</code>) and <code class="inline">+1 TB</code> lock-offset shift
+            for 4 GB native tables</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5006)</code> · <code class="inline">SYS(5007)</code> · <code
+              class="inline">FOXP_OS()</code></td>
+          <td><code class="inline">"versioninfo"</code>, <code class="inline">"realosversion"</code></td>
+          <td><code class="inline">1 / 1</code></td>
+          <td>Updated <code class="inline">VERSION()</code> branding and accurate Windows 10/11 build numbers in <code
+              class="inline">OS()</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5010)</code></td>
+          <td><code class="inline">"msgpump"</code></td>
+          <td>Action</td>
+          <td>Drains pending Win32 messages cleanly during queued UI edits or callbacks</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5011)</code>, <code class="inline">SYS(5012)</code>, <code
+              class="inline">SYS(5013)</code> · <code class="inline">MSGBOX()</code></td>
+          <td><code class="inline">"richmsgtimeoutms"</code>, <code class="inline">"richmsgcount"</code>, <code
+              class="inline">"msgboxalias"</code></td>
+          <td><code class="inline">0 / Count / 1</code></td>
+          <td>Auto-dismiss timer (ms), rich dialog counter, and <code class="inline">MSGBOX()</code> HTML/Unicode
+            shorthand alias</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5014)</code>, <code class="inline">SYS(5015)</code>, <code
+              class="inline">SYS(5016)</code>, <code class="inline">SYS(5017)</code></td>
+          <td><code class="inline">"showprintdialog"</code>, <code class="inline">"showpreviewtoolbar"</code>, <code
+              class="inline">"maxprintpreview"</code>, <code class="inline">"previewcontextmenu"</code></td>
+          <td><code class="inline">1 / 1 / 0 / 1</code></td>
+          <td>Print Status dialog, Preview toolbar visibility, auto-maximized preview window, and preview shortcut menu
+          </td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5018)</code>, <code class="inline">SYS(5019)</code>, <code
+              class="inline">SYS(5027)</code></td>
+          <td><code class="inline">"winstyle"</code>, <code class="inline">"winexstyle"</code>, <code
+              class="inline">"savenegcoords"</code></td>
+          <td><code class="inline">0 / 0 / 1</code></td>
+          <td>Win32 window <code class="inline">dwStyle</code>/<code class="inline">dwExStyle</code> overrides and
+            multi-monitor negative coordinate persistence</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5020)</code>, <code class="inline">SYS(5021)</code> · <code
+              class="inline">SB_*</code></td>
+          <td><code class="inline">"maxstringbytes"</code>, <code class="inline">"maxlinechars"</code></td>
+          <td><code class="inline">128MB / 65535</code></td>
+          <td>Lifts VFP 9's 16 MB string cap to <b>128 MB</b> default (up to 1 GB) and sets max <code
+              class="inline">FGETS()</code> line length</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5022)</code>, <code class="inline">SYS(5023)</code>, <code
+              class="inline">SYS(5024)</code>, <code class="inline">SYS(5025)</code>, <code
+              class="inline">SYS(5026)</code></td>
+          <td><code class="inline">"syncbuffermem"</code>, <code class="inline">"purgecachedmem"</code>, <code
+              class="inline">"flushandpurge"</code>, <code class="inline">"bufferpagecount"</code>, <code
+              class="inline">"workingsetretries"</code></td>
+          <td><code class="inline">1 / 1 / 1 / Pages / 5</code></td>
+          <td><code class="inline">SYS(3050)</code> memory sync, <code class="inline">SYS(1104)</code> working-set
+            purge, DBF buffer flush+purge, buffer page count, and working-set retries</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5028)</code>, <code class="inline">SYS(5029)</code></td>
+          <td><code class="inline">"fixtextupper"</code>, <code class="inline">"fixdeletecomma"</code></td>
+          <td><code class="inline">1 / 1</code></td>
+          <td>Guards invalid TextBox uppercase conversions and strips trailing commas/whitespace in <code
+              class="inline">DELETE FILE</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5030)</code>, <code class="inline">SYS(5031)</code>, <code
+              class="inline">SYS(5032)</code>, <code class="inline">SYS(5033)</code>, <code
+              class="inline">SYS(5034)</code>, <code class="inline">SYS(5035)</code></td>
+          <td><code class="inline">"filetostrcache"</code>, <code class="inline">"strtofilecache"</code>, <code
+              class="inline">"buildexecache"</code>, <code class="inline">"copyfilemode"</code>, <code
+              class="inline">"forcediskcopy"</code>, <code class="inline">"closefailedread"</code></td>
+          <td><code class="inline">1 / 1 / 1 / 0 / 1 / 1</code></td>
+          <td>OS cache hints for <code class="inline">FILETOSTR()</code>/<code class="inline">STRTOFILE()</code>/<code
+              class="inline">BUILD EXE</code>, unbuffered <code class="inline">COPY FILE</code> mode, disk-forced copy,
+            and failed-read handle cleanup</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5036)</code>, <code class="inline">SYS(5037)</code></td>
+          <td><code class="inline">"closedelayms"</code>, <code class="inline">"retryintervalms"</code></td>
+          <td><code class="inline">0 / 50ms</code></td>
+          <td>Optional close delay after DBF handle close (<code class="inline">0..5000</code> ms) and transient OS
+            retry sleep interval (<code class="inline">1..5000</code> ms)</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5038)</code>, <code class="inline">SYS(5039)</code>, <code
+              class="inline">SYS(5040)</code>, <code class="inline">SYS(5041)</code></td>
+          <td><code class="inline">"openfileretries"</code>, <code class="inline">"openfileretryms"</code>, <code
+              class="inline">"opentableretries"</code>, <code class="inline">"opentableretryms"</code></td>
+          <td>Retries / ms</td>
+          <td>AV/Defender/SMB retry count &amp; wait interval for file opens (<code class="inline">5038/5039</code>) and
+            table opens (<code class="inline">5040/5041</code>)</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5042)</code>, <code class="inline">SYS(5043)</code>, <code
+              class="inline">SYS(5044)</code>, <code class="inline">SYS(5045)</code>, <code
+              class="inline">SYS(5046)</code>, <code class="inline">SYS(5047)</code>, <code
+              class="inline">SYS(5048)</code>, <code class="inline">SYS(5049)</code>, <code
+              class="inline">SYS(5050)</code>, <code class="inline">SYS(5051)</code>, <code
+              class="inline">SYS(5052)</code></td>
+          <td><code class="inline">"createfileretries"</code>, <code class="inline">"createtableretries"</code>, <code
+              class="inline">"lockfileretries"</code>, <code class="inline">"deleteretries"</code>, <code
+              class="inline">"mkdirretries"</code>, <code class="inline">"rmdirretries"</code>, <code
+              class="inline">"movefileretries"</code>, <code class="inline">"packdbfretries"</code>, <code
+              class="inline">"packmemoretries"</code>, <code class="inline">"openclipretries"</code>, <code
+              class="inline">"stgcreateretries"</code></td>
+          <td>Auto-retry</td>
+          <td>Per-operation transient-error retry counts for <code class="inline">CreateFile</code>, table create, <code
+              class="inline">LockFile</code>, <code class="inline">DeleteFile</code>, <code
+              class="inline">CreateDirectory</code>, <code class="inline">RemoveDirectory</code>, <code
+              class="inline">MoveFile</code>, <code class="inline">PACK DBF/Memo</code>, <code
+              class="inline">OpenClipboard</code> (<code class="inline">10</code>), and <code
+              class="inline">StgCreateDocfile</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5053)</code>, <code class="inline">SYS(5054)</code>, <code
+              class="inline">SYS(5055)</code>, <code class="inline">SYS(5056)</code>, <code
+              class="inline">SYS(5057)</code> · <code class="inline">FOXP_AUTOIDX()</code></td>
+          <td><code class="inline">"autostructcdx"</code>, <code class="inline">"autononstructcdx"</code>, <code
+              class="inline">"autostandaloneidx"</code>, <code class="inline">"memofilepath"</code>, <code
+              class="inline">"checkreportvars"</code></td>
+          <td><code class="inline">1 / 0 / 0 / Path / 1</code></td>
+          <td>Structural <code class="inline">.CDX</code> auto-open, companion <code class="inline">.CDX</code>/<code
+              class="inline">.IDX</code> attachment, memo path (<code class="inline">.FPT/.SCT</code>) query, and report
+            variable check</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5060)</code>, <code class="inline">SYS(5061)</code>, <code
+              class="inline">SYS(5062)</code>, <code class="inline">SYS(5063)</code>, <code
+              class="inline">SYS(5064)</code>, <code class="inline">SYS(5065)</code>, <code
+              class="inline">SYS(5066)</code>, <code class="inline">SYS(5067)</code>, <code
+              class="inline">SYS(5068)</code>, <code class="inline">SYS(5069)</code>, <code
+              class="inline">SYS(5070)</code></td>
+          <td><code class="inline">"roundprecision"</code>, <code class="inline">"dtroundseconds"</code>, <code
+              class="inline">"strprecision"</code>, <code class="inline">"divprecision"</code>, <code
+              class="inline">"intprecision"</code>, <code class="inline">"floorprecision"</code>, <code
+              class="inline">"ceilprecision"</code>, <code class="inline">"divdecimals"</code>, <code
+              class="inline">"constdecimals"</code>, <code class="inline">"fpvaliddigits"</code>, <code
+              class="inline">"fpintdecimals"</code></td>
+          <td><code class="inline">1</code> / <code class="inline">15</code> / <code class="inline">17</code></td>
+          <td>Exact decimal snap toggles for <code class="inline">ROUND()</code>, Datetime integer seconds, <code
+              class="inline">STR()</code>, <code class="inline">FOXP_DIV()</code>, <code class="inline">INT()</code>,
+            <code class="inline">FLOOR()</code>, <code class="inline">CEILING()</code>, decimal precision limits (<code
+              class="inline">1..15</code>), and significant FP digits (<code class="inline">10..17</code>)</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5071)</code>, <code class="inline">SYS(5072)</code>, <code
+              class="inline">SYS(5073)</code> · <code class="inline">FOXP_LAA()</code></td>
+          <td><code class="inline">"dpimode"</code>, <code class="inline">"uacexeclevel"</code>, <code
+              class="inline">"buildexelaa"</code></td>
+          <td><code class="inline">0 / 0 / 0</code></td>
+          <td>Embeds DPI awareness (<code class="inline">0..3</code>), UAC <code
+              class="inline">requestedExecutionLevel</code> (<code class="inline">0..3</code>), and 4 GB <code
+              class="inline">LARGEADDRESSAWARE</code> PE flag during <code class="inline">BUILD EXE</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5074)</code>, <code class="inline">SYS(5075)</code>, <code
+              class="inline">SYS(5076)</code>, <code class="inline">SYS(5077)</code>, <code
+              class="inline">SYS(5078)</code>, <code class="inline">SYS(5079)</code> · <code
+              class="inline">FOXP_OPENFILES()</code></td>
+          <td><code class="inline">"specialfolder"</code>, <code class="inline">"utctime"</code>, <code
+              class="inline">"handlefilepath"</code>, <code class="inline">"trackopenfiles"</code>, <code
+              class="inline">"callstackdepth"</code>, <code class="inline">"deppolicy"</code></td>
+          <td>Query / <code class="inline">1</code></td>
+          <td>Unicode special folder path, UTC ISO-8601 clock, handle-to-path query, open file tracker toggle,
+            call-stack depth (<code class="inline">PROGRAM(-1)</code>), and process DEP policy</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5080)</code>, <code class="inline">SYS(5081)</code>, <code
+              class="inline">SYS(5082)</code>, <code class="inline">SYS(5083)</code></td>
+          <td><code class="inline">"nametablecount"</code>, <code class="inline">"namefromindex"</code>, <code
+              class="inline">"indexfromname"</code>, <code class="inline">"exceptiontitle"</code></td>
+          <td>Query / Text</td>
+          <td>Name Table Index (<code class="inline">NTI</code>) count/symbol inspection and custom structured fault
+            dialog title</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5084)</code>, <code class="inline">SYS(5085)</code>, <code
+              class="inline">SYS(5086)</code>, <code class="inline">SYS(5087)</code></td>
+          <td><code class="inline">"catchaccessviolation"</code>, <code class="inline">"catchconsistency"</code>, <code
+              class="inline">"catchpurecall"</code>, <code class="inline">"catchbufferoverrun"</code></td>
+          <td><code class="inline">1 / 1 / 1 / 1</code></td>
+          <td>Structured fault handlers for Access Violations, Internal Consistency Errors, CRT purecall, and
+            buffer-overrun traps</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5088)</code>, <code class="inline">SYS(5089)</code> · AutoUseX</td>
+          <td><code class="inline">"autousex"</code>, <code class="inline">"autousexmb"</code></td>
+          <td><code class="inline">2 / 3994</code></td>
+          <td><b><code class="inline">SYS(5088)</code>:</b> <code class="inline">0</code>=OFF, <code
+              class="inline">1</code>=ON at runtime only (suspended on <code
+              class="inline">BUILD PROJECT/APP/EXE</code> &amp; <code class="inline">COMPILE FORM/CLASSLIB</code>), <code
+              class="inline">2</code>=ON everywhere including built EXEs [default] (dependency-free <code
+              class="inline">EVALUATE()</code> wrap with automatic native fallback before <code
+              class="inline">SET LIBRARY</code>).<br><b><code
+                class="inline">SYS(5089)</code>:</b> Table size threshold in MB (<code class="inline">1..4095</code>,
+            default <code class="inline">3994</code> MB = 3.9 GB) to auto-route <code class="inline">USE</code>/<code
+              class="inline">BROWSE</code>/<code class="inline">SCAN</code>/DML/SQL/metadata functions to 64-bit DBFX.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5090)</code>, <code class="inline">SYS(5091)</code>, <code class="inline">SYS(5092)</code> · DBF Encryption</td>
+          <td><code class="inline">"dbfencryption"</code>, <code class="inline">"dbfcryptfolder"</code>, <code class="inline">"dbfcryptkey"</code></td>
+          <td><code class="inline">0 / CurDir / ""</code></td>
+          <td><b><code class="inline">SYS(5090)</code>:</b> Runtime DBF/FPT/CDX/IDX encryption mode (<code class="inline">0</code>=OFF, <code class="inline">1</code>=ON, <code class="inline">2</code>=ALL).<br><b><code class="inline">SYS(5091)</code>:</b> Project folder filter (<code class="inline">;</code>-separated paths; defaults to active directory).<br><b><code class="inline">SYS(5092)</code>:</b> Session password (<code class="inline">"1"</code> if key is active).</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 14. ANTI-HOOK, LZMS COMPRESSION & PREPARED EXE PROTECTION -->
+    <section class="doc-card" id="exe-protect">
+      <h3>14. Anti-Hook Guard, <code>FOXP_ENC_V4</code> LZMS Compression &amp; EXE Protection</h3>
+      <p>Enabled <b>automatically by default</b> (<code class="inline">SET PROTECTION ON</code> / <code
+          class="inline">SYS(5003, 1)</code> / <code class="inline">FOXP_CONFIG("protection", 1)</code>): locks patched
+        IAT thunks to <code class="inline">PAGE_READONLY</code>,
+        monitors critical Win32 API prologues against inline detours, and <b>automatically compresses, encrypts, and
+          seals every VFP 9 <code class="inline">.EXE</code> produced by <code class="inline">BUILD EXE</code></b> (as
+        well as manually protected EXEs via <code class="inline">EXE_PROTECT()</code>).
+      </p>
+      <p><b>How <code>FOXP_ENC_V4</code> Works (Compress-Then-Encrypt + Zero-CRT Native Loader):</b></p>
+      <table class="api-tbl">
+        <tr>
+          <th>Stage</th>
+          <th>Architecture &amp; Guarantees</th>
+        </tr>
+        <tr>
+          <td><b>1. LZMS Chunk Compression + AES-256-GCM</b></td>
+          <td>Extracts VFP's embedded <code class="inline">.APP</code> overlay (up to <b>512 MB</b>), compresses it via
+            built-in Windows <code class="inline">cabinet.dll</code> <b>LZMS</b> (solid for &le;4 MB, 4 MB chunks for
+            &le;32 MB, 16 MB chunks for &gt;32 MB, automatic stored fallback per chunk), encrypts each chunk with
+            <b>AES-256-GCM</b> (per-chunk nonce + auth tag), embeds the vault into <code
+              class="inline">RT_RCDATA #9242</code>, attaches an App-Bound Token (<code
+              class="inline">RT_RCDATA #9243</code>), and seals the PE with <b>HMAC-SHA256</b>—typically shrinking
+            unencrypted EXEs by <b>90–95%</b> (e.g., <code class="inline">112.86 MB</code> &rarr; <code
+              class="inline">5.30 MB</code>) with zero extra DLLs.</td>
+        </tr>
+        <tr>
+          <td><b>2. Pure Native Zero-CRT Win32 Loader</b></td>
+          <td>Replaces the stock VFP 9 stub with a ~18 KB native Win32 stub preserving all Icons, VersionInfo, DPI/UAC
+            manifests, and <code class="inline">LARGEADDRESSAWARE</code> flags, plus full Authenticode-signed EXE
+            compatibility. At runtime, chunks decrypt and decompress on demand in memory through a 2-slot LRU RAM cache
+            with <b>zero decrypted files written to disk</b>, wiping keys via <code
+              class="inline">SecureZeroMemory</code> + <code class="inline">VirtualFree</code> on exit.</td>
+        </tr>
+        <tr>
+          <td><b>3. Live Win32 Progress Popup</b></td>
+          <td>During <code class="inline">BUILD EXE</code> or <code class="inline">EXE_PROTECT()</code>, displays a
+            smooth GDI progress window (<code class="inline">FoxPlusProtectProgressWnd</code>) showing chunk/MB
+            progress, elapsed time, and an amber tip if pre-encrypted <code class="inline">0xFE 0xF2 0xEE</code> input
+            is detected.</td>
+        </tr>
+      </table>
+      <div class="legal-box"
+        style="margin-top:14px;margin-bottom:14px;border-left-color:#0284c7;background:#f0f9ff;border-color:#7dd3fc;color:#0c4a6e;">
+        <strong style="color:#0369a1;">TIP FOR MAXIMUM COMPRESSION (~90–95% SIZE REDUCTION):</strong>
+        Always uncheck <b>Project Info &rarr; Encrypted</b> (<code
+          class="inline">_VFP.ActiveProject.Encrypted = .F.</code>) before building so VFP 9 does not pre-encrypt the
+        <code class="inline">.APP</code> into incompressible random ciphertext (<code
+          class="inline">0xFE 0xF2 0xEE</code>) before <code class="inline">FoxPlus.fll</code> compresses it. Note that
+        VFP 9 will silently force <code class="inline">Encrypted = .T.</code> back on during <code
+          class="inline">Build()</code> if any encrypted <code class="inline">.APP</code> file (e.g., <code
+          class="inline">gofish.app</code>) is listed in your <code class="inline">.PJX</code>—even when marked
+        <b>Exclude</b>!
+      </div>
+      <table class="api-tbl">
+        <tr>
+          <th>Function Signature</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td><code class="inline">EXE_PROTECT(cExePath [, cKey])</code></td>
+          <td>Compresses (LZMS), AES-256-GCM encrypts, seals (<code class="inline">FOXP_ENC_V4</code>), and embeds
+            App-Bound Token in-place on an existing <code class="inline">.EXE</code>.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">EXE_VERIFY([cExePath [, cKey]])</code></td>
+          <td>Returns full JSON verification report including <code class="inline">vaultVersion</code>, <code
+              class="inline">compressed</code>, <code class="inline">compression</code>, <code
+              class="inline">origAppBytes</code>, <code class="inline">vaultBytes</code>, <code
+              class="inline">vfpEncryptedInput</code>, and HMAC match.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">VerifyProtection([cExePath [, cKey [, lJson]]])</code></td>
+          <td>Returns <code class="inline">.T./.F.</code> if sealed/valid, or the full <code
+              class="inline">EXE_VERIFY()</code> JSON string when <code class="inline">lJson = .T.</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">SET_PROTECTION([vMode])</code> / <code class="inline">PROTECTION_STATUS()</code> /
+            <code class="inline">PROTECT_STATUS()</code></td>
+          <td>Toggles IAT/anti-hook + <code class="inline">BUILD EXE</code> auto-protection and returns detailed JSON
+            runtime guard &amp; self-seal diagnostics.</td>
+        </tr>
+      </table>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+* 1) SET PROTECTION is ON by default; BUILD EXE compresses &amp; seals automatically!
+? SET("PROTECTION"), SYS(5003), PROTECTION_STATUS()
+BUILD EXE "C:\Temp\test.exe" FROM MyProj.pjx
+
+* Or protect an already-built EXE in-place manually:
+* ? EXE_PROTECT("C:\Temp\raw_app.exe")
+
+* 2) Verify .EXE compression, encryption, and HMAC seal anytime:
+? VerifyProtection("C:\Temp\test.exe")           &amp;&amp; .T.
+? EXE_VERIFY("C:\Temp\test.exe")                 &amp;&amp; Full JSON report (same as VerifyProtection(..., .T.))
+? PROTECT_STATUS()
+
+* 3) Toggle OFF / ON anytime:
+SET PROTECTION OFF               &amp;&amp; Unlocks IAT pages &amp; skips BUILD EXE auto-sealing
+SET PROTECTION ON                &amp;&amp; Re-locks IAT PAGE_READONLY &amp; auto-seals BUILD EXE</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        ON 1
+        .T.
+        {"sealed":true,"encrypted":true,"nativeStub":true,"chunkedStreaming":true,"appBoundToken":true,"vaultVersion":4,"compressed":true,"compression":"LZMS","origAppBytes":118338417,"vaultBytes":5535004,"vfpEncryptedInput":false,"valid":true,"status":"VERIFIED","payloadBytes":5558784,"expectedHmac":"05b182...","actualHmac":"05b182..."}
+        {"enabled":true,"iatLockedReadOnly":true,"protectedIatSlots":46,"exeDiskLocked":true,"fllDiskLocked":true,"mitigationPolicy":true,"inlineHooksDetected":0,"iatTamperRestored":0,"autoProtectedExes":1,"debuggerPresent":false,"exeSealStatus":"VERIFIED"}
+      </div>
+    </section>
+
+    <!-- 15. AUTHENTICODE & PKCS#7 FILE SIGNING -->
+    <section class="doc-card" id="code-signing">
+      <h3>15. Digital File &amp; EXE Signing (Certificate File <code>.PFX</code> or Windows Store — Zero File Lock)</h3>
+      <p>Sign <b>any executable or script</b> (<code class="inline">.exe</code>, <code class="inline">.dll</code>, <code
+          class="inline">.fll</code>,
+        <code class="inline">.ocx</code>, <code class="inline">.msi</code>, <code class="inline">.cab</code>, <code
+          class="inline">.ps1</code> via embedded Windows Authenticode SHA-256) <b>AND any arbitrary data file</b>
+        (<code class="inline">.dbf</code>, <code class="inline">.pdf</code>, <code class="inline">.txt</code>, <code
+          class="inline">.zip</code>, <code class="inline">.json</code>, <code class="inline">.app</code> via standard
+        X.509
+        PKCS#7/CMS detached <code class="inline">&lt;file&gt;.p7s</code> signature) using either a <code
+          class="inline">.pfx</code>/<code class="inline">.p12</code> file OR any certificate in the
+        <b>Windows Certificate Store</b> (<code class="inline">CurrentUser\MY</code> or <code
+          class="inline">LocalMachine\MY</code> by Thumbprint, Subject CN, or <code class="inline">"AUTO"</code>), plus
+        create or remove self-signed test certificates via <code class="inline">CERT_CREATE_SELFSIGNED()</code> and
+        <code class="inline">CERT_DELETE()</code>.
+        All signing runs on isolated handles/staging so target files are <b>never left locked in memory</b>:
+      </p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+* 1) List Code-Signing Certificates in the Windows Certificate Store (or create/delete test certs):
+? CERT_LIST("MY", "CurrentUser", .T.)
+* lcNewCert = CERT_CREATE_SELFSIGNED("My Dev Test Cert", "C:\Temp\devtest.pfx", "Pass123", .T.)
+* ? CERT_DELETE("8A4F19...")   &amp;&amp; Removes a certificate from CurrentUser\MY by SHA-1 thumbprint
+
+* 2) Sign an .EXE using a .PFX Certificate File (+ optional Timestamp URL):
+? SIGN_FILE("D:\Release\MyApp.exe", "D:\Certs\company_codesign.pfx", "PfxPass#123", ;
+            "http://timestamp.digicert.com", "SHA256", "My ERP Application")
+
+* 3) Sign directly from the Windows Certificate Store (by Thumbprint, Subject CN, or "AUTO"):
+? SIGN_FILE("D:\Release\MyApp.exe", "My Company Name", "CurrentUser", ;
+            "http://timestamp.digicert.com", "SHA256", "My ERP Application")
+
+* 4) Sign ANY non-PE data file (.dbf, .pdf, .txt, .zip, etc. -&gt; creates detached &lt;file&gt;.p7s):
+? SIGN_FILE("D:\Data\ledger.dbf", "My Company Name", "CurrentUser")
+
+* 5) Verify Digital Signature &amp; Integrity (verifies both Authenticode &amp; detached .p7s):
+? SIGN_VERIFY("D:\Release\MyApp.exe")
+ ? SIGN_VERIFY("D:\Data\ledger.dbf")</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        [{"subject":"My Company Name","issuer":"DigiCert Assured ID Code Signing
+        CA","thumbprint":"8A4F19...","hasPrivateKey":true,"codeSigning":true}]
+        {"ok":true,"signed":true,"mode":"AUTHENTICODE","timestamped":true,"hashAlgo":"SHA256","subject":"My Company
+        Name","thumbprint":"8A4F19...","source":"WINDOWS_STORE","error":""}
+        {"ok":true,"signed":true,"mode":"PKCS7_DETACHED","signatureFile":"D:\\Data\\ledger.dbf.p7s","hashAlgo":"SHA256","subject":"My
+        Company Name",...}
+        {"ok":true,"signed":true,"mode":"AUTHENTICODE","trusted":true,"integrityValid":true,"status":"TRUSTED","statusCode":"0x00000000",...}
+      </div>
+    </section>
+
+    <!-- 16. DIRECT .NET DLL CALLS WITHOUT COM -->
+    <section class="doc-card" id="dotnet-bridge">
+      <h3>16. Direct In-Process <code>.NET</code> DLL Calls Without COM Registration (<code>DOTNET_CREATE</code> /
+        <code>DOTNET_TYPE</code>)</h3>
+      <p>Load any standard <code class="inline">AnyCPU</code> or <code class="inline">x86</code> <b>.NET Framework 4.x
+          DLL</b> directly into VFP 9—with <b>zero COM registration</b>, <b>zero <code class="inline">regasm</code></b>,
+        and <b>zero <code class="inline">[ComVisible(true)]</code></b>! Both <code class="inline">DOTNET_CREATE()</code>
+        and <code class="inline">DOTNET_TYPE()</code> return a live VFP object supporting natural dot syntax (<code
+          class="inline">loObj.MyMethod(...)</code>, <code class="inline">loObj.MyProp = val</code>, nested return
+        objects, UTF-8 Unicode strings, static classes, and built-in .NET Framework classes using <code
+          class="inline">""</code>):</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+* 1) Instantiate any .NET class from your compiled .dll (no COM / no regasm):
+loCalc = DOTNET_CREATE("C:\Libs\MyBilling.dll", "MyBilling.InvoiceCalc")
+? loCalc.CalculateTotal(1000)      &amp;&amp; Calls instance method naturally
+loCalc.TaxRate = 12                &amp;&amp; Sets .NET property naturally
+? loCalc.CalculateTotal(1000)
+? loCalc.Multiply(6, 7)            &amp;&amp; Calls static methods too
+
+* 2) Pass constructor arguments &amp; chain nested [ComVisible(false)] .NET return objects:
+loCalc2 = DOTNET_CREATE("C:\Libs\MyBilling.dll", "MyBilling.InvoiceCalc", 5)
+loItem  = loCalc.MakeItem("Alpha")
+? loItem.Format("ID")              &amp;&amp; "ID:Alpha"
+? loCalc.DescribeItem(loItem)      &amp;&amp; Passes .NET object back into .NET!
+
+* 3) Call static C# classes &amp; built-in .NET Framework classes (pass "" for DLL path):
+loStat = DOTNET_CREATE("C:\Libs\MyBilling.dll", "MyBilling.StaticHelper")
+? loStat.Reverse("FOXPLUS")       &amp;&amp; "SULPXOF"
+
+loSb = DOTNET_CREATE("", "System.Text.StringBuilder", "Hello ")
+loSb.Append("World!")
+? loSb.ToString()                  &amp;&amp; "Hello World!"
+? DOTNET_TYPE("", "System.Math").Sqrt(144)
+? DOTNET_TYPE("", "System.Guid").NewGuid().ToString()
+? DOTNET_CLRVERSION(), DOTNET_LASTERROR()</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        1180
+        1120
+        42
+        ID:Alpha
+        Item=Alpha
+        SULPXOF
+        Hello World!
+        12
+        e2b1d7f9-8c34-4a20-9a1b-42f09c3b810e</div>
+      <p><b>API Reference:</b> <code class="inline">DOTNET_CREATE(cDll, cType [, args...])</code>, <code
+          class="inline">DOTNET_TYPE(cDll, cType)</code>, <code class="inline">DOTNET_CLRVERSION()</code>, <code
+          class="inline">DOTNET_LASTERROR()</code>. <b>Runnable Sample:</b> <code
+          class="inline">DO samples\16_dotnet_32bit_no_com.prg</code></p>
+    </section>
+
+    <!-- 17. 64-BIT SIDECAR RAM & KV STORE -->
+    <section class="doc-card" id="sidecar-memx">
+      <h3>17. 64-Bit Companion RAM (&gt;4 GB) &amp; KV Store (<code>MEMX_*</code>)</h3>
+      <p>Launches <b>FoxPlus64.exe</b> (x64 sidecar) over a 16 MB shared-memory window to allocate, resize, read,
+        write,
+        and stream multi-gigabyte memory blocks beyond 32-bit VFP 9's 2 GB / 4 GB limit, plus a fast in-memory
+        UTF-8/binary
+        key-value store. <b>Sample:</b> <code class="inline">samples\17_sidecar_64bit_memory_kv.prg</code></p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+MEMX_START()
+lnH = MEMX_ALLOC(6442450944)                &amp;&amp; Reserve 6.0 GB virtual block in x64 RAM
+MEMX_WRITE(lnH, 5905580032, "Hello @ 5.5GB")  &amp;&amp; Write past 4 GB offset
+? MEMX_READ(lnH, 5905580032, 13)
+MEMX_FREE(lnH)
+
+MEMX_SET("token", "नमस्ते")
+? MEMX_GET("token")
+MEMX_STOP()</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        Hello @ 5.5GB
+        नमस्ते</div>
+      <table class="api-tbl">
+        <tr>
+          <th>Category</th>
+          <th>Exported Functions</th>
+        </tr>
+        <tr>
+          <td><b>Sidecar Lifecycle</b></td>
+          <td><code class="inline">MEMX_START([lWait])</code>, <code class="inline">MEMX_STOP()</code>, <code
+              class="inline">MEMX_STATUS()</code>, <code class="inline">MEMX_LASTERROR()</code></td>
+        </tr>
+        <tr>
+          <td><b>&gt;4 GB Virtual Memory</b></td>
+          <td><code class="inline">MEMX_ALLOC(nBytes [, lZero])</code>, <code class="inline">MEMX_FREE([nH])</code>,
+            <code class="inline">MEMX_RESIZE(nH, nNewBytes)</code>, <code class="inline">MEMX_SIZE(nH)</code>, <code
+              class="inline">MEMX_WRITE(nH, nOff64, cData)</code>, <code
+              class="inline">MEMX_READ(nH, nOff64, nLen)</code>, <code
+              class="inline">MEMX_FILL(nH, nOff64, nLen [, nByte])</code>, <code
+              class="inline">MEMX_TOFILE(nH, cPath [, nOff64 [, nLen]])</code>, <code
+              class="inline">MEMX_FROMFILE(nH, cPath [, nOff64 [, nLen]])</code></td>
+        </tr>
+        <tr>
+          <td><b>64-Bit KV Store</b></td>
+          <td><code class="inline">MEMX_SET(cKey, cVal)</code>, <code class="inline">MEMX_GET(cKey [, cDefault])</code>,
+            <code class="inline">MEMX_HAS(cKey)</code>, <code class="inline">MEMX_DEL(cKey)</code>, <code
+              class="inline">MEMX_COUNT()</code>, <code class="inline">MEMX_CLEAR()</code></td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 18. 64-BIT MMAP SQLITE3 ENGINE -->
+    <section class="doc-card" id="sidecar-dbx">
+      <h3>18. 64-Bit mmap SQLite3 WAL Storage Engine (<code>DBX_*</code>)</h3>
+      <p>Runs 64-bit <code class="inline">winsqlite3.dll</code> inside <code class="inline">FoxPlus64.exe</code> with
+        configurable RAM cache and up to 2 GB memory-mapped I/O, streaming &gt;255 columns and &gt;254-char UTF-8 fields
+        into
+        VFP cursors (<code class="inline">DBX_TOCURSOR</code>) or JSON (<code class="inline">DBX_QUERYJSON</code>).
+        <b>Sample:</b> <code class="inline">samples\18_sidecar_64bit_sqlite_dbx.prg</code></p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+lnDb = DBX_OPEN("D:\Data\warehouse.db", 128, 16)
+? DBX_INFO(lnDb)
+DBX_EXEC(lnDb, "CREATE TABLE t1 (id INT PRIMARY KEY, body TEXT);")
+DBX_EXEC(lnDb, "INSERT INTO t1 VALUES (1, 'UTF-8 नमस्ते • 中文');")
+DBX_TOCURSOR(lnDb, "SELECT * FROM t1", "curDbX", 1, 250)
+? curDbX.body, DBX_QUERYJSON(lnDb, "SELECT id, body FROM t1")
+DBX_CLOSE(lnDb)</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        {"handle":1,"is64Bit":true,"journalMode":"wal","mmapSizeBytes":2147418112,...}
+        UTF-8 नमस्ते • 中文</div>
+    </section>
+
+    <!-- 19. 64-BIT ODBC BRIDGE -->
+    <section class="doc-card" id="sidecar-odbcx">
+      <h3>19. 64-Bit ODBC Bridge (<code>ODBCX_*</code>)</h3>
+      <p>Connects unmodified 32-bit VFP 9 to 64-bit-only ODBC drivers (PostgreSQL x64, MySQL x64, Access Text x64, SQL
+        Server
+        x64) without needing 32-bit DSNs (<code class="inline">ODBCX_DRIVERS</code>, <code
+          class="inline">ODBCX_CONNECT</code>, <code class="inline">ODBCX_EXEC</code>, <code
+          class="inline">ODBCX_QUERYJSON</code>, <code class="inline">ODBCX_TOCURSOR</code>, <code
+          class="inline">ODBCX_DISCONNECT</code>). <b>Sample:</b> <code
+          class="inline">samples\19_sidecar_64bit_odbc.prg</code></p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+? ODBCX_DRIVERS()
+lnConn = ODBCX_CONNECT("Driver={SQL Server};Server=.\SQLEXPRESS;Database=Master;Trusted_Connection=Yes;")
+IF lnConn &gt; 0
+    ODBCX_EXEC(lnConn, "SET NOCOUNT ON")
+    ? ODBCX_QUERYJSON(lnConn, "SELECT TOP 3 name FROM sys.databases")
+    ODBCX_TOCURSOR(lnConn, "SELECT name FROM sys.databases", "curDbs")
+    ODBCX_DISCONNECT(lnConn)
+ENDIF</pre>
+      </div>
+    </section>
+
+    <!-- 20. 64-BIT .NET CLR HOST -->
+    <section class="doc-card" id="sidecar-dotnetx">
+      <h3>20. 64-Bit .NET CLR Host Bridge (<code>DOTNETX_*</code>)</h3>
+      <p>Loads x64-only .NET Framework assemblies in the sidecar and bridges live VFP objects (<code
+          class="inline">oObj.Method()</code>,
+        properties, nested objects, reflection, exceptions). <b>Sample:</b> <code
+          class="inline">samples\20_sidecar_64bit_dotnet.prg</code></p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+? DOTNETX_CLRVERSION()                            &amp;&amp; v4.0.30319 (x64)
+loEnv = DOTNETX_TYPE("", "System.Environment")
+? loEnv.Is64BitProcess                            &amp;&amp; .T.
+loObj = DOTNETX_CREATE("C:\Libs\My64.dll", "MyLib.Engine")
+? DOTNETX_MEMBERS(loObj)</pre>
+      </div>
+    </section>
+
+    <!-- 21. 64-BIT WINFORMS UI HOST -->
+    <section class="doc-card" id="sidecar-uix">
+      <h3>21. 64-Bit WinForms UI Control Hosting inside VFP Forms (<code>UIX_*</code>)</h3>
+      <p>Parents 64-bit WinForms controls directly inside any VFP Form's <code class="inline">HWND</code> (<code
+          class="inline">UIX_CREATE</code>, <code class="inline">UIX_ATTACH</code>, <code
+          class="inline">UIX_MOVE</code>, <code class="inline">UIX_HWND</code>, <code class="inline">UIX_INFO</code>,
+        <code class="inline">UIX_ON</code>, <code class="inline">UIX_POLLEVENTS</code>, <code
+          class="inline">UIX_DESTROY</code>).
+        <b>Sample:</b> <code class="inline">samples\21_sidecar_64bit_winforms_ui.prg</code>
+      </p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+loTb = UIX_CREATE(THISFORM.HWnd, "", "System.Windows.Forms.TextBox", 12, 12, 300, 28)
+* Or embed an existing .NET 64-bit control: UIX_ATTACH(THISFORM.HWnd, loDotNetXCtrl, 12, 50, 300, 28)
+loTb.Text = "64-Bit WinForms Control!"
+? UIX_HWND(loTb), UIX_INFO(loTb)
+UIX_ON(loTb, "TextChanged", "tb_edit")
+UIX_MOVE(loTb, 12, 12, 360, 32, .T.)
+? UIX_POLLEVENTS()
+UIX_DESTROY(loTb)</pre>
+      </div>
+    </section>
+
+    <!-- 22. >4 GB CLEAN-ROOM .DBF ENGINE -->
+    <section class="doc-card" id="dbfx-engine">
+      <h3>22. Clean-Room &gt;4 GB <code>.DBF</code> / <code>.FPT</code> Engine (AutoUseX, <code>USEX</code>,
+        <code>SELECTX</code>, <code>DBFX_*</code>)</h3>
+      <p>Breaks VFP's 2 GB / 4 GB 32-bit DBF/FPT offset ceiling using 64-bit streaming I/O paired with paged native VFP
+        cursors. Supports transparent <b>AutoUseX</b> (<code class="inline">SYS(5088)=2</code> default across runtime,
+        <code class="inline">BUILD PROJECT/APP/EXE</code>, and <code class="inline">COMPILE FORM/CLASSLIB</code>,
+        threshold <code class="inline">SYS(5089)=3994</code> MB = 3.9 GB) where standard <code
+          class="inline">USE</code> (including <code class="inline">&amp;macro</code> and <code
+          class="inline">;</code> multi-line), <code class="inline">BROWSE</code>/<code
+          class="inline">EDIT</code>/<code class="inline">CHANGE</code>, <code class="inline">SCAN...ENDSCAN</code>,
+        <code class="inline">APPEND BLANK</code>, <code class="inline">INSERT INTO</code>, <code
+          class="inline">REPLACE</code>/<code class="inline">DELETE</code>/<code class="inline">RECALL</code>/<code
+          class="inline">COUNT</code>/<code class="inline">SUM</code>/<code class="inline">AVERAGE</code>/<code
+          class="inline">CALCULATE</code>/<code class="inline">LOCATE</code> (with <code
+          class="inline">REST</code>/<code class="inline">NEXT</code>/<code class="inline">WHILE</code>/<code
+          class="inline">FOR</code>), <code class="inline">SELECT-SQL</code>, <code class="inline">COPY TO</code>,
+        <code class="inline">APPEND FROM</code>, <code class="inline">PACK</code>/<code class="inline">ZAP</code>,
+        <code class="inline">INDEX ON</code>/<code class="inline">SET ORDER/FILTER/RELATION/KEY</code>, and 39
+        metadata/lock functions (<code class="inline">RECCOUNT()</code>, <code class="inline">RECNO()</code>, <code
+          class="inline">EOF()</code>, <code class="inline">BOF()</code>, <code class="inline">FOUND()</code>, <code
+          class="inline">DBF()</code>, <code class="inline">TAG()</code>, <code class="inline">KEY()</code>, <code
+          class="inline">RLOCK()</code>, <code class="inline">CURVAL()</code>, <code class="inline">OLDVAL()</code>,
+        <code class="inline">GETFLDSTATE()</code>, etc.) automatically route to DBFX—while keeping built projects
+        free of compile-time FLL dependencies and guarding unsupported cursor-window commands with VFP error
+        <code class="inline">1098</code>.</p>
+      <p><b>VFP Parity Highlights:</b> Structural <code class="inline">.CDX</code> &rarr; <code
+          class="inline">.XDX</code> tag migration (preserving <code class="inline">PRIMARY</code>/<code
+          class="inline">CANDIDATE</code>/<code class="inline">UNIQUE</code>/<code class="inline">FOR</code>), Database
+        Container (<code class="inline">.DBC</code>) long field names (resolved via backlink), default values, field/row
+        rules, Insert/Update/Delete triggers, <code class="inline">SET COLLATE</code> (<code
+          class="inline">MACHINE</code>/<code class="inline">GENERAL</code>), exact Currency arithmetic, full Memo/Blob
+        preservation &amp; join column <code class="inline">_A</code>/<code class="inline">_B</code> de-duplication in
+        <code class="inline">SELECTX</code>, &gt;255-char/multiline UDF strings &amp; exact midnight DateTimes, and
+        proper error propagation on unknown/failing UDFs. <b>Sample:</b> <code
+          class="inline">samples\22_dbfx_over_4gb_tables.prg</code></p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+DBFX_CREATE("D:\BigData\ledger5gb.dbf", "id I, code C(20), amt N(12,2), note M")
+USEX "D:\BigData\ledger5gb.dbf" IN 0 ALIAS big5g PAGE 5000
+? RecCountX("big5g"), RecNoX("big5g"), BofX("big5g"), EofX("big5g"), DBFX_ISLARGE("D:\BigData\ledger5gb.dbf")
+
+APPENDX BLANK
+REPLACE id WITH 1001, code WITH "ROW_PAST_4GB", amt WITH 9500.25, note WITH "UTF-8 Memo"
+COMMITX
+
+SCANX IN big5g
+    ? big5g.id, big5g.code
+ENDSCANX
+
+GOX BOTTOM IN big5g
+BROWSEX IN big5g TITLE "Browse 5 GB DBF"  &amp;&amp; PageUp / PageDown + Status Bar record pointer
+CLOSEX ALL                 &amp;&amp; or CLOSEX IN SELECT("big5g") / USEX IN SELECT("big5g")</pre>
+      </div>
+      <table class="api-tbl">
+        <tr>
+          <th>Category</th>
+          <th>Exported Functions &amp; Native Aliases</th>
+        </tr>
+        <tr>
+          <td><b>Core, Navigation &amp; Diagnostics</b></td>
+          <td><code class="inline">DBFX_CREATE</code>, <code class="inline">DBFX_USE</code>, <code
+              class="inline">DBFX_CLOSE</code>, <code class="inline">DBFX_GOTO</code>, <code
+              class="inline">DBFX_SKIP</code>, <code class="inline">DBFX_NEXT</code>, <code
+              class="inline">DBFX_APPEND</code>, <code class="inline">DBFX_COMMIT</code>, <code
+              class="inline">DBFX_DELETE</code>, <code class="inline">DBFX_RECCOUNT</code> (<code
+              class="inline">RecCountX</code>, <code class="inline">RecordCountX</code>), <code
+              class="inline">DBFX_RECNO</code> (<code class="inline">RecNoX</code>), <code
+              class="inline">DBFX_EOF</code> (<code class="inline">EofX</code>), <code class="inline">DBFX_BOF</code>
+            (<code class="inline">BofX</code>), <code class="inline">DBFX_LOADPAGE</code>, <code
+              class="inline">DBFX_BROWSE</code>, <code class="inline">DBFX_GENROWS</code>, <code
+              class="inline">DBFX_INFO</code>, <code class="inline">DBFX_ERROR</code>, <code
+              class="inline">DBFX_ISLARGE</code>, <code class="inline">DBFX_RECOVER</code></td>
+        </tr>
+        <tr>
+          <td><b>Indexes, Search &amp; Relations</b></td>
+          <td><code class="inline">DBFX_INDEX</code>, <code class="inline">DBFX_SETORDER</code>, <code
+              class="inline">DBFX_ORDER</code> (<code class="inline">ORDERX</code>), <code
+              class="inline">DBFX_REINDEX</code>, <code class="inline">DBFX_SEEK</code> (<code
+              class="inline">SEEKX</code>), <code class="inline">DBFX_FOUND</code> (<code class="inline">FOUNDX</code>),
+            <code class="inline">DBFX_INDEXSEEK</code> (<code class="inline">INDEXSEEKX</code>), <code
+              class="inline">DBFX_KEYMATCH</code> (<code class="inline">KEYMATCHX</code>), <code
+              class="inline">DBFX_SETKEY</code>, <code class="inline">DBFX_SETFILTER</code>, <code
+              class="inline">DBFX_FILTER</code> (<code class="inline">FILTERX</code>), <code
+              class="inline">DBFX_SETRELATION</code></td>
+        </tr>
+        <tr>
+          <td><b>SQL, Queries &amp; Bulk DML</b></td>
+          <td><code class="inline">DBFX_SELECT</code> (<code class="inline">SELECTX</code>), <code
+              class="inline">DBFX_COUNT</code>, <code class="inline">DBFX_AGG</code>, <code
+              class="inline">DBFX_LOCATE</code>, <code class="inline">DBFX_CONTINUE</code>, <code
+              class="inline">DBFX_COPYTO</code>, <code class="inline">DBFX_DELETEFOR</code>, <code
+              class="inline">DBFX_REPLACEFOR</code>, <code class="inline">DBFX_PACK</code>, <code
+              class="inline">DBFX_ZAP</code>, <code class="inline">DBFX_APPENDFROM</code></td>
+        </tr>
+        <tr>
+          <td><b>Locking, Buffering &amp; Transactions</b></td>
+          <td><code class="inline">DBFX_RLOCK</code> (<code class="inline">RLOCKX</code>), <code
+              class="inline">DBFX_FLOCK</code> (<code class="inline">FLOCKX</code>), <code
+              class="inline">DBFX_UNLOCK</code> (<code class="inline">UNLOCKX</code>), <code
+              class="inline">DBFX_ISRLOCKED</code> (<code class="inline">ISRLOCKEDX</code>), <code
+              class="inline">DBFX_ISFLOCKED</code> (<code class="inline">ISFLOCKEDX</code>), <code
+              class="inline">DBFX_BUFFERING</code>, <code class="inline">DBFX_TABLEUPDATE</code> (<code
+              class="inline">TABLEUPDATEX</code>), <code class="inline">DBFX_TABLEREVERT</code> (<code
+              class="inline">TABLEREVERTX</code>), <code class="inline">DBFX_GETFLDSTATE</code> (<code
+              class="inline">GETFLDSTATEX</code>), <code class="inline">DBFX_OLDVAL</code> (<code
+              class="inline">OLDVALX</code>), <code class="inline">DBFX_CURVAL</code> (<code
+              class="inline">CURVALX</code>), <code class="inline">DBFX_GETNEXTMODIFIED</code> (<code
+              class="inline">GETNEXTMODIFIEDX</code>), <code class="inline">DBFX_BEGINTRANS</code>, <code
+              class="inline">DBFX_ENDTRANS</code>, <code class="inline">DBFX_ROLLBACK</code>, <code
+              class="inline">DBFX_TXNLEVEL</code> (<code class="inline">TXNLEVELX</code>), <code
+              class="inline">DBFX_FLUSH</code>, <code class="inline">DBFX_AUTOFLUSH</code></td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 23. NATIVE >16 MB VFP STRINGS -->
+    <section class="doc-card" id="native-strings">
+      <h3>23. Native &gt;16 MB VFP Strings (<code>SYS(5020)</code>) &amp; StringBuilder (<code>SB_*</code>)</h3>
+      <p>FoxPlus automatically lifts VFP 9's internal 16 MB (<code>16,777,184</code> byte) string ceiling to <b>128
+          MB</b>
+        on load (configurable up to 1 GB via <code class="inline">SYS(5020, nBytes)</code> or <code
+          class="inline">FOXP_CONFIG("maxStringBytes", nBytes)</code>) so native <code
+          class="inline">REPLICATE()</code>,
+        <code class="inline">+</code>, <code class="inline">FILETOSTR()</code>, <code class="inline">STRTOFILE()</code>,
+        and
+        Memo fields work seamlessly past 16 MB. For streaming assembly up to 1 GB, <code class="inline">SB_*</code> is
+        also available.
+        <b>Sample:</b> <code class="inline">samples\23_native_strings_over_16mb.prg</code>
+      </p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+? SYS(5020), FOXP_CONFIG("maxStringBytes")   &amp;&amp; 134217728 (128 MB default cap)
+lcBig = REPLICATE("FOXPLUS_", 2500000)  &amp;&amp; 22.5 MB native VFP string (&gt;16 MB!)
+? LEN(lcBig), AT("FOXPLUS_", lcBig, 2500000)
+STRTOFILE(lcBig, "C:\Temp\big22mb.txt", 0)
+lcBack = FILETOSTR("C:\Temp\big22mb.txt")</pre>
+      </div>
+      <table class="api-tbl">
+        <tr>
+          <th>StringBuilder Function</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td><code class="inline">SB_CREATE([nInitialCap])</code> / <code class="inline">SB_FREE(nH)</code></td>
+          <td>Creates an unmanaged &gt;16 MB native string buffer handle or releases it.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SB_APPEND(nH, cChunk)</code> / <code class="inline">SB_LEN(nH)</code></td>
+          <td>Appends arbitrary string chunks in O(1) amortized time and returns total byte length.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SB_GET(nH [, nOffset [, nLen]])</code> / <code
+              class="inline">SB_TOFILE(nH, cPath)</code></td>
+          <td>Extracts full/sliced string back into VFP or streams directly to disk with zero 16 MB limit.</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 24. BASE64 ENGINE -->
+    <section class="doc-card" id="base64-engine">
+      <h3>24. Base64 Encode, Decode &amp; File Streaming (<code>BASE64_*</code>)</h3>
+      <p>Fast Crypt32 Base64 engine supporting standard RFC 4648, URL-safe (<code class="inline">-</code>/<code
+          class="inline">_</code>),
+        unpadded, whitespace-wrapped strings, binary data, and chunked multi-megabyte file streaming.
+        <b>Sample:</b> <code class="inline">samples\24_base64_encode_decode_files.prg</code>
+      </p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+lcB64 = BASE64_ENCODE("Hello? नमस्ते", .F.)    &amp;&amp; Standard Base64
+lcUrl = BASE64_ENCODE("Hello? नमस्ते", .T.)    &amp;&amp; URL-safe, unpadded
+? BASE64_ISVALID(lcUrl), BASE64_DECODE(lcUrl)
+
+BASE64_ENCFILE("report.pdf", "report.b64.txt")  &amp;&amp; Streams directly to disk
+BASE64_DECFILE("report.b64.txt", "restored.pdf", .T.)</pre>
+      </div>
+    </section>
+
+    <!-- 25. UUID / GUID / ULID -->
+    <section class="doc-card" id="uuid-ulid">
+      <h3>25. UUID (v4 / v7), GUID &amp; Strictly Monotonic ULID (<code>UUID_*</code>, <code>GUID</code>,
+        <code>ULID*</code>)</h3>
+      <p>CSPRNG-backed unique identifiers: random RFC 4122 UUID v4 / GUIDs, time-ordered monotonic RFC 9562 UUID v7
+        (database index friendly), and 26-char strictly monotonic Crockford Base32 ULIDs with millisecond timestamp
+        extraction.
+        <b>Sample:</b> <code class="inline">samples\25_uuid_guid_ulid.prg</code>
+      </p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+lcU = UUID_V4()
+? lcU, UUID_ISVALID(lcU)  &amp;&amp; .T.
+? UUID_V7()               &amp;&amp; Monotonic v7 (database primary key friendly!)
+? UUID_TIME(UUID_V7())    &amp;&amp; Unix epoch milliseconds
+? GUID(.T.)               &amp;&amp; Uppercase braced Windows GUID "{...}"
+lcId = ULID()             &amp;&amp; 26-char Crockford Base32 monotonic ULID
+? lcId, ULID_TIME(lcId), ULID_ISVALID(lcId)</pre>
+      </div>
+    </section>
+
+    <!-- 26. FTP / FTPS / SFTP -->
+    <section class="doc-card" id="ftp-sftp">
+      <h3>26. Native FTP, FTPS / FTPES &amp; SFTP Client Engine (<code>FTP_*</code>, <code>SFTP_CONNECT</code>)</h3>
+      <p>Zero-external-DLL file transfer engine using Windows WinINet (plain FTP), System32 <code
+          class="inline">curl.exe</code>
+        (FTPS / FTPES explicit TLS), and Windows OpenSSH <code class="inline">sftp.exe</code> (key auth or headless
+        password
+        auth via <code class="inline">FoxPlus64.exe</code>). <b>Sample:</b> <code
+          class="inline">samples\26_ftp_ftps_sftp.prg</code></p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+lnH = FTP_CONNECT("ftp.example.com", "user", "pass", 21, .T., "FTP")  &amp;&amp; or "FTPES" / "FTPS"
+IF lnH &gt; 0
+    FTP_MKDIR(lnH, "uploads")
+    FTP_PUT(lnH, "C:\Temp\data.zip", "uploads/data.zip")
+    ? FTP_LIST(lnH, "uploads"), FTP_INFO(lnH)      &amp;&amp; JSON dir listing + session info
+    ? FTP_SIZE(lnH, "uploads/data.zip")
+    FTP_GET(lnH, "uploads/data.zip", "C:\Temp\downloaded.zip")
+    FTP_RENAME(lnH, "uploads/data.zip", "uploads/archive.zip")
+    FTP_DELETE(lnH, "uploads/archive.zip")
+    FTP_RMDIR(lnH, "uploads")
+    FTP_DISCONNECT(lnH)
+ELSE
+    ? FTP_LASTERROR()
+ENDIF
+
+* SFTP (SSH port 22, password or private key file):
+lnSftp = SFTP_CONNECT("sftp.example.com", "user", "C:\Keys\id_ed25519")</pre>
+      </div>
+    </section>
+
+    <!-- 27. VFP 9 IDE INTELLISENSE -->
+    <section class="doc-card" id="intellisense">
+      <h3>27. 32-Bit xBase IDE IntelliSense Setup (<code>Install_IntelliSense.prg</code>)</h3>
+      <p>Registers FoxPlus's exported functions (437 exports in <code class="inline">FoxPlus.fll</code>), <code
+          class="inline">18</code> commands, and <code class="inline">50</code> category popup triggers
+        (<code class="inline">FOXPLUS</code>, <code class="inline">XLSX</code>, <code class="inline">CSV</code>,
+        <code class="inline">XML</code>, <code class="inline">PDF</code>, <code class="inline">QR</code>,
+        <code class="inline">BARCODE</code>, <code class="inline">REGEX</code>, <code class="inline">MAIL</code>,
+        <code class="inline">IMAP</code>, <code class="inline">HTTP</code>, <code class="inline">JWT</code>,
+        <code class="inline">WS</code>, <code class="inline">DLG</code>, <code class="inline">WEBVIEW</code>,
+        <code class="inline">RAWPRINT</code>, <code class="inline">SERIAL</code>, <code class="inline">WATCH</code>,
+        <code class="inline">IMG</code>, <code class="inline">MAP</code>, <code class="inline">DT</code>,
+        <code class="inline">TOTP</code>, <code class="inline">CRED</code>, <code class="inline">HTTPSRV</code>,
+        <code class="inline">MEMX</code>, <code class="inline">DBX</code>, <code class="inline">ODBCX</code>,
+        <code class="inline">DOTNETX</code>, <code class="inline">UIX</code>, <code class="inline">DBFX</code>,
+        <code class="inline">SQLX</code>, <code class="inline">BASE64</code>, <code class="inline">UUID</code>,
+        <code class="inline">FTP</code>, <code class="inline">LICENSE</code>, etc.) into VFP 9's
+        <code class="inline">FoxCode.dbf</code> with automatic backup (<code
+          class="inline">foxcode_backup_foxplus.dbf</code>).
+        <b>Sample:</b> <code class="inline">samples\27_intellisense_setup.prg</code>
+      </p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">* Install or refresh FoxPlus IntelliSense entries (run once in VFP 9 IDE):
+DO Install_IntelliSense.prg
+
+* Type any trigger + SPACE in a .PRG / Command Window to browse functions:
+*   FOXPLUS   XLSX   PDF   MAIL   HTTP   JWT   WS   QR   REGEX   DLG   WEBVIEW
+*   RAWPRINT   SERIAL   WATCH   IMG   MAP   DT   XML   TOTP   CRED   HTTPSRV
+*   MEMX   DBX   DBFX   SQLX   ODBCX   DOTNETX   UIX   BASE64   UUID   FTP   LICENSE
+* Uninstall cleanly anytime:
+DO Install_IntelliSense.prg WITH .T.</pre>
+      </div>
+    </section>
+
+    <!-- 28. DEPLOYMENT & APP-BOUND LICENSING -->
+    <section class="doc-card" id="dist-protect">
+      <h3>28. Zero-VC++ End-User Deployment, License Activation
+        (<code>LICENSE_*</code>)</h3>
+      <p><b>Zero VC++ Redistributable Required:</b> Both <code class="inline">FoxPlus.fll</code> and
+        <code class="inline">FoxPlus64.exe</code> are statically linked (<code class="inline">/MT</code>) and depend
+        only on built-in Windows system DLLs. For end-user applications, ship your compiled protected <code
+          class="inline">.EXE</code>
+        alongside <code class="inline">FoxPlus.fll</code>, <code class="inline">FoxPlus64.exe</code>, and standard
+        VFP 9 SP2 runtime files (<code class="inline">vfp9r.dll</code>, <code class="inline">vfp9renu.dll</code>,
+        <code class="inline">msvcr71.dll</code>, <code class="inline">gdiplus.dll</code>) — <b>no <code
+            class="inline">foxplus.lic</code>
+          needed on end-user PCs!</b>
+      </p>
+      <p><b>Licensing Modes &amp; <code class="inline">foxplus.lic</code> Lookup Priority:</b></p>
+      <table class="api-tbl">
+        <tr>
+          <th>Mode</th>
+          <th>How It Works</th>
+          <th>Copy Protection &amp; Lookup Paths</th>
+        </tr>
+        <tr>
+          <td><code class="inline">APP_BOUND</code><br>(End-User <code class="inline">.EXE</code>)</td>
+          <td>When compiled with <code class="inline">SET PROTECTION ON</code> under a licensed developer (<code
+              class="inline">--allow-build 1</code>),
+            <code class="inline">BUILD EXE</code> / <code class="inline">EXE_PROTECT()</code> compresses &amp; encrypts
+            the <code class="inline">.APP</code> in adaptive LZMS + AES-256-GCM chunks (<code
+              class="inline">FOXP_ENC_V4</code>,
+            <code class="inline">RT_RCDATA #9242</code>) and embeds an RSA-2048 signed App-Bound Token (<code
+              class="inline">RT_RCDATA #9243</code>) sealed by HMAC-SHA256.
+          </td>
+          <td>Runs royalty-free on any end-user PC ONLY when hosted by that sealed <code class="inline">.EXE</code>.
+            Copying
+            <code class="inline">FoxPlus.fll</code> or <code class="inline">FoxPlus64.exe</code> into another app or
+            IDE fails (<code class="inline">allowBuildExe</code> is forced <code class="inline">.F.</code>).
+          </td>
+        </tr>
+        <tr>
+          <td><code class="inline">DEV_LICENSE</code><br>(VFP 9 IDE / Testers)</td>
+          <td>Verifies RSA-2048 SHA-256 signature on <code class="inline">foxplus.lic</code> against the public key
+            compiled into <code class="inline">FoxPlus.fll</code> (private key stays offline). Supports Machine ID
+            locking (<code class="inline">LICENSE_MACHINEID()</code>), expiry dates, and <code
+              class="inline">allowBuildExe</code> control.</td>
+          <td>Searched automatically on FLL load in exact priority order:<br>
+            1) <code class="inline">%FOXPLUS_LICENSE%</code> env var<br>
+            2) Folder containing <code class="inline">FoxPlus.fll</code><br>
+            3) Folder containing host <code class="inline">.exe</code><br>
+            4) <code class="inline">%LOCALAPPDATA%\FoxPlus\foxplus.lic</code><br>
+            5) <code class="inline">%ProgramData%\FoxPlus\foxplus.lic</code></td>
+        </tr>
+      </table>
+
+      <h4 style="margin-top:18px;margin-bottom:8px;color:#0f172a;">Licensing &amp; Terms API Functions (Always Callable
+        Before Activation)</h4>
+      <table class="api-tbl">
+        <tr>
+          <th>Function Signature</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td><code class="inline">LICENSE_MACHINEID()</code></td>
+          <td>Returns deterministic HWID (<code class="inline">XXXX-XXXX-...</code>) from Windows <code
+              class="inline">MachineGuid</code>, OS drive volume serial, and CPU vendor.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">LICENSE_STATUS()</code></td>
+          <td>Returns JSON with <code class="inline">licensed</code>, <code class="inline">mode</code> (<code
+              class="inline">APP_BOUND</code>/<code class="inline">DEV_LICENSE</code>/<code
+              class="inline">UNLICENSED</code>), <code class="inline">reason</code>, <code
+              class="inline">allowBuildExe</code>, <code class="inline">owner</code>, <code
+              class="inline">machineId</code>, <code class="inline">expiryUtc</code>, and <code
+              class="inline">appExpiryUtc</code>.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">LICENSE_ACTIVATE(cLicPathOrJson)</code></td>
+          <td>Activates the current session in memory from a <code class="inline">.lic</code> file path OR inline JSON
+            string without reloading the FLL (save <code class="inline">foxplus.lic</code> into a lookup folder for
+            persistence).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">TERMS_STATUS()</code> / <code class="inline">TERMS_SHOW([lForce])</code> / <code
+              class="inline">TERMS_RESET()</code></td>
+          <td>Queries acceptance state, displays the developer Terms &amp; Conditions prompt, or resets saved
+            acceptance.</td>
+        </tr>
+      </table>
+
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+? LICENSE_MACHINEID()                      &amp;&amp; Send to publisher for HWID-locked keys
+? LICENSE_STATUS()                         &amp;&amp; JSON: {"licensed":true,"mode":"DEV_LICENSE",...}
+* ? LICENSE_ACTIVATE("C:\Temp\foxplus.lic")  &amp;&amp; or pass raw JSON string '{"payload":...,"signature":...}'
+
+* Build compressed + encrypted + App-Bound end-user EXE (zero .lic needed on client PCs):
+SET PROTECTION ON
+BUILD EXE "D:\Release\MyApp.exe" FROM MyProj.pjx
+? EXE_VERIFY("D:\Release\MyApp.exe")       &amp;&amp; vaultVersion:4, compressed:true, appBoundToken:true</pre>
+      </div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\28_licensing_and_app_binding.prg</code></p>
+    </section>
+
+    <!-- 29. CREATE TEST 4 GB DBF & LARGE FPT -->
+    <section class="doc-card" id="test-4gb-dbf">
+      <h3>29. Create Test 4 GB (or &gt;4 GB) <code>.DBF</code> &amp; Large <code>.FPT</code> File</h3>
+      <p>Ready-to-run generator script for testing VFP 9's 2 GB–4 GB limit (<code class="inline">SET LARGEDBF ON</code>
+        with native
+        <code class="inline">USE</code>, <code class="inline">GO TOP</code>, <code class="inline">GO BOTTOM</code>,
+        <code class="inline">APPEND BLANK</code>,
+        <code class="inline">REPLACE</code>, <code class="inline">RLOCK()</code>, and <code class="inline">FLUSH</code>)
+        or <code class="inline">&gt;4 GB</code>
+        clean-room tables via <code class="inline">USEX</code>. Uses fast NTFS sparse allocation by default (&lt;1 s,
+        &lt;1 MB physical disk) or real disk bytes via parameter 8.
+      </p>
+      <table class="api-tbl">
+        <tr>
+          <th>Parameter</th>
+          <th>Default / Meaning</th>
+        </tr>
+        <tr>
+          <td><code class="inline">Param 1..3 (tlSilent, tlPassed, tcOutput)</code></td>
+          <td>Silent harness mode + returned pass flag and summary text</td>
+        </tr>
+        <tr>
+          <td><code class="inline">Param 4 (tcOutFolder)</code></td>
+          <td>Target output directory (default: <code class="inline">samples\big_dbf_test\</code>)</td>
+        </tr>
+        <tr>
+          <td><code class="inline">Param 5 (tnDbfSizeGB)</code></td>
+          <td>Target <code class="inline">.DBF</code> size in GB (<code class="inline">3.90</code> for native 4 GB limit
+            test; <code class="inline">&gt;=4.0</code> for <code class="inline">USEX</code>)</td>
+        </tr>
+        <tr>
+          <td><code class="inline">Param 6 (tnFptSizeGB)</code></td>
+          <td>Target <code class="inline">.FPT</code> memo file size in GB (default <code class="inline">2.50</code> GB)
+          </td>
+        </tr>
+        <tr>
+          <td><code class="inline">Param 7 (tlKeepFiles)</code></td>
+          <td><code class="inline">.T.</code> keeps <code class="inline">test_4gb.dbf</code> &amp; <code
+              class="inline">test_4gb.fpt</code> on disk for inspection</td>
+        </tr>
+        <tr>
+          <td><code class="inline">Param 8 (tlRealDisk)</code></td>
+          <td><code class="inline">.F.</code> fast NTFS sparse (&lt;1 s); <code class="inline">.T.</code> writes real
+            physical bytes in 4 MB chunks</td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">* Default: creates 3.90 GB .DBF + 2.50 GB .FPT in samples\big_dbf_test\ (NTFS sparse, &lt;1 MB disk):
+DO samples\29_create_4gb_dbf_and_large_fpt.prg
+
+* Custom folder &amp; physical bytes on disk:
+DO samples\29_create_4gb_dbf_and_large_fpt.prg WITH .F., llOk, lcOut, "D:\BigTest", 3.90, 2.50, .T., .T.</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        Mode=Native VFP9 (SET LARGEDBF ON) | Sparse=.T.
+        DBF: ...\test_4gb.dbf (3.900 GB / 4187593125 bytes)
+        FPT: ...\test_4gb.fpt (2.500 GB / 2684354624 bytes)
+        RECCOUNT=41875927 | TopMemo=FIRST_MEMO_BLOCK | BotMemo=MEMO_STORED_PAST_2_5GB_OK! | RLOCK=.T.</div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\29_create_4gb_dbf_and_large_fpt.prg</code></p>
+    </section>
+
+    <!-- 30. ZERO-OFFICE EXCEL (.XLSX) & CSV -->
+    <section class="doc-card" id="xlsx-csv">
+      <h3>30. Zero-Office Excel (<code>XLSX_*</code>) &amp; RFC-4180 CSV (<code>CSV_*</code>)</h3>
+      <p>Native OpenXML (<code class="inline">.xlsx</code>) and RFC-4180 <code class="inline">.csv</code>
+        exporter/importer with zero Microsoft Office or Excel COM dependency. Supports &gt;65,535 rows, embedded
+        quotes/newlines, and full UTF-8 Unicode.</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Function</th>
+          <th>Signature &amp; Return Value</th>
+        </tr>
+        <tr>
+          <td><code class="inline">XLSX_EXPORT</code></td>
+          <td><code class="inline">(cAlias, cOutFile [, cSheetName [, lHeaders]])</code> &rarr; Exported rows or <code
+              class="inline">-1</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">XLSX_SHEETS</code></td>
+          <td><code class="inline">(cXlsxFile)</code> &rarr; JSON array of worksheet names</td>
+        </tr>
+        <tr>
+          <td><code class="inline">XLSX_READJSON</code></td>
+          <td><code class="inline">(cXlsxFile [, vSheet [, lFirstRowHeaders]])</code> &rarr; JSON array of rows</td>
+        </tr>
+        <tr>
+          <td><code class="inline">XLSX_IMPORT</code></td>
+          <td><code class="inline">(cXlsxFile, cCursorAlias [, vSheet [, lHeaders]])</code> &rarr; Imported rows or
+            <code class="inline">-1</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">CSV_EXPORT</code></td>
+          <td><code class="inline">(cAlias, cOutFile [, cDelim [, lHeaders [, lUtf8Bom]]])</code> &rarr; Exported rows
+            or <code class="inline">-1</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">CSV_IMPORT</code></td>
+          <td><code class="inline">(cCsvFile, cCursorAlias [, cDelim [, lFirstRowHeaders]])</code> &rarr; Imported rows
+            or <code class="inline">-1</code></td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+? XLSX_EXPORT("curSmpOffice", "orders.xlsx", "Invoices", .T.)
+? XLSX_SHEETS("orders.xlsx")
+? XLSX_READJSON("orders.xlsx", "Invoices", .T.)
+? XLSX_IMPORT("orders.xlsx", "curXlsBack", 1, .T.)
+? CSV_EXPORT("curSmpOffice", "orders.csv", ",", .T., .T.)
+? CSV_IMPORT("orders.csv", "curCsvBack", ",", .T.)</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        XLSX Export=2 Sheets=["Invoices"] Import=2 | CSV Export=2 Import=2
+        XLSX JSON=[{"ID":"101","PARTY":"Alpha
+        नमस्ते","AMT":"1250.75","ACTIVE":"true","BILLDT":"2026-11-28"},{"ID":"102","PARTY":"Quoted, \"Beta\"
+        中文","AMT":"999","ACTIVE":"false","BILLDT":"2026-11-29"}]</div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\30_xlsx_and_csv_engine.prg</code></p>
+    </section>
+
+    <!-- 31. NATIVE PDF ENGINE -->
+    <section class="doc-card" id="pdf-engine">
+      <h3>31. Native PDF Create, Merge, Split, Watermark &amp; FRX Export (<code>PDF_*</code>)</h3>
+      <p>Zero-printer-driver PDF engine using pure C++ &amp; GDI+: draw UTF-8 text, lines, rectangles, and images,
+        convert VFP <code class="inline">.FRX</code> reports directly to PDF via <code
+          class="inline">FoxPlus_ReportToPdf()</code>, or merge, split, and watermark existing PDFs.</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Function</th>
+          <th>Signature &amp; Return Value</th>
+        </tr>
+        <tr>
+          <td><code class="inline">PDF_CREATE / ADDPAGE</code></td>
+          <td><code class="inline">PDF_CREATE([nPageW [, nPageH]])</code> &rarr; <code class="inline">hPdf</code>
+            (default A4 595&times;842); <code class="inline">PDF_ADDPAGE(hPdf [, nW [, nH]])</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">PDF_TEXT / RECT / LINE / IMAGE</code></td>
+          <td><code class="inline">PDF_TEXT(hPdf, nX, nY, cUtf8 [, nSz [, cFont [, cHex]]])</code>; <code
+              class="inline">PDF_RECT(...)</code>; <code class="inline">PDF_LINE(...)</code>; <code
+              class="inline">PDF_IMAGE(hPdf, cImg, nX, nY, nW, nH)</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">PDF_SAVE / PDF_CLOSE</code></td>
+          <td><code class="inline">PDF_SAVE(hPdf, cOutPdfPath)</code> &rarr; <code class="inline">.T./.F.</code>; <code
+              class="inline">PDF_CLOSE([hPdf])</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">PDF_FROM_IMAGE / PDF_INFO</code></td>
+          <td><code class="inline">PDF_FROM_IMAGE(cImgPaths, cOutPdf [, nW [, nH]])</code>; <code
+              class="inline">PDF_INFO(cPdfPath)</code> &rarr; JSON</td>
+        </tr>
+        <tr>
+          <td><code class="inline">PDF_MERGE / SPLIT / WATERMARK</code></td>
+          <td><code class="inline">PDF_MERGE(cPdfPaths, cOut)</code>; <code
+              class="inline">PDF_SPLIT(cPdf, nStart, nEnd, cOut)</code>; <code
+              class="inline">PDF_WATERMARK(cIn, cOut, cText [, nSz [, cHex]])</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">FoxPlus_ReportToPdf</code></td>
+          <td><code class="inline">(tcFrxPath, tcOutPdfPath [, tcAlias [, tnW [, tnH]]])</code> &rarr; Page count or
+            <code class="inline">-1</code></td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">hPdf = PDF_CREATE(595, 842)
+= PDF_TEXT(hPdf, 50, 760, "Invoice #2026 - नमस्ते", 16, "Segoe UI", "#1E3A8A")
+= PDF_IMAGE(hPdf, "qr.png", 440, 620, 100, 100)
+= PDF_SAVE(hPdf, "invoice.pdf")
+= PDF_CLOSE(hPdf)
+= PDF_MERGE("invoice.pdf|terms.pdf", "bundle.pdf")
+= PDF_SPLIT("bundle.pdf", 1, 2, "pages12.pdf")
+= PDF_WATERMARK("pages12.pdf", "final.pdf", "PAID", 44, "#16A34A")
+? PDF_INFO("final.pdf")
+? FoxPlus_ReportToPdf("myreport.frx", "report.pdf", "curData")</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        Merged={"valid":true,"version":"1.4","pages":3,"bytes":6576}
+        Split={"valid":true,"version":"1.4","pages":2,"bytes":1498}
+        Watermarked={"valid":true,"version":"1.4","pages":2,"bytes":1815} | FRX_Pages=1</div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\31_pdf_create_merge_split_watermark.prg</code></p>
+    </section>
+
+    <!-- 32. SMTP TLS / OAUTH2 EMAIL & IMAP -->
+    <section class="doc-card" id="mail-imap">
+      <h3>32. SMTP TLS 1.2/1.3 / OAuth2 Email &amp; IMAP Client (<code>MAIL_*</code>, <code>IMAP_*</code>)</h3>
+      <p>Send UTF-8 HTML emails with MIME file attachments via Windows Schannel TLS 1.2/1.3 (<code
+          class="inline">STARTTLS</code>, <code class="inline">SSL</code>, <code class="inline">NONE</code>; auth <code
+          class="inline">LOGIN</code>, <code class="inline">PLAIN</code>, <code class="inline">XOAUTH2</code>) and
+        inspect mailboxes with <code class="inline">IMAP_*</code> without CDO or Outlook.</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Function</th>
+          <th>Signature &amp; Return Value</th>
+        </tr>
+        <tr>
+          <td><code class="inline">MAIL_SEND</code></td>
+          <td><code
+              class="inline">(cHost, nPort, cUser, cPass, cFrom, cTo, cSubj, cBody [, lHtml [, cAttach [, cTls [, cAuth]]]])</code>
+            &rarr; <code class="inline">.T./.F.</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">MAIL_LASTERROR</code></td>
+          <td><code class="inline">()</code> &rarr; Last SMTP or IMAP error string</td>
+        </tr>
+        <tr>
+          <td><code class="inline">IMAP_CONNECT</code></td>
+          <td><code class="inline">(cHost, nPort, cUser, cPass [, lUseSsl])</code> &rarr; <code
+              class="inline">hImap</code> (&gt;0)</td>
+        </tr>
+        <tr>
+          <td><code class="inline">IMAP_CMD</code></td>
+          <td><code class="inline">(hImap, cCmd)</code> &rarr; JSON <code class="inline">{ok, tag, status, lines}</code>
+          </td>
+        </tr>
+        <tr>
+          <td><code class="inline">IMAP_CLOSE</code></td>
+          <td><code class="inline">([hImap])</code> &rarr; <code class="inline">.T./.F.</code></td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">? MAIL_SEND("smtp.gmail.com", 587, "me@gmail.com", cAppPassOrOAuth, ;
+            "me@gmail.com", "client@co.com", "Invoice नमस्ते", ;
+            "&lt;b&gt;Order Confirmed&lt;/b&gt;", .T., "invoice.pdf", "STARTTLS", "LOGIN")
+
+hImap = IMAP_CONNECT("imap.gmail.com", 993, "me@gmail.com", cAppPass, .T.)
+IF hImap &gt; 0
+    ? IMAP_CMD(hImap, "SELECT INBOX")
+    = IMAP_CLOSE(hImap)
+ENDIF</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        MAIL_SEND=.T. (MIME bytes=609) | IMAP SELECT={"ok":true,"tag":"A0002","status":"OK [READ-WRITE] SELECT
+        completed","lines":["* 3 EXISTS"]}</div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\32_smtp_mail_and_imap.prg</code></p>
+    </section>
+
+    <!-- 33. HTTP UPLOAD, JWT & WEBSOCKET -->
+    <section class="doc-card" id="http-jwt-ws">
+      <h3>33. Modern HTTP Upload, JWT (<code>HS256/RS256</code>) &amp; WebSockets (<code>HTTP_*</code>,
+        <code>JWT_*</code>, <code>WS_*</code>)</h3>
+      <p>Structured WinHTTP requests returning full status/headers/body JSON, multipart <code
+          class="inline">form-data</code> file uploads, native <code class="inline">HS256/HS384/HS512/RS256</code> JWT
+        signing &amp; verification, and bidirectional WinHTTP WebSocket clients.</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Function</th>
+          <th>Signature &amp; Return Value</th>
+        </tr>
+        <tr>
+          <td><code class="inline">HTTP_REQUEST</code></td>
+          <td><code class="inline">(cMethod, cUrl [, cHeaders [, cBody [, nTimeoutMs [, cOutFile]]]])</code> &rarr; JSON
+            <code class="inline">{ok,status,bytes,headers,body,error}</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">HTTP_UPLOAD</code></td>
+          <td><code class="inline">(cUrl, cField, cLocalFile [, cExtraFieldsJson [, cHeaders [, nTimeoutMs]]])</code>
+            &rarr; JSON</td>
+        </tr>
+        <tr>
+          <td><code class="inline">JWT_SIGN / VERIFY / DECODE</code></td>
+          <td><code class="inline">JWT_SIGN(cPayloadJson, cKey [, cAlgo])</code>; <code
+              class="inline">JWT_VERIFY(cTok, cKey [, lCheckExp])</code>; <code class="inline">JWT_DECODE(cTok)</code>
+          </td>
+        </tr>
+        <tr>
+          <td><code class="inline">WS_CONNECT / SEND / RECV / CLOSE</code></td>
+          <td><code class="inline">WS_CONNECT(cWsUrl [, cHeaders [, nTimeoutMs]])</code>; <code
+              class="inline">WS_SEND(hWs, cData [, lBinary])</code>; <code class="inline">WS_RECV(hWs)</code>; <code
+              class="inline">WS_CLOSE([hWs])</code></td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">lcResp = HTTP_REQUEST("GET", "https://api.example.com/ping")
+lcUp   = HTTP_UPLOAD("https://api.example.com/upload", "doc", "report.pdf", '{"tag":"v1"}')
+lcTok  = JWT_SIGN('{"sub":"u101","role":"admin","exp":2999999999}', "MySecret", "HS256")
+? JWT_VERIFY(lcTok, "MySecret", .T.)
+
+hWs = WS_CONNECT("ws://127.0.0.1:8080/")
+= WS_SEND(hWs, "Hello FoxPlus WS")
+? WS_RECV(hWs)
+= WS_CLOSE(hWs)</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        HTTP={"ok":true,"status":200,"bytes":21,...,"body":"{\"pong\":true,\"vfp\":9}"}
+        UPLOAD={"ok":true,"status":200,"bytes":17,...,"body":"{\"uploaded\":true}"}
+        JWT_HS256={"valid":true,"expired":false,"alg":"HS256","payload":{"sub":"u101","role":"admin","exp":2999999999},"error":""}
+        WS_RECV={"ok":true,"type":"BINARY","data":"Hello FoxPlus WS"}</div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\33_http_jwt_and_websocket.prg</code></p>
+    </section>
+
+    <!-- 34. QR & BARCODES -->
+    <section class="doc-card" id="qr-barcode">
+      <h3>34. Zero-Font ISO-18004 QR Codes &amp; 1D Barcodes (<code>QR_*</code>, <code>BARCODE_GENERATE</code>)</h3>
+      <p>Pure C++ QR Code and 1D barcode renderer requiring zero barcode fonts: generates crisp <code
+          class="inline">.png</code> or <code class="inline">.svg</code> files (and Base64 PNG strings for HTML
+        reports/WebView) for GST e-Invoicing, UPI links, shipping labels, and retail SKUs.</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Function</th>
+          <th>Signature &amp; Return Value</th>
+        </tr>
+        <tr>
+          <td><code class="inline">QR_GENERATE</code></td>
+          <td><code class="inline">(cUtf8Text, cOutPath [, nModulePx [, cEcLevel [, cFgHex [, cBgHex]]]])</code> &rarr;
+            <code class="inline">.T./.F.</code> (<code class="inline">L/M/Q/H</code>)</td>
+        </tr>
+        <tr>
+          <td><code class="inline">QR_BASE64</code></td>
+          <td><code class="inline">(cUtf8Text [, nModulePx [, cEcLevel]])</code> &rarr; Base64 PNG string</td>
+        </tr>
+        <tr>
+          <td><code class="inline">BARCODE_GENERATE</code></td>
+          <td><code class="inline">(cText, cOutPath [, cType [, nModulePx [, nHeightPx [, lShowText]]]])</code> &rarr;
+            <code class="inline">.T./.F.</code> (<code class="inline">CODE128/CODE39/EAN13/EAN8</code>)</td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">= QR_GENERATE("upi://pay?pa=shop@upi&amp;am=499", "qr.png", 6, "M")
+lcB64 = QR_BASE64("FoxPlus QR Data", 4, "M")
+= BARCODE_GENERATE("INV-2026-0091", "code128.png", "CODE128", 2, 70, .T.)
+= BARCODE_GENERATE("8901234567892", "ean13.svg", "EAN13", 3, 80, .T.)</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        QR_PNG={"valid":true,"width":246,"height":246,"frames":1,"dpiX":96.0,"dpiY":96.0,"bytes":4548} |
+        QR_BASE64_LEN=1520
+        CODE128_PNG={"valid":true,"width":396,"height":98,"frames":1,"dpiX":96.0,"dpiY":96.0,"bytes":6477} |
+        SVG_EAN13=OK</div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\34_qr_and_barcodes.prg</code></p>
+    </section>
+
+    <!-- 35. NATIVE REGEX -->
+    <section class="doc-card" id="regex-engine">
+      <h3>35. Future-Proof Pure C++ UTF-8 Regex Engine (<code>REGEX_*</code>)</h3>
+      <p>Replaces <code class="inline">VBScript.RegExp</code> (deprecated on modern Windows 11) with a zero-dependency
+        C++ UTF-8 regular expression engine supporting character classes, quantifiers, groups, backreference replacement
+        (<code class="inline">$0..$9</code>), and case-insensitive <code class="inline">"i"</code> / multiline <code
+          class="inline">"m"</code> flags.</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Function</th>
+          <th>Signature &amp; Return Value</th>
+        </tr>
+        <tr>
+          <td><code class="inline">REGEX_MATCH</code></td>
+          <td><code class="inline">(cText, cPattern [, cFlags])</code> &rarr; <code class="inline">.T./.F.</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">REGEX_FIND</code></td>
+          <td><code class="inline">(cText, cPattern [, cFlags])</code> &rarr; JSON array <code
+              class="inline">[{match,pos,len,bytePos,byteLen,groups}]</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">REGEX_EXTRACT</code></td>
+          <td><code class="inline">(cText, cPattern [, nGroup [, cFlags]])</code> &rarr; Matched substring or capture
+            group</td>
+        </tr>
+        <tr>
+          <td><code class="inline">REGEX_REPLACE</code></td>
+          <td><code class="inline">(cText, cPattern, cRepl [, cFlags])</code> &rarr; Replaced string (<code
+              class="inline">$0..$9</code> supported)</td>
+        </tr>
+        <tr>
+          <td><code class="inline">REGEX_SPLIT</code></td>
+          <td><code class="inline">(cText, cPattern [, cFlags])</code> &rarr; JSON array of split tokens</td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">? REGEX_MATCH("kalpesh@company.co.in", "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$", "i")
+? REGEX_EXTRACT("GSTIN: 24ABCDE1234F1Z5 ok", "([0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]Z[0-9A-Z])", 1)
+? REGEX_REPLACE("Date: 2026-11-28", "(\d{4})-(\d{2})-(\d{2})", "$3/$2/$1")
+? REGEX_SPLIT("one,  two;three | four", "[,;|]\s*")
+? REGEX_FIND("Inv #104 ($250.50) &amp; #105 ($99.00)", "#(\d+)\s*\(\$(\d+\.\d{2})\)", "")</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        EmailMatch=.T. | GSTIN=24ABCDE1234F1Z5 | Replace=Date: 28/11/2026
+        Split=["one","two","three","four"]
+        Find=[{"match":"#104 ($250.50)","pos":5,"len":14,"bytePos":5,"byteLen":14,"groups":["#104
+        ($250.50)","104","250.50"]},{"match":"#105 ($99.00)","pos":26,"len":13,"bytePos":26,"byteLen":13,"groups":["#105
+        ($99.00)","105","99.00"]}]</div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\35_native_regex_engine.prg</code></p>
+    </section>
+
+    <!-- 36. DIALOGS & WEBVIEW -->
+    <section class="doc-card" id="dlg-webview">
+      <h3>36. Modern Explorer Dialogs (<code>DLG_*</code>) &amp; Embedded WebView Host (<code>WEBVIEW_*</code>)</h3>
+      <p>Native Vista/Windows 11 Common Item Dialogs (<code class="inline">IFileOpenDialog</code> / <code
+          class="inline">IFileSaveDialog</code> with multi-select, UTF-8 paths, and folder picking that replace legacy
+        VFP <code class="inline">GETFILE()</code>) plus a modern embedded browser host with live JS evaluation via <code
+          class="inline">IDispatchEx</code>.</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Function</th>
+          <th>Signature &amp; Return Value</th>
+        </tr>
+        <tr>
+          <td><code class="inline">DLG_OPENFILE / SAVEFILE / FOLDER</code></td>
+          <td><code class="inline">DLG_OPENFILE([cTitle [, cFilter [, cInitDir [, lMulti]]]])</code>; <code
+              class="inline">DLG_SAVEFILE(...)</code>; <code class="inline">DLG_FOLDER([cTitle [, cInitDir]])</code>
+          </td>
+        </tr>
+        <tr>
+          <td><code class="inline">WEBVIEW_INFO</code></td>
+          <td><code class="inline">()</code> &rarr; JSON <code
+              class="inline">{webview2Installed, webview2Version, oleHostReady}</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">WEBVIEW_CREATE / MOVE / DESTROY</code></td>
+          <td><code class="inline">WEBVIEW_CREATE(nParentHwnd, nX, nY, nW, nH [, cUrl])</code> &rarr; <code
+              class="inline">hWv</code>; <code class="inline">WEBVIEW_MOVE(...)</code>; <code
+              class="inline">WEBVIEW_DESTROY([hWv])</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">WEBVIEW_NAVIGATE / SETHTML / EXECJS</code></td>
+          <td><code class="inline">WEBVIEW_NAVIGATE(hWv, cUrl)</code>; <code
+              class="inline">WEBVIEW_SETHTML(hWv, cHtml)</code>; <code class="inline">WEBVIEW_EXECJS(hWv, cJs)</code>
+          </td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">? WEBVIEW_INFO()
+hWv = WEBVIEW_CREATE(ThisForm.HWnd, 10, 10, 440, 200)
+= WEBVIEW_SETHTML(hWv, "&lt;html&gt;&lt;body&gt;&lt;h3 id='h'&gt;FoxPlus WebView&lt;/h3&gt;&lt;/body&gt;&lt;/html&gt;")
+? WEBVIEW_EXECJS(hWv, "String(21 * 2) + ' ' + document.getElementById('h').innerHTML")
+= WEBVIEW_DESTROY(hWv)
+
+* Modern multi-select Explorer file picker:
+lcFiles = DLG_OPENFILE("Select Files", "FoxPro PRG|*.prg|All Files|*.*", "samples", .T.)</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        Info={"webview2Installed":true,"webview2Version":"158.0.4370.45","oleHostReady":true} | EXECJS=42 FoxPlus
+        WebView</div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\36_modern_dialogs_and_webview.prg</code></p>
+    </section>
+
+    <!-- 37. RAW PRINTER & SERIAL PORTS -->
+    <section class="doc-card" id="rawprint-serial">
+      <h3>37. USB/LAN Raw Thermal Printer (<code>RAWPRINT_*</code>) &amp; Serial COM Ports (<code>SERIAL_*</code>)</h3>
+      <p>Bypass GDI report drivers to send raw ESC/POS POS receipts, cash-drawer kicks, or ZPL barcode labels straight
+        to Windows spoolers (<code class="inline">RAWPRINT_*</code>), and read/write COM1–COM256 weighing scales,
+        barcode scanners, or PLCs directly without <code class="inline">MSComm32.ocx</code> (<code
+          class="inline">SERIAL_*</code>).</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Function</th>
+          <th>Signature &amp; Return Value</th>
+        </tr>
+        <tr>
+          <td><code class="inline">RAWPRINT_LIST / SEND / LASTERROR</code></td>
+          <td><code class="inline">RAWPRINT_LIST()</code> &rarr; JSON printers; <code
+              class="inline">RAWPRINT_SEND(cPrinter, cRaw [, cDoc])</code> &rarr; bytes/<code class="inline">-1</code>;
+            <code class="inline">RAWPRINT_LASTERROR()</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">SERIAL_LIST / OPEN / WRITE / READ / CLOSE</code></td>
+          <td><code class="inline">SERIAL_LIST()</code> &rarr; JSON COM ports; <code
+              class="inline">SERIAL_OPEN(cPort [, nBaud [, nBits [, cParity [, nStop [, nTimeout]]]]])</code> &rarr;
+            <code class="inline">hSer</code>; <code class="inline">SERIAL_WRITE(hSer, cBytes)</code>; <code
+              class="inline">SERIAL_READ(hSer [, nMax])</code>; <code class="inline">SERIAL_CLOSE([hSer])</code></td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">? RAWPRINT_LIST()
+? SERIAL_LIST()
+
+* Example ESC/POS raw receipt:
+* ? RAWPRINT_SEND("EPSON TM-T82", CHR(27)+"@"+"HELLO FOXPLUS"+CHR(10)+CHR(29)+"V"+CHR(66)+CHR(0))
+
+* Example COM weighing scale read:
+* hCom = SERIAL_OPEN("COM3", 9600, 8, "N", 1, 200)
+* = SERIAL_WRITE(hCom, "R" + CHR(13))
+* ? SERIAL_READ(hCom, 64)
+* = SERIAL_CLOSE(hCom)</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        Printers=[{"name":"Wondershare PDFelement Toolbox","port":"...","driver":"..."},...]
+        SerialPorts=["COM1","COM4","COM5","COM8","COM7","COM6","COM3"] | SafeMissingProbe=OpenPrinterW failed (1801)
+      </div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\37_raw_printer_and_serial_ports.prg</code></p>
+    </section>
+
+    <!-- 38. REALTIME FOLDER WATCHER -->
+    <section class="doc-card" id="folder-watch">
+      <h3>38. Real-Time Folder Watcher (<code>WATCH_*</code>)</h3>
+      <p>Event-driven <code class="inline">ReadDirectoryChangesW</code> background watcher capturing <code
+          class="inline">ADDED</code>, <code class="inline">MODIFIED</code>, <code class="inline">REMOVED</code>, <code
+          class="inline">RENAMED_OLD</code>, and <code class="inline">RENAMED_NEW</code> events on UTF-8 paths without
+        expensive <code class="inline">ADIR()</code> timer polling.</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Function</th>
+          <th>Signature &amp; Return Value</th>
+        </tr>
+        <tr>
+          <td><code class="inline">WATCH_START</code></td>
+          <td><code class="inline">(cFolderPath [, lSubtree [, nFilter]])</code> &rarr; <code
+              class="inline">hWatch</code> (&gt;0)</td>
+        </tr>
+        <tr>
+          <td><code class="inline">WATCH_POLL</code></td>
+          <td><code class="inline">(hWatch)</code> &rarr; JSON array <code class="inline">[{action, file}]</code>
+            (non-blocking drain)</td>
+        </tr>
+        <tr>
+          <td><code class="inline">WATCH_STOP</code></td>
+          <td><code class="inline">([hWatch])</code> &rarr; <code class="inline">.T./.F.</code> (0 stops all watchers)
+          </td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">hWatch = WATCH_START("D:\Inbox", .T.)
+* ... files created / modified / deleted (UTF-8 filenames supported) ...
+? WATCH_POLL(hWatch)
+= WATCH_STOP(hWatch)</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        WatchHandle=1 |
+        Events=[{"action":"ADDED","file":"arrival_नमस्ते.txt"},{"action":"MODIFIED","file":"arrival_नमस्ते.txt"},{"action":"REMOVED","file":"arrival_नमस्ते.txt"}]
+      </div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\38_realtime_folder_watcher.prg</code></p>
+    </section>
+
+    <!-- 39. IMAGE ENGINE (WIC) -->
+    <section class="doc-card" id="img-wic">
+      <h3>39. Inbox WIC Image Info, Resize, Crop &amp; Convert (<code>IMG_*</code>)</h3>
+      <p>High-quality Fant-scaled image resizing, rectangular cropping, metadata inspection, and format conversion
+        (<code class="inline">PNG / JPG / BMP / TIFF / GIF</code>) powered directly by Windows Imaging Component (WIC).
+      </p>
+      <table class="api-tbl">
+        <tr>
+          <th>Function</th>
+          <th>Signature &amp; Return Value</th>
+        </tr>
+        <tr>
+          <td><code class="inline">IMG_INFO</code></td>
+          <td><code class="inline">(cPath)</code> &rarr; JSON <code
+              class="inline">{valid,width,height,frames,dpiX,dpiY,bytes}</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">IMG_RESIZE</code></td>
+          <td><code class="inline">(cInPath, cOutPath, nW, nH [, lKeepAspect])</code> &rarr; <code
+              class="inline">.T./.F.</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">IMG_CROP</code></td>
+          <td><code class="inline">(cInPath, cOutPath, nX, nY, nW, nH)</code> &rarr; <code class="inline">.T./.F.</code>
+          </td>
+        </tr>
+        <tr>
+          <td><code class="inline">IMG_CONVERT</code></td>
+          <td><code class="inline">(cInPath, cOutPath)</code> &rarr; <code class="inline">.T./.F.</code> (format
+            inferred from extension)</td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">? IMG_INFO("photo.png")
+= IMG_RESIZE("photo.png", "thumb.png", 120, 120, .T.)
+= IMG_CROP("thumb.png", "crop.png", 20, 20, 60, 60)
+= IMG_CONVERT("crop.png", "crop.jpg")
+? IMG_INFO("crop.jpg")</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        Src={"valid":true,"width":264,"height":264,"frames":1,"dpiX":96.0,"dpiY":96.0,"bytes":5004}
+        Resized={"valid":true,"width":120,"height":120,"frames":1,"dpiX":96.0,"dpiY":96.0,"bytes":3131}
+        Cropped={"valid":true,"width":60,"height":60,"frames":1,"dpiX":96.0,"dpiY":96.0,"bytes":1401}
+        JPEG={"valid":true,"width":60,"height":60,"frames":1,"dpiX":96.0,"dpiY":96.0,"bytes":3223}</div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\39_image_processing_wic.prg</code></p>
+    </section>
+
+    <!-- 40. FAST O(1) HASHMAP ENGINE -->
+    <section class="doc-card" id="hashmap-engine">
+      <h3>40. Fast O(1) UTF-8 HashMap Engine (<code>MAP_*</code>)</h3>
+      <p>Replaces VFP <code class="inline">Collection</code>'s O(n) linear key lookup slowdown on large datasets with
+        native C++ <code class="inline">unordered_map</code> dictionaries supporting case-sensitive UTF-8 keys and
+        one-call JSON import/export.</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Function</th>
+          <th>Signature &amp; Return Value</th>
+        </tr>
+        <tr>
+          <td><code class="inline">MAP_CREATE / FREE / CLEAR</code></td>
+          <td><code class="inline">MAP_CREATE()</code> &rarr; <code class="inline">hMap</code>; <code
+              class="inline">MAP_FREE([hMap])</code>; <code class="inline">MAP_CLEAR(hMap)</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">MAP_SET / GET / HAS / DEL</code></td>
+          <td><code class="inline">MAP_SET(hMap, cKey, cVal)</code>; <code
+              class="inline">MAP_GET(hMap, cKey [, cDef])</code>; <code class="inline">MAP_HAS(hMap, cKey)</code>; <code
+              class="inline">MAP_DEL(hMap, cKey)</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">MAP_COUNT / KEYS / TOJSON / FROMJSON</code></td>
+          <td><code class="inline">MAP_COUNT(hMap)</code>; <code class="inline">MAP_KEYS(hMap)</code>; <code
+              class="inline">MAP_TOJSON(hMap)</code>; <code class="inline">MAP_FROMJSON(hMap, cJsonObj)</code></td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">hMap = MAP_CREATE()
+FOR i = 1 TO 5000
+    = MAP_SET(hMap, "KEY_" + TRANSFORM(i), "VAL_" + TRANSFORM(i * 2))
+NEXT
+? MAP_GET(hMap, "KEY_4999")
+? MAP_COUNT(hMap)
+= MAP_CLEAR(hMap)
+= MAP_FROMJSON(hMap, '{"city":"नमस्ते","code":"IN-01"}')
+? MAP_TOJSON(hMap)
+= MAP_FREE(hMap)</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        Inserted+LookedUp 5,000 keys in 8.58 ms | KEY_4999=VAL_9998 | JSON={"city":"नमस्ते","code":"IN-01"}</div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\40_fast_hashmap_engine.prg</code></p>
+    </section>
+
+    <!-- 41. UTC & TIMEZONE DATETIME -->
+    <section class="doc-card" id="utc-timezone">
+      <h3>41. UTC Millisecond DateTime, Timezones &amp; Timers (<code>DT_*</code>, <code>TICK_MS</code>)</h3>
+      <p>Exact 64-bit Unix millisecond timestamps, ISO-8601 UTC/offset formatting &amp; parsing, timezone conversion
+        (e.g., UTC &harr; IST <code class="inline">+05:30</code>), local UTC bias minutes, and sub-millisecond monotonic
+        profiling timers without midnight rollover bugs.</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Function</th>
+          <th>Signature &amp; Return Value</th>
+        </tr>
+        <tr>
+          <td><code class="inline">DT_NOWUTC_MS / DT_TZOFFSET</code></td>
+          <td><code class="inline">DT_NOWUTC_MS()</code> &rarr; Epoch ms; <code class="inline">DT_TZOFFSET()</code>
+            &rarr; Local UTC offset minutes (e.g. <code class="inline">330</code>)</td>
+        </tr>
+        <tr>
+          <td><code class="inline">DT_FORMAT_ISO / DT_PARSE_ISO</code></td>
+          <td><code class="inline">DT_FORMAT_ISO([nUnixMs [, lLocal]])</code> &rarr; ISO-8601; <code
+              class="inline">DT_PARSE_ISO(cIsoStr)</code> &rarr; Epoch ms / <code class="inline">-1</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">DT_TO_TZ / TICK_MS</code></td>
+          <td><code class="inline">DT_TO_TZ(nUnixMs, nOffsetMin)</code> &rarr; ISO-8601; <code
+              class="inline">TICK_MS()</code> &rarr; High-res monotonic ms</td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">lnT0  = TICK_MS()
+lnMs  = DT_NOWUTC_MS()
+? DT_FORMAT_ISO(lnMs, .F.)              &amp;&amp; UTC "...Z"
+? DT_FORMAT_ISO(lnMs, .T.)              &amp;&amp; Local with +/-HH:MM
+? DT_TO_TZ(lnMs, 330), DT_TZOFFSET()    &amp;&amp; +05:30 IST
+? "Elapsed ms:", TICK_MS() - lnT0</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        UTC=2026-11-28T19:14:47.896Z | Local=2026-11-29T00:44:47.896+05:30 (Offset=330m)
+        IST(+05:30)=2026-11-29T00:44:47.896+05:30 | TickDelta=28.39ms</div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\41_utc_timezone_datetime.prg</code></p>
+    </section>
+
+    <!-- 42. XML, XPATH & JSON <-> XML -->
+    <section class="doc-card" id="xml-xpath">
+      <h3>42. UTF-8 XML Parser, XPath &amp; Bidirectional XML &harr; JSON (<code>XML_*</code>, <code>JSON_TO_XML</code>)
+      </h3>
+      <p>Pure C++ UTF-8 XML DOM parser and XPath evaluator replacing <code class="inline">MSXML.DOMDocument</code> for
+        GST/UBL/SOAP feeds, plus round-trip <code class="inline">XML_TO_JSON</code> and <code
+          class="inline">JSON_TO_XML</code> conversion.</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Function</th>
+          <th>Signature &amp; Return Value</th>
+        </tr>
+        <tr>
+          <td><code class="inline">XML_PARSE</code></td>
+          <td><code class="inline">(cXmlUtf8)</code> &rarr; JSON AST string</td>
+        </tr>
+        <tr>
+          <td><code class="inline">XML_XPATH</code></td>
+          <td><code class="inline">(cXmlUtf8, cXPath [, lFirstOnly])</code> &rarr; Matched string or JSON array of
+            matches</td>
+        </tr>
+        <tr>
+          <td><code class="inline">XML_TO_JSON</code></td>
+          <td><code class="inline">(cXmlUtf8 [, lPretty])</code> &rarr; JSON string (<code class="inline">@attr</code>
+            &amp; <code class="inline">#text</code> preserved)</td>
+        </tr>
+        <tr>
+          <td><code class="inline">JSON_TO_XML</code></td>
+          <td><code class="inline">(cJsonUtf8 [, cRootTag])</code> &rarr; UTF-8 XML document</td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">? XML_XPATH(lcXml, "//inv:Item[@id='B2']", .T.)
+? XML_XPATH(lcXml, "//inv:Item/@sku", .F.)
+lcJson = XML_TO_JSON(lcXml, .F.)
+? JSON_TO_XML(lcJson, "Root")</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        XPath B2=Mouse &amp; Pad | SKUs=["SKU-10","SKU-20"]
+        XML_TO_JSON={"inv:Invoice":{"@xmlns:inv":"urn:foxplus","@id":"INV-2026","inv:Party":"नमस्ते","inv:Items":{"inv:Item":[{"@id":"A1","@sku":"SKU-10","#text":"Keyboard"},{"@id":"B2","@sku":"SKU-20","#text":"Mouse
+        &amp; Pad"}]}}}</div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\42_xml_xpath_and_json.prg</code></p>
+    </section>
+
+    <!-- 43. TOTP 2FA & CREDENTIAL VAULT -->
+    <section class="doc-card" id="totp-cred">
+      <h3>43. RFC 6238 Authenticator 2FA (<code>TOTP_*</code>) &amp; Windows Credential Vault (<code>CRED_*</code>)</h3>
+      <p>Generate Google/Microsoft Authenticator compatible Base32 TOTP secrets, <code class="inline">otpauth://</code>
+        QR URIs, and clock-skew-tolerant 6/8-digit code verification, plus OS-encrypted secret storage in Windows
+        Credential Manager (never plaintext <code class="inline">.INI</code> files).</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Function</th>
+          <th>Signature &amp; Return Value</th>
+        </tr>
+        <tr>
+          <td><code class="inline">TOTP_SECRET / URI</code></td>
+          <td><code class="inline">TOTP_SECRET([nBytes])</code>; <code
+              class="inline">TOTP_URI(cSecretB32, cAccount, cIssuer [, nDigits [, nPeriod]])</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">TOTP_CODE / VERIFY</code></td>
+          <td><code class="inline">TOTP_CODE(cSecret [, nUnixSec [, nPeriod [, nDigits [, cAlgo]]]])</code>; <code
+              class="inline">TOTP_VERIFY(cSec, cCode [, nWin [, ...]])</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">CRED_SET / GET / DEL</code></td>
+          <td><code class="inline">CRED_SET(cTarget, cUser, cSecret [, nPersist])</code>; <code
+              class="inline">CRED_GET(cTarget)</code> &rarr; JSON; <code class="inline">CRED_DEL(cTarget)</code></td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">lcSec = TOTP_SECRET(20)
+lcUri = TOTP_URI(lcSec, "kalpesh@company.com", "FoxPlusERP", 6, 30)
+= QR_GENERATE(lcUri, "2fa_setup.png", 5, "M")
+lcOtp = TOTP_CODE(lcSec)
+? TOTP_VERIFY(lcSec, lcOtp, 1)
+
+= CRED_SET("FoxPlusERP/APIKey", "svc_user", "Super$ecretToken#2026")
+? CRED_GET("FoxPlusERP/APIKey")
+= CRED_DEL("FoxPlusERP/APIKey")</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        RFC6238(59s)=287082 | LiveCode=202196 | URI=otpauth://totp/FoxPlusERP:kalpesh%40company.com?secret=2EQ6PNCM...
+        CRED_GET={"found":true,"user":"erp_service_acct","secret":"Super$ecretToken#2026"}</div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\43_totp_2fa_and_credential_vault.prg</code></p>
+    </section>
+
+    <!-- 44. EMBEDDED HTTP REST SERVER -->
+    <section class="doc-card" id="http-server">
+      <h3>44. Embedded Local HTTP / Webhook REST Server (<code>HTTPSRV_*</code>)</h3>
+      <p>Built-in WinSock multithreaded HTTP listener inside VFP 9 for OAuth2 localhost redirect callbacks,
+        payment/WhatsApp webhooks, barcode/device micro-APIs, and desktop-to-web integrations — zero IIS or <code
+          class="inline">WCF</code> setup.</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Function</th>
+          <th>Signature &amp; Return Value</th>
+        </tr>
+        <tr>
+          <td><code class="inline">HTTPSRV_START / PORT / STOP</code></td>
+          <td><code class="inline">HTTPSRV_START([nPort [, cBindIp]])</code> &rarr; <code class="inline">hSrv</code>
+            (0=ephemeral); <code class="inline">HTTPSRV_PORT(hSrv)</code>; <code
+              class="inline">HTTPSRV_STOP([hSrv])</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">HTTPSRV_ROUTE</code></td>
+          <td><code class="inline">(hSrv, cMethod, cPath, cBody [, nStatus [, cContentType]])</code> &rarr; Static
+            instant response route</td>
+        </tr>
+        <tr>
+          <td><code class="inline">HTTPSRV_POLL / RESPOND</code></td>
+          <td><code class="inline">HTTPSRV_POLL(hSrv [, nTimeoutMs])</code> &rarr; JSON request; <code
+              class="inline">HTTPSRV_RESPOND(nReqId, nStatus, cBody [, cType [, cHdrs]])</code></td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">hSrv  = HTTPSRV_START(0, "127.0.0.1")
+nPort = HTTPSRV_PORT(hSrv)
+= HTTPSRV_ROUTE(hSrv, "GET", "/health", '{"status":"UP","engine":"FoxPlus"}', 200, "application/json")
+
+* Dynamic VFP handler loop:
+lcReq = HTTPSRV_POLL(hSrv, 3000)
+IF !EMPTY(lcReq)
+    loReq = JSON(lcReq)
+    = HTTPSRV_RESPOND(loReq.reqId, 200, '{"n":7,"square":49}', "application/json")
+ENDIF
+= HTTPSRV_STOP(hSrv)</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        Port=55704 | Static={"ok":true,"status":200,"bytes":35,...,"body":"{\"status\":\"UP\",\"engine\":\"FoxPlus\"}"}
+        PolledReq={"reqId":1,"method":"GET","path":"/api/square","query":"n=7",...}
+        ClientResp={"n":7,"square":49}</div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\44_embedded_http_rest_server.prg</code></p>
+    </section>
+
+    <!-- 45. CREATE TEST 10 GB DBF & LARGE FPT -->
+    <section class="doc-card" id="test-10gb-dbf">
+      <h3>45. Create Test 10 GB <code class="inline">.DBF</code> &amp; Large <code class="inline">.FPT</code> File
+        (<code>USEX</code> / <code>DBFX_*</code>)</h3>
+      <p>Dedicated script to generate and exercise a full <b>10.00 GB <code class="inline">.DBF</code> (~22.3 million
+          records) + 2.50 GB <code class="inline">.FPT</code></b> beyond VFP 9's 2 GB/4 GB table wall via the clean-room
+        <code class="inline">USEX</code> / <code class="inline">DBFX_*</code> engine. Creates <code
+          class="inline">samples\big_dbf_10gb_test\test_10gb.dbf</code> fast via NTFS sparse allocation by default (or
+        real physical disk bytes when parameter 8 is <code class="inline">.T.</code>).</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Mode / Command</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td><code class="inline">DO samples\45_create_10gb_dbf_test.prg</code></td>
+          <td>Creates 10.00 GB <code class="inline">.DBF</code> + 2.50 GB <code class="inline">.FPT</code> (sparse &lt;1
+            MB disk), populates unique incremental rows across start, 1M/5M/10M/15M/20M landmarks &amp; end, and
+            verifies via <code class="inline">USEX</code>/<code class="inline">GOX</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">DO ... WITH .F., ok, out, "F:\Big10G", 10.00, 2.50, .T., .T.</code></td>
+          <td>Streams all 22.3 million unique incremental rows (<code class="inline">id=1..22323113</code>, <code
+              class="inline">INV-00000001..INV-22323113</code>, varying amounts &amp; city branches) physically to disk
+            at SSD speed via <code class="inline">DBFX_GENROWS()</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">DBFX_GENROWS(cDbfPath, nRowCount [, nStartRec64 [, lAppend]])</code></td>
+          <td>High-speed C++ bulk generator filling incremental unique <code class="inline">I/N/F/B/Y/L/D/T/C/V</code>
+            test records into any <code class="inline">.DBF</code> (~4 MB Win32 writes)</td>
+        </tr>
+        <tr>
+          <td><code class="inline">BROWSEX [IN cAlias] [TITLE cTitle] [NOEDIT] [NOWAIT]</code> / <code
+              class="inline">DBFX_BROWSE()</code></td>
+          <td>Virtual 64-bit Browse window with seamless <code class="inline">PageUp</code>/<code
+              class="inline">PageDown</code>/<code class="inline">Ctrl+Home</code>/<code
+              class="inline">Ctrl+End</code>/MouseWheel navigation and exact 64-bit record pointer (<code
+              class="inline">Record: N / Total</code>) in the Status Bar</td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">* Create 10 GB test .DBF + 2.5 GB .FPT (fast NTFS sparse, keeps files in samples\big_dbf_10gb_test\):
+DO samples\45_create_10gb_dbf_test.prg
+
+* Then open &amp; browse any row range seamlessly past 10 GB (PageUp / PageDown + Status Bar pointer):
+USEX samples\big_dbf_10gb_test\test_10gb.dbf IN 0 ALIAS big10g
+BROWSEX IN big10g
+* Or jump programmatically:
+? RecCountX("big10g")
+GOX 22323114 IN big10g
+? big10g.code, ALLTRIM(big10g.note)
+CLOSEX ALL</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        Mode=USEX/DBFX (10 GB) | Sparse=.T.
+        DBF: ...\test_10gb.dbf (10 GB / 10737418323 bytes)
+        FPT: ...\test_10gb.fpt (2.500 GB / 2684354624 bytes)
+        Result=22323113|22323114|PAST_10GB|MEMO_PAST_10GB_DBF_OK!|.T.|.T.</div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\45_create_10gb_dbf_test.prg</code></p>
+    </section>
+
+    <!-- 46. TRANSPARENT RUNTIME DBF ENCRYPTION -->
+    <section class="doc-card" id="dbf-encryption">
+      <h3>46. Transparent Runtime DBF Encryption (<code>SET DBF ENCRYPTION ON/OFF/ALL</code> &amp; <code>DBF_CRYPT_*</code>)</h3>
+      <p>Encrypts xBase tables transparently at runtime inside configured project folder(s) using Windows CNG <b>AES-256-CTR</b> with a 64-byte <code class="inline">FXPE</code> header, <b>PBKDF2-HMAC-SHA256 (100,000 iterations)</b> master key derivation, per-file random 16-byte salt &amp; nonce, and <b>HMAC-SHA256</b> key verification. If <code class="inline">FoxPlus.fll</code> is not loaded (or the wrong password is supplied), VFP cannot open encrypted tables (Error 15 <i>Not a table</i> / access denied).</p>
+      <ul>
+        <li><b>Strict File &amp; Folder Scope:</b> Encrypts <b>only</b> <code class="inline">.DBF</code>, <code class="inline">.FPT</code>, <code class="inline">.CDX</code>, and <code class="inline">.IDX</code> files inside the configured project folder(s) (recursively). Other file types (<code class="inline">.txt</code>, <code class="inline">.prg</code>, <code class="inline">.frx</code>, <code class="inline">.ini</code>, etc.), <code class="inline">foxuser.dbf/.fpt</code>, <code class="inline">%TEMP%</code>, and tables outside the project folder are never modified.</li>
+        <li><b><code class="inline">SET DBF ENCRYPTION ON</code>:</b> Newly created tables (<code class="inline">CREATE TABLE</code>, <code class="inline">COPY TO</code>, <code class="inline">INDEX ON</code>) are created encrypted automatically, and existing encrypted tables open/update transparently (<code class="inline">USE</code>, <code class="inline">SEEK</code>, <code class="inline">PACK</code>, <code class="inline">ZAP</code>, <code class="inline">ALTER TABLE</code>, <code class="inline">USE ... AGAIN SHARED</code>).</li>
+        <li><b><code class="inline">SET DBF ENCRYPTION ALL</code>:</b> Everything in <code class="inline">ON</code>, plus any plain <code class="inline">.DBF/.FPT/.CDX/.IDX</code> opened inside the project folder is automatically encrypted in place atomically.</li>
+        <li><b><code class="inline">SET DBF ENCRYPTION OFF</code>:</b> When transitioning from <code class="inline">ON</code> or <code class="inline">ALL</code> to <code class="inline">OFF</code> while encrypted files exist in the project folder, displays a prompt asking whether to decrypt all existing tables and remove encryption (<b>Yes</b> = decrypt &amp; turn OFF, <b>No</b> = turn OFF keeping files encrypted, <b>Cancel</b> = stay enabled).</li>
+      </ul>
+      <table class="api-tbl">
+        <tr>
+          <th>Command / Function</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td><code class="inline">SET DBF ENCRYPTION ON | OFF | ALL [KEY cPwd]</code><br><code class="inline">SET DBF ENCRYPTION TO cMode</code> / <code class="inline">SET("DBF ENCRYPTION")</code></td>
+          <td>Native VFP command syntax (4-char <code class="inline">ENCR</code> abbreviation supported) to enable/disable runtime DBF encryption or query current mode (<code class="inline">"OFF"</code>, <code class="inline">"ON"</code>, <code class="inline">"ALL"</code>).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">DBF_CRYPT_KEY(cPassword [, cProjectFolder])</code></td>
+          <td>Derives the session AES-256 master key via PBKDF2-SHA256 and sets the active project folder filter (<code class="inline">;</code>-separated paths supported; defaults to current directory).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">DBF_CRYPT_FOLDER([cProjectFolder])</code></td>
+          <td>Gets or updates the normalized project folder scope without resetting the key.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">DBF_CRYPT_ENCRYPT(cFileOrFolder [, cPwd [, lRecursive]])</code></td>
+          <td>First-time atomic encryption of a <code class="inline">.DBF/.FPT/.CDX/.IDX</code> (auto-includes companion <code class="inline">.FPT</code>/<code class="inline">.CDX</code>) or an entire folder recursively. Returns count of newly encrypted files, or <code class="inline">-1</code> on error.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">DBF_CRYPT_DECRYPT(cFileOrFolder [, cPwd [, lRecursive]])</code></td>
+          <td>Decrypts a file (and companion <code class="inline">.FPT</code>/<code class="inline">.CDX</code>) or folder recursively back to plain native VFP format. Returns decrypted file count, or <code class="inline">-1</code> on error.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SET_DBF_ENCRYPTION(cModeOrInt [, nOffAction [, cPwd [, cFolder]]])</code></td>
+          <td>Function equivalent. When setting <code class="inline">"OFF"</code>, <code class="inline">nOffAction</code> controls prompt behavior: <code class="inline">0</code>=interactive prompt [default], <code class="inline">1</code>=decrypt all existing files without prompt, <code class="inline">2</code>=leave files encrypted without prompt.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">DBF_CRYPT_ISENCRYPTED(cFilePath)</code> / <code class="inline">DBF_CRYPT_STATUS()</code> / <code class="inline">DBF_CRYPT_LASTERROR()</code></td>
+          <td>Checks whether a table/memo/index file uses the <code class="inline">FXPE</code> encrypted format (even while open <code class="inline">EXCLUSIVE</code>), returns current mode (<code class="inline">"OFF"/"ON"/"ALL"</code>), or returns the last error string.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5090 [, vMode [, nOffAction]])</code> / <code class="inline">SYS(5091 [, cFolder])</code> / <code class="inline">SYS(5092 [, cPwd [, cFolder]])</code></td>
+          <td><code class="inline">SYS()</code> slots for encryption mode (<code class="inline">0/1/2</code>), project folder filter, and session password (<code class="inline">"dbfEncryption"</code>, <code class="inline">"dbfCryptFolder"</code>, <code class="inline">"dbfCryptKey"</code> in <code class="inline">FOXP_CONFIG()</code>).</td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+LOCAL lcProjDir, lcPwd
+lcProjDir = "C:\MyApp\Data"
+lcPwd     = "ApexPass@2026#Vault"
+
+* 1) First-time encryption of existing tables in project folder (.DBF+.FPT+.CDX+.IDX only):
+? "Encrypted files :", DBF_CRYPT_ENCRYPT(m.lcProjDir + "\cust.dbf", m.lcPwd)
+
+* 2) Configure key + folder scope, then enable ON mode (new tables created encrypted):
+*    (You can also pass the key inline: SET DBF ENCRYPTION ON KEY m.lcPwd)
+? DBF_CRYPT_KEY(m.lcPwd, m.lcProjDir)
+SET DBF ENCRYPTION ON
+? "Mode / Status   :", SET("DBF ENCRYPTION"), DBF_CRYPT_STATUS()
+
+* Existing encrypted table opens transparently; new table is created encrypted automatically:
+USE (m.lcProjDir + "\cust.dbf")
+? "Encrypted read  :", RECCOUNT("cust"), DBF_CRYPT_ISENCRYPTED(m.lcProjDir + "\cust.dbf")
+USE
+CREATE TABLE (m.lcProjDir + "\orders.dbf") FREE (ordid I, notes M)
+INSERT INTO orders VALUES (101, "Confidential memo payload")
+USE
+? "New table enc?  :", DBF_CRYPT_ISENCRYPTED(m.lcProjDir + "\orders.dbf"), DBF_CRYPT_ISENCRYPTED(m.lcProjDir + "\orders.fpt")
+
+* 3) ALL mode: any plain DBF/FPT/CDX/IDX opened in project folder auto-encrypts in place:
+SET DBF ENCRYPTION ALL KEY m.lcPwd
+USE (m.lcProjDir + "\legacy.dbf")
+USE
+? "Auto-encrypted? :", DBF_CRYPT_ISENCRYPTED(m.lcProjDir + "\legacy.dbf")
+
+* 4) Switching to OFF prompts Yes/No/Cancel to decrypt existing tables (or use nOffAction=1 without prompt):
+*    SET DBF ENCRYPTION OFF
+= SET_DBF_ENCRYPTION("OFF", 1)
+? "After OFF(1)    :", SET("DBF ENCRYPTION"), DBF_CRYPT_ISENCRYPTED(m.lcProjDir + "\orders.dbf")</pre>
+      </div>
+      <div class="out-box"><span class="out-label">Output</span>
+        Encrypted files : 3
+        .T.
+        Mode / Status   : ON ON
+        Encrypted read  : 1 .T.
+        New table enc?  : .T. .T.
+        Auto-encrypted? : .T.
+        After OFF(1)    : OFF .F.</div>
+    </section>
+
+    <!-- 47. WIN32 SYSTEM, REGISTRY, NETWORK, PROCESS, PRINTER, SERVICE & WINDOW SUITE -->
+    <section class="doc-card" id="win32-suite">
+      <h3>47. Win32 System Suite (Registry, INI, Ping/Net, Process, Printer, Services, Shell, Power &amp; Window)</h3>
+      <p>Zero-struct UTF-8 wrappers for essential Windows APIs (eliminating manual <code class="inline">DECLARE</code> + <code class="inline">RtlMoveMemory</code> buffer/pointer code):</p>
+      <table class="api-tbl">
+        <tr>
+          <th>Category</th>
+          <th>Functions</th>
+        </tr>
+        <tr>
+          <td><b>Registry &amp; INI</b></td>
+          <td><code class="inline">REG_GET(cRoot, cSubKey, cVal [, vDef [, l64]])</code>, <code class="inline">REG_SET(cRoot, cSubKey, cVal, vVal [, cType [, l64]])</code>, <code class="inline">REG_DEL(cRoot, cSubKey [, cVal [, l64]])</code>, <code class="inline">REG_ENUM(cRoot, cSubKey [, lVals [, l64]])</code>, <code class="inline">INI_GET()</code>, <code class="inline">INI_SET()</code>, <code class="inline">INI_SECTIONS()</code></td>
+        </tr>
+        <tr>
+          <td><b>Network &amp; Mapped Drives</b></td>
+          <td><code class="inline">NET_PING(cHost [, nMs [, nCnt]])</code>, <code class="inline">NET_ADAPTERS()</code>, <code class="inline">NET_ISONLINE()</code>, <code class="inline">NET_MAPDRIVE(cDrive, cUnc [, cUser [, cPwd [, lPersist]]])</code>, <code class="inline">NET_UNMAPDRIVE()</code>, <code class="inline">NET_GETUNC(cLocalPath)</code></td>
+        </tr>
+        <tr>
+          <td><b>Process, Mutex &amp; Admin</b></td>
+          <td><code class="inline">PROC_RUN(cExe [, cArgs [, cDir [, lHide [, nMs]]]])</code> (captures stdout/stderr + exitCode), <code class="inline">PROC_SHELL(cFile [, cArgs [, cVerb]])</code> (supports <code class="inline">"runas"</code>), <code class="inline">PROC_LIST([cFilter])</code>, <code class="inline">PROC_KILL(nPid)</code>, <code class="inline">PROC_ISADMIN()</code>, <code class="inline">PROC_ISWOW64()</code>, <code class="inline">PROC_CMDLINE()</code>, <code class="inline">APP_MUTEX(cName [, lRel])</code></td>
+        </tr>
+        <tr>
+          <td><b>Print Spooler &amp; Services</b></td>
+          <td><code class="inline">PRINTER_GETDEFAULT()</code>, <code class="inline">PRINTER_SETDEFAULT(cName)</code>, <code class="inline">PRINTER_LIST()</code>, <code class="inline">PRINTER_JOBS(cName)</code>, <code class="inline">SVC_LIST([cMach])</code>, <code class="inline">SVC_STATUS(cSvc)</code>, <code class="inline">SVC_START(cSvc)</code>, <code class="inline">SVC_STOP(cSvc)</code></td>
+        </tr>
+        <tr>
+          <td><b>File Version &amp; Shell</b></td>
+          <td><code class="inline">FILE_VERSIONINFO(cExeOrDll)</code>, <code class="inline">SHELL_ASSOC(cExt [, cVerb])</code>, <code class="inline">SHELL_RECYCLE(cPath [, lConfirm])</code>, <code class="inline">SHELL_UNIQUENAME(cPath)</code></td>
+        </tr>
+        <tr>
+          <td><b>System, Power, Monitor &amp; Window</b></td>
+          <td><code class="inline">SYS_DISKSPACE([cDrive])</code>, <code class="inline">SYS_INFO()</code>, <code class="inline">SYS_IDLEMS()</code>, <code class="inline">SYS_LOCKWORKSTATION()</code>, <code class="inline">PWR_STATUS()</code>, <code class="inline">PWR_KEEPALIVE([lOn [, lDisplay]])</code>, <code class="inline">MON_LIST([nHwnd])</code>, <code class="inline">WIN_SETALPHA(nHwnd, n0..255)</code>, <code class="inline">WIN_DARKTITLE(nHwnd [, lOn])</code>, <code class="inline">WIN_FLASH(nHwnd)</code>, <code class="inline">KBD_GETLAYOUT()</code>, <code class="inline">KBD_SETLAYOUT(cKlid)</code>, <code class="inline">KBD_KEYSTATE(nVk [, lToggle])</code>, <code class="inline">WIN32_LASTERROR()</code></td>
+        </tr>
+      </table>
+      <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+
+* Registry &amp; INI:
+= REG_SET("HKCU", "Software\MyApp", "Server", "10.0.0.5")
+? REG_GET("HKCU", "Software\MyApp", "Server")
+= INI_SET("app.ini", "UI", "Theme", "Dark")
+? INI_GET("app.ini", "UI", "Theme")
+
+* Ping, Process stdout capture, Single-instance Mutex &amp; System Info:
+? NET_PING("127.0.0.1", 1000, 1)
+? PROC_RUN("cmd.exe", "/c ver", "", .T., 5000)
+IF !APP_MUTEX("Global\MyFoxProApp_Instance1")
+    MESSAGEBOX("Application is already running!", 48)
+ENDIF
+? FILE_VERSIONINFO("FoxPlus.fll")
+? SYS_DISKSPACE("C:\")
+? MON_LIST()</pre>
+      </div>
+      <p><b>Runnable Sample:</b> <code class="inline">DO samples\47_win32_system_suite.prg</code></p>
+    </section>
+
+    <!-- LEGAL DISCLAIMER & LIABILITY -->
+    <section class="doc-card" id="legal-disclaimer">
+      <h3>Legal Disclaimer, Limitation of Liability &amp; Pre-Production Testing Requirement</h3>
+      <div class="legal-box" style="margin-bottom:14px;">
+        <strong>BETA RELEASE, NO WARRANTY &amp; NO LIABILITY FOR DATA LOSS:</strong> <code
+          class="inline">FoxPlus.fll</code> is currently a <b>Beta</b> release that expires and cannot be loaded <b>90
+          days</b> after its FLL creation date. By using <code class="inline">FoxPlus.fll</code>,
+        <code class="inline">FoxPlus64.exe</code>, <code class="inline">FoxPlus.prg</code>, or any included sample
+        script/tool,
+        you agree that all usage is strictly at your own risk and that you will validate all behaviors on backed-up test
+        data before production rollout.
+      </div>
+      <ul>
+        <li><b>Beta Release &amp; 90-Day Expiration:</b> This <b>Beta</b> build of <code
+            class="inline">FoxPlus.fll</code> is time-limited and automatically refuses to load after <b>90 days</b>
+          from the FLL creation date.</li>
+        <li><b>Provided &ldquo;AS IS&rdquo;:</b> This utility and all sample scripts are supplied strictly on an
+          &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis, without warranties of any kind (express or implied),
+          including merchantability, fitness for a particular purpose, uninterrupted operation, or error-free
+          compatibility across all Windows updates, antivirus software, or 32-Bit xBase configurations.</li>
+        <li><b>No Responsibility for Data Loss or Issues:</b> To the maximum extent permitted by applicable law, the
+          author, developer, and contributors shall <b>not be liable</b> for any direct, indirect, incidental, special,
+          or consequential damages — including data loss, <code class="inline">.DBF</code>/<code
+            class="inline">.FPT</code>/<code class="inline">.CDX</code> corruption, file damage, hardware/printer output
+          errors, network failures, security breaches, lost profits, or business downtime — caused by or arising from
+          the use or inability to use this utility.</li>
+        <li><b>Mandatory Application Developer Testing &amp; Backups:</b> Every application developer integrating <code
+            class="inline">FoxPlus</code> is solely responsible for maintaining full verified backups and thoroughly
+          testing every used feature (database I/O, large tables, multi-user LAN locking, protected <code
+            class="inline">.EXE</code> sealing, Excel/PDF compatibility with third-party readers, live
+          SMTP/IMAP/HTTP/SFTP endpoints, physical raw printers/COM devices, and clean target end-user PCs) in staging/QA
+          before moving an application into production.</li>
+        <li><b>First-Time Development-Mode Popup (<code class="inline">TERMS_*</code>):</b> On the first load inside the
+          32-Bit xBase IDE (<code class="inline">vfp9.exe</code>, <code class="inline">_VFP.StartMode = 0</code>),
+          <code class="inline">FoxPlus.fll</code> automatically displays the Terms &amp; Legal Disclaimer agreement
+          dialog. Once accepted, the UTC &amp; local acceptance timestamps are saved in <code
+            class="inline">HKCU\Software\FoxPlus\TermsAcceptance</code> and <code
+            class="inline">%LOCALAPPDATA%\FoxPlus\terms_accepted.json</code>. <b>End users running compiled <code
+              class="inline">.EXE</code> builds NEVER see this popup.</b> Use <code
+            class="inline">TERMS_STATUS()</code>, <code class="inline">TERMS_SHOW([lForce])</code>, or <code
+            class="inline">TERMS_RESET()</code> in development.</li>
+        <li><b>Full Terms:</b> Also included in standalone plain-text form in <code
+            class="inline">DISCLAIMER.txt</code>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    function copyCode(btn) {
+      const code = btn.parentElement.querySelector('pre').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = 'Copied!';
+        setTimeout(() => btn.innerText = orig, 1400);
+      });
+    }
+    function filterDocs(q) {
+      const term = q.trim().toLowerCase();
+      document.querySelectorAll('section.doc-card').forEach(sec => {
+        sec.style.display = (!term || sec.innerText.toLowerCase().includes(term)) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+
+</html>

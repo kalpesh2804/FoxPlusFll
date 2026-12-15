@@ -1,0 +1,56 @@
+================================================================================
+FoxPlus (Beta) — LEGAL DISCLAIMER, LIMITATION OF LIABILITY & PRE-PRODUCTION NOTICE
+================================================================================
+
+PLEASE READ THIS NOTICE CAREFULLY BEFORE INSTALLING, LINKING, COMPILING WITH,
+OR DISTRIBUTING FoxPlus (INCLUDING FoxPlus.fll, FoxPlus64.exe, FoxPlus.prg,
+INSTALLERS, TOOLS, DOCUMENTATION, AND SAMPLE SCRIPTS).
+
+1. PROVIDED "AS IS" (BETA RELEASE) — NO WARRANTY
+--------------------------------------------------------------------------------
+FoxPlus (Beta Version — FoxPlus.fll expires and cannot load 90 days after the
+FLL creation date) and all accompanying binaries, libraries, source snippets, and
+sample scripts are provided strictly on an "AS IS" and "AS AVAILABLE" basis,
+without
+warranties of any kind, whether express, implied, or statutory, including but
+not limited to implied warranties of merchantability, fitness for a particular
+purpose, title, accuracy, or non-infringement. No guarantee is made that
+operation will be uninterrupted, error-free, or compatible with every Visual
+FoxPro 9.0 configuration, third-party extension, OS update, or hardware setup.
+
+2. NO RESPONSIBILITY FOR DATA LOSS OR ISSUES
+--------------------------------------------------------------------------------
+To the maximum extent permitted by applicable law, the author, developer, and
+contributors shall NOT be held liable for any direct, indirect, incidental,
+special, exemplary, or consequential damages whatsoever — including, without
+limitation, loss of data, database/table/index/memo corruption (.DBF/.FPT/.CDX),
+file damage, security incidents, printing/hardware misbehavior, lost profits,
+business interruption, or application failure — arising out of or relating to
+the use of or inability to use this utility, even if advised of the possibility
+of such damages.
+
+3. MANDATORY DEVELOPER TESTING & BACKUP RESPONSIBILITY
+--------------------------------------------------------------------------------
+Every application developer integrating FoxPlus into their xBase
+application assumes sole responsibility for:
+  a) Thoroughly testing all features used by their application in an isolated
+     QA/staging environment before moving into production — including:
+     - Native 4 GB DBF / >4 GB USEX/DBFX tables, repairs, and multi-user LAN locks
+     - Runtime hooks (Unicode UI, MESSAGEBOX, .FRX reports, SET PROTECTION / EXE seal)
+     - Real-world third-party file interoperability (Excel .XLSX, Adobe PDF
+       reading/merging/splitting/watermarking, UTF-8 XML/JSON)
+     - Live external servers/services (SMTP TLS/OAuth2, IMAP, HTTPS/WebSocket,
+       FTP/FTPS/SFTP, ODBC/64-bit .NET)
+     - Physical hardware integration (ESC/POS thermal/ZPL printers, COM/serial
+       devices) and clean target Windows 10/11 end-user machines with antivirus
+       / Defender enabled
+  b) Maintaining verified, restorable backups of all production databases, source
+     code, and certificates prior to testing, repairing, sealing, or deployment.
+
+4. ACCEPTANCE
+--------------------------------------------------------------------------------
+By loading FoxPlus.fll, launching FoxPlus64.exe, running sample scripts, or
+distributing compiled applications built with FoxPlus, you acknowledge that you
+have read, understood, and accepted these terms and assume all risks associated
+with deployment in your applications.
+================================================================================
