@@ -688,7 +688,7 @@ lcToken = JWT_SIGN('{"sub":"u101","exp":2999999999}', "MySecret", "HS256")
 | `JWT_VERIFY(cToken, cKey [, lCheckExpiry])` | Check a token; returns JSON with `valid`, `expired`, `alg` and `payload`. Also confirm that `alg` is the one you expect |
 | `JWT_DECODE(cToken)` | Read a token without checking it |
 | `WS_CONNECT(cUrl [, cHeaders [, nTimeoutMs]])` | Open a WebSocket |
-| `WS_SEND(h, cData [, lBinary])`, `WS_RECV(h)`, `WS_CLOSE([h])` | Send, receive, close |
+| `WS_SEND(h, cData [, lBinary])`, `WS_RECV(h)`, `WS_CLOSE([h])` | Send, receive (JSON with `ok`, `type` and `data`), close |
 
 To run a web request in the background, use [`MT_HTTP`](#multi-threading).
 
@@ -798,7 +798,7 @@ lcSig  = RSA_SIGN("Invoice#101", lcKeys)
 
 | Function | What it does |
 | :--- | :--- |
-| `ENC_STR(cText, cPassword [, cCipher [, lBinary]])`, `DEC_STR(cData, cPassword)` | Encrypt and decrypt text |
+| `ENC_STR(cText, cPassword [, cCipher [, lBinary]])`, `DEC_STR(cData, cPassword [, lBinary])` | Encrypt and decrypt text |
 | `ENC_FILE(cIn, cOut, cPassword [, cCipher])`, `DEC_FILE(cIn, cOut, cPassword)` | Encrypt and decrypt files |
 | `AES_RAW(lEncrypt, cData, cKey, cIv [, cMode])` | Plain AES with your own key, to exchange data with .NET, Java or OpenSSL |
 | `RSA_KEYGEN([nBits])` | New key pair, as JSON |
@@ -884,10 +884,10 @@ PROCEDURE OnDone(tnTaskId, tcStatus, tcResult, tcError)
 
 | Function | What it does |
 | :--- | :--- |
-| `MT_HTTP(cMethod, cUrl [, cHeaders [, cBody [, vTarget [, cDone [, …]]]]])` | Web request |
-| `MT_EXEC(cCommand [, cFolder [, vTarget [, cDone [, …]]]])` | Run a program and capture its output |
+| `MT_HTTP(cMethod, cUrl [, cHeaders [, cBody [, vTarget [, cDone [, cProgress]]]]])` | Web request |
+| `MT_EXEC(cCommand [, cFolder [, nTimeoutMs [, vTarget [, cDone [, cProgress]]]]])` | Run a program and capture its output |
 | `MT_COPYFILE(cFrom, cTo [, vTarget [, cDone [, cProgress]]])` | Copy a file |
-| `MT_HASHFILE(cFile [, cAlgo [, vTarget [, cDone [, cProgress]]]])` | Hash a file |
+| `MT_HASHFILE(cFile [, vTarget [, cDone [, cProgress]]])` | SHA-256 hash of a file |
 | `MT_SETCALLBACK(nId, vTarget, cDone [, cProgress])` | Set the methods to call later |
 | `MT_STATUS(nId)`, `MT_PROGRESS(nId)`, `MT_COUNT()` | State, percent, number of active tasks |
 | `MT_RESULT(nId)`, `MT_EXITCODE(nId)`, `MT_ERROR(nId)` | Result, exit code, error |
@@ -895,7 +895,7 @@ PROCEDURE OnDone(tnTaskId, tcStatus, tcResult, tcError)
 | `MT_FREE([nId])` | Release a task; `0` releases all finished ones. Wait for a task to finish first |
 | `MT_WRITESTDOUT(cText)` | Write to the console, for background worker programs |
 
-`vTarget` is an object, or leave it out and pass function names.
+`vTarget` is the object that has the methods. To use plain functions, leave the object out and pass the function names in its place: `MT_HASHFILE("big.zip", "MyDone", "MyProgress")`.
 
 ## .NET without COM registration
 
