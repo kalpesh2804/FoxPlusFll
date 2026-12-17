@@ -4,3 +4,7 @@
 *.prg linguist-language=xBase
 *.h   linguist-language=xBase
 *.html linguist-documentation
+
+# samples/ and benchmarks/ hold real FoxPro code; count them in the language bar
+samples/** linguist-documentation=false
+benchmarks/scripts/** linguist-documentation=false
