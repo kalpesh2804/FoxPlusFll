@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FoxPlus v0.2.3.0 — Developer Guide &amp; API Reference</title>
+  <title>FoxPlus v0.2.4.0 — Developer Guide &amp; API Reference</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -961,7 +961,7 @@
       <div class="breadcrumb">FoxPlus Docs &rsaquo; <strong id="activeSectionTitle">Overview</strong></div>
     </div>
     <div class="topbar-right">
-      <span class="ver-pill">v0.2.3.0 Beta</span>
+      <span class="ver-pill">v0.2.4.0 Beta</span>
       <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Switch Light / Dark theme">
         <span id="themeIcon">&#9790;</span> <span id="themeLabel">Dark</span>
       </button>
@@ -974,7 +974,7 @@
         <div class="brand-logo">FP</div>
         <div>
           <h1>FoxPlus Docs</h1>
-          <div class="ver">v0.2.3.0 · VFP 9 SP2 (x86 + x64)</div>
+          <div class="ver">v0.2.4.0 · VFP 9 SP2 (x86 + x64)</div>
         </div>
       </div>
     </div>
@@ -1067,7 +1067,7 @@
   <main>
     <div class="hero">
       <div class="hero-eyebrow">&#9889; Visual FoxPro 9 SP2 Modern Runtime Extension</div>
-      <h2>FoxPlus v0.2.3.0 — Developer Guide &amp; API Reference</h2>
+      <h2>FoxPlus v0.2.4.0 — Developer Guide &amp; API Reference</h2>
       <p>Drop <b>FoxPlus.fll</b> (+ <b>FoxPlus64.exe</b>) into any 32-Bit xBase project to unlock default UTF-8
         Unicode UI &amp; Reports, Rich HTML MessageBoxes, &gt;16 MB Native Strings, &gt;4 GB <code>.DBF</code> Tables
         (transparent auto-switch via <code>SYS(5088)</code>/<code>SYS(5089)</code> plus explicit
@@ -1084,7 +1084,7 @@
         with <b>zero VC++ Redistributable required</b>.
       </p>
       <div class="badges">
-        <span class="badge">v0.2.3.0 Beta</span>
+        <span class="badge">v0.2.4.0 Beta</span>
         <span class="badge">Zero VC++ Redist (/MT)</span>
         <span class="badge">Zero Form Rewrites</span>
         <span class="badge">Default UTF-8 Unicode</span>
@@ -2589,8 +2589,8 @@ UIX_DESTROY(loTb)</pre>
           class="inline">DBF()</code>, <code class="inline">TAG()</code>, <code class="inline">KEY()</code>, <code
           class="inline">RLOCK()</code>, <code class="inline">CURVAL()</code>, <code class="inline">OLDVAL()</code>,
         <code class="inline">GETFLDSTATE()</code>, etc.) automatically route to DBFX—while keeping built projects
-        free of compile-time FLL dependencies and guarding unsupported cursor-window commands with VFP error
-        <code class="inline">1098</code>.
+        free of compile-time FLL dependencies. <code class="inline">LIST</code>/<code class="inline">DISPLAY</code>,
+        <code class="inline">SORT</code>, <code class="inline">TOTAL</code>, <code class="inline">EXPORT</code>, <code class="inline">REPORT FORM</code>, <code class="inline">LABEL FORM</code> and <code class="inline">BLANK</code> also run on DBFX tables and read every row.
       </p>
       <p><b>VFP Parity Highlights:</b> Structural <code class="inline">.CDX</code> &rarr; <code
           class="inline">.XDX</code> tag migration (preserving <code class="inline">PRIMARY</code>/<code

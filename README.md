@@ -1,4 +1,4 @@
-# FoxPlus 0.2.3 (Beta)
+# FoxPlus 0.2.4 (Beta)
 
 **One library file that modernises Visual FoxPro 9.** Load `FoxPlus.fll` and your existing VFP 9 application gets Unicode, tables larger than 2 GB, encryption, JSON, Excel, PDF, email, web, multi-threading, .NET, 64-bit memory and much more.
 
@@ -267,7 +267,7 @@ While automatic routing is off, a native table stops growing at 4 GB with error 
 | Indexes and settings | `INDEX ON … TAG`, `REINDEX`, `SET ORDER`, `SET FILTER`, `SET RELATION`, `SET KEY` |
 | Functions | `RECCOUNT()`, `RECNO()`, `EOF()`, `BOF()`, `FOUND()`, `DBF()`, `TAG()`, `KEY()`, `CURVAL()`, `OLDVAL()` and others |
 
-**Not supported on these tables** (VFP error 1098 is raised): `REPORT FORM`, `LABEL FORM`, `EXPORT TO`, `SORT TO`, `TOTAL TO`, `BLANK`, `LIST`/`DISPLAY` of rows, `COPY TO ARRAY`, `BROWSE FOR/FIELDS`. Select the rows into a cursor first, then report from the cursor.
+`LIST`/`DISPLAY`, `SORT TO`, `TOTAL TO`, `EXPORT TO`, `REPORT FORM`, `LABEL FORM` and `BLANK` also work on these tables and read every row. For a large report it is still faster to select the rows you need into a cursor first.
 
 | Setting | Meaning |
 | :--- | :--- |

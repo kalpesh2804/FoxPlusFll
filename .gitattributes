@@ -1,1 +1,6 @@
 * text=auto
+
+# GitHub language statistics: Visual FoxPro code is reported as xBase
+*.prg linguist-language=xBase
+*.h   linguist-language=xBase
+*.html linguist-documentation
