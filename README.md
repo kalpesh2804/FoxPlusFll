@@ -269,6 +269,8 @@ While automatic routing is off, a native table stops growing at 4 GB with error 
 
 `LIST`/`DISPLAY`, `SORT TO`, `TOTAL TO`, `EXPORT TO`, `REPORT FORM`, `LABEL FORM` and `BLANK` also work on these tables and read every row. For a large report it is still faster to select the rows you need into a cursor first.
 
+**Performance:** see the [benchmark of 2 GB, 3.9 GB and 10 GB tables](benchmarks/README.md), native VFP and DBFX side by side, with the scripts and raw results.
+
 | Setting | Meaning |
 | :--- | :--- |
 | `SYS(5088, 0)` | Automatic routing off (default) |
