@@ -8,8 +8,8 @@ INSTALLERS, TOOLS, DOCUMENTATION, AND SAMPLE SCRIPTS).
 
 1. PROVIDED "AS IS" (BETA RELEASE) — NO WARRANTY
 --------------------------------------------------------------------------------
-FoxPlus (Beta Version — FoxPlus.fll expires and cannot load 90 days after the
-FLL creation date) and all accompanying binaries, libraries, source snippets, and
+FoxPlus (Beta Version — without a licence file, FoxPlus.fll is a trial that ends
+90 days after the FLL was built) and all accompanying binaries, libraries, source snippets, and
 sample scripts are provided strictly on an "AS IS" and "AS AVAILABLE" basis,
 without
 warranties of any kind, whether express, implied, or statutory, including but

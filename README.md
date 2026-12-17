@@ -1,4 +1,4 @@
-# FoxPlus 0.2 (Beta)
+# FoxPlus 0.2.3 (Beta)
 
 **One library file that modernises Visual FoxPro 9.** Load `FoxPlus.fll` and your existing VFP 9 application gets Unicode, tables larger than 2 GB, encryption, JSON, Excel, PDF, email, web, multi-threading, .NET, 64-bit memory and much more.
 
@@ -18,7 +18,7 @@ Many features work as soon as that line runs, with the FoxPro commands you alrea
 > **Beta software, provided "AS IS" without warranty.** Keep verified backups, try it on **copies** of your data first, and test every feature you use before going to production. See [Legal disclaimer](#legal-disclaimer).
 
 > [!NOTE]
-> **The beta expires.** `FoxPlus.fll` stops loading 90 days after its creation date. When you update, delete the old file before copying the new one: Windows can keep the old creation date when a file is overwritten.
+> **90-day trial.** Without a licence file, FoxPlus is a trial that ends 90 days after `FoxPlus.fll` was built. With a valid licence there is no 90-day limit.
 
 This repository holds the documentation and releases only. The source code is private. The help file also mentions `samples\*.prg`, `FoxPlus.prg` and `Install_IntelliSense.prg`; those files are not included here.
 
@@ -79,7 +79,7 @@ You get these by loading the library. Each one can be switched off.
 | **Better message boxes** | `MESSAGEBOX()` is centred and understands `<b>`, `<i>`, `<u>` and colours | – |
 | **Animated GIFs** | A `.gif` in an Image or CommandButton plays | – |
 | **Tables up to 4 GB** | Normal `USE`, `APPEND`, `REPLACE` and `INDEX` work past 2 GB | `SET LARGEDBF ON/OFF` |
-| **Tables over 4 GB** | Large tables are passed to the FoxPlus 64-bit table engine | `SYS(5088)`, `SYS(5089)` |
+| **Tables over 4 GB** | The FoxPlus 64-bit table engine, with `USEX` commands or optional automatic routing | `SYS(5088)`, `SYS(5089)` |
 | **Strings over 16 MB** | The VFP string limit rises to 128 MB, and up to 1 GB if you ask | `SYS(5020)` |
 | **Automatic retries** | Brief file locks from antivirus, network shares and the clipboard are retried | `SYS(5036)`–`SYS(5052)` |
 | **EXE protection** | `BUILD EXE` compresses, encrypts and seals your program | `SET PROTECTION ON/OFF` |
@@ -143,7 +143,6 @@ STRTOFILE(lcText, "C:\Temp\你好世界.txt", 0)
 | `U8_FILE(c)`, `U8_STRTOFILE(cData, cPath [, nFlag])`, `U8_FILETOSTR(c)`, `U8_DELFILE(c)` | File functions for Unicode and long paths |
 | `U8_SETCLIP(c)`, `U8_GETCLIP()` | Clipboard |
 | `U8_GETENV(cName)`, `U8_SETENV(cName, vValue)` | Environment variables |
-| `U8_HTTPREQ(cVerb, cUrl [, cHeaders [, cBody]])` | Simple web request that returns the body text. For status codes use [`HTTP_REQUEST`](#http-jwt-and-websocket) |
 
 <details>
 <summary><b>Advanced: Unicode edit box functions</b></summary>
@@ -172,9 +171,6 @@ lnAns = MESSAGEBOX("<b>Save order?</b><br>" + ;
 
 | Function | What it does |
 | :--- | :--- |
-| `MSGBOX(cText [, nType [, cTitle [, nTimeoutMs]]])` | Short form of `MESSAGEBOX()` with the same formatting |
-| `U8_RICHMSGBOX(cText [, nType [, cTitle [, nTimeoutMs [, nOwnerHwnd]]]])` | Formatted box with a timeout and owner window |
-| `U8_MSGBOX(cText [, nType [, cTitle [, nOwnerHwnd [, nTimeoutMs]]]])` | Unicode box with an owner window |
 
 ## Unicode reports
 
@@ -251,7 +247,15 @@ FoxPlus has its own 64-bit table engine for `.DBF` and `.FPT` files beyond 4 GB.
 
 ### 1. Automatic: keep your existing code
 
-When a table's `.DBF` or `.FPT` reaches **3994 MB** (3.9 GB), FoxPlus routes your normal commands to the 64-bit engine. Smaller tables stay with native VFP. Your code must be compiled while `FoxPlus.fll` is loaded.
+**This is off by default.** To use it, run this before you compile or build, and again when your program starts:
+
+```foxpro
+SYS(5088, 2)
+```
+
+When a table's `.DBF` or `.FPT` then reaches **3994 MB** (3.9 GB), FoxPlus routes your normal commands to the 64-bit engine. Smaller tables stay with native VFP. Your code must be compiled while `FoxPlus.fll` is loaded.
+
+While automatic routing is off, a native table stops growing at 4 GB with error 1103. A table that is already over 4 GB cannot be opened with plain `USE` (error 1103); open it with `USEX`.
 
 | Group | Supported commands |
 | :--- | :--- |
@@ -267,9 +271,9 @@ When a table's `.DBF` or `.FPT` reaches **3994 MB** (3.9 GB), FoxPlus routes you
 
 | Setting | Meaning |
 | :--- | :--- |
-| `SYS(5088, 0)` | Automatic routing off |
+| `SYS(5088, 0)` | Automatic routing off (default) |
 | `SYS(5088, 1)` | On while running from VFP, off inside built applications |
-| `SYS(5088, 2)` | On everywhere, including built EXEs (default) |
+| `SYS(5088, 2)` | On everywhere, including built EXEs |
 | `SYS(5089, nMB)` | Size at which routing starts (default 3994) |
 
 ### 2. Direct: commands ending in X
@@ -322,7 +326,7 @@ The alias is optional and defaults to the current one. Names in brackets do the 
 | `DBFX_APPEND([cAlias])` | Add a row; returns its record number |
 | `DBFX_COMMIT([cAlias [, lForce]])` | Save the row |
 | `DBFX_DELETE([cAlias [, lRecall]])` | Delete or recall the row |
-| `DBFX_RECCOUNT([cAlias])` (`RECCOUNTX`, `RECORDCOUNTX`), `DBFX_RECNO([cAlias])` (`RECNOX`) | Row count, current row |
+| `DBFX_RECCOUNT([cAlias])` (`RECCOUNTX`), `DBFX_RECNO([cAlias])` (`RECNOX`) | Row count, current row |
 | `DBFX_EOF([cAlias])` (`EOFX`), `DBFX_BOF([cAlias])` (`BOFX`) | End or beginning of table |
 | `DBFX_LOADPAGE(nStart, nTarget [, cAlias [, nRows]])` | Load a page of rows |
 | `DBFX_BROWSE([cAlias [, cTitle [, lReadOnly [, lNoWait]]]])` | Browse window |
@@ -786,10 +790,9 @@ BUILD EXE "D:\Release\MyApp.exe" FROM MyProj.pjx
 
 | Function | What it does |
 | :--- | :--- |
-| `VerifyProtection([cExe [, cKey [, lJson]]])` | `.T.` if the EXE is sealed and unchanged |
-| `EXE_VERIFY([cExe])` | Full report as JSON |
+| `VerifyProtection([cExe [, cKey [, lJson]]])` | `.T.` if the EXE is sealed and unchanged; with `lJson = .T.`, a full report as JSON |
 | `EXE_PROTECT(cExe)` | Protect an EXE you have already built |
-| `SET_PROTECTION([vMode])`, `PROTECTION_STATUS()`, `PROTECT_STATUS()` | Switch and status |
+| `SET_PROTECTION([vMode])`, `PROTECT_STATUS()` | Switch; full status as JSON |
 
 Protect first, then sign: changing a signed EXE breaks its signature. No protection stops a determined expert, so don't store passwords in your code.
 
@@ -974,8 +977,7 @@ Fast lookups by key, much quicker than a VFP Collection with many items.
 | `BASE64_ENCODE(cData [, lUrlSafe [, lNoPadding]])`, `BASE64_DECODE(cText)` | Text or binary data |
 | `BASE64_ENCFILE(cIn [, cOut [, lUrlSafe]])`, `BASE64_DECFILE(cInOrText, cOut [, lInputIsFile])` | Files |
 | `BASE64_ISVALID(cText)` | Is it valid Base64? |
-| `GUID([lBraces [, lUppercase]])` | Windows GUID |
-| `UUID_V4([lUpper [, lNoHyphens]])` | Random ID |
+| `UUID_V4([lUpper [, lNoHyphens [, lBraces]]])` | Random ID (GUID) |
 | `UUID_V7([lUpper [, lNoHyphens]])`, `UUID_TIME(cId)` | ID that sorts by time, good for database keys; read its time |
 | `UUID_ISVALID(cId)` | Check an ID |
 | `ULID([nMs])`, `ULID_TIME(cId)`, `ULID_ISVALID(cId)` | Short, sortable 26-character ID |
@@ -1073,7 +1075,7 @@ SERIAL_CLOSE(hCom)
 
 | Function | What it does |
 | :--- | :--- |
-| `RAWPRINT_LIST()`, `RAWPRINT_LASTERROR()` | Printers, last error |
+| `RAWPRINT_LASTERROR()` | Last error. For the list of printers use `PRINTER_LIST()` |
 | `RAWPRINT_SEND(cPrinter, cData [, cJobName])` | Send ESC/POS or ZPL data; returns bytes sent, or -1 |
 | `SERIAL_LIST()` | COM ports |
 | `SERIAL_OPEN(cPort [, nBaud [, nBits [, cParity [, nStop [, nTimeoutMs]]]]])`, `SERIAL_CLOSE([h])` | Open, close |
@@ -1136,11 +1138,11 @@ FOXP_CONFIG("maxStringBytes", 268435456)     && same thing, by name
 | `SYS(5001)` | `"unicode"` | `1` | Master `SET UNICODE ON/OFF` UTF-8 UI, file I/O, and clipboard switch |
 | `SYS(5002)` | `"largeDbf"` | `1` | Master `SET LARGEDBF ON/OFF` switch enabling native 4 GB `.DBF`/`.FPT`/`.CDX` I/O |
 | `SYS(5003)` | `"protection"` | `1` | Master `SET PROTECTION ON/OFF` IAT guard & automatic `BUILD EXE` sealing |
-| `SYS(5088)` / `SYS(5089)` | `"autoUseX"` / `"autoUseXMB"` | `2 / 3994` | Auto-route plain FoxPro table commands, `SCAN`, DML, SQL, and metadata functions to 64-bit DBFX when `.DBF`/`.FPT` is ≥ threshold MB (3.9 GB) (`2`=ON everywhere incl. built EXEs) |
+| `SYS(5088)` / `SYS(5089)` | `"autoUseX"` / `"autoUseXMB"` | `0 / 3994` | Off by default. When on, auto-route plain FoxPro table commands, `SCAN`, DML, SQL, and metadata functions to 64-bit DBFX when `.DBF`/`.FPT` is ≥ threshold MB (3.9 GB) (`0`=off, `1`=on in VFP only, `2`=on everywhere incl. built EXEs) |
 | `SYS(5004)` / `SYS(5005)` | `"tamperAction"` / `"largeFileLockReloc"` | `1 / 1` | Security tamper action policy (`0..2`) and `+1 TB` lock relocation for 4 GB tables |
 | `SYS(5006)` / `SYS(5007)` | `"versionInfo"` / `"realOsVersion"` | `1 / 1` | Updated `VERSION()` metadata and accurate Windows 10/11 build numbers in `OS()` |
 | `SYS(5010)` | `"msgPump"` | Call | Drain Win32 UI messages safely between queued control updates |
-| `SYS(5011)`–`SYS(5013)` | `"richMsgTimeoutMs"`, `"richMsgCount"`, `"msgboxAlias"` | `0 / Count / 1` | Auto-dismiss timer (ms), display counter, and `MSGBOX()` HTML hook alias |
+| `SYS(5011)` / `SYS(5012)` | `"richMsgTimeoutMs"`, `"richMsgCount"` | `0 / Count` | Auto-dismiss timer (ms) and display counter |
 | `SYS(5014)`–`SYS(5017)` | `"showPrintDialog"`, `"showPreviewToolbar"`, `"maxPrintPreview"`, `"previewContextMenu"` | `1 / 1 / 0 / 1` | Report print status dialog, preview toolbar, auto-maximize preview, and shortcut menu |
 | `SYS(5018)` / `SYS(5019)` / `SYS(5027)` | `"winStyle"`, `"winExStyle"`, `"saveNegCoords"` | `0 / 0 / 1` | Win32 window style overrides and negative multi-monitor coordinate persistence |
 | `SYS(5020)` / `SYS(5021)` | `"maxStringBytes"`, `"maxLineChars"` | `128 MB / 65535` | Extended native >16 MB string cap (up to 1 GB) and editor/parser line limit |
@@ -1168,7 +1170,7 @@ FOXP_CONFIG("maxStringBytes", 268435456)     && same thing, by name
 - `FoxPlus.fll` and `FoxPlus64.exe`
 - the standard VFP 9 SP2 runtime files
 
-While FoxPlus is in beta, remember that the FLL you ship also [expires](#foxplus-02-beta).
+A protected EXE has no 90-day limit. An EXE built without protection, and shipped without a licence file, runs as a trial and stops working when the trial ends.
 
 **Developers** activate their own PC with a `foxplus.lic` file. FoxPlus looks for it in this order:
 
@@ -1178,10 +1180,12 @@ While FoxPlus is in beta, remember that the FLL you ship also [expires](#foxplus
 4. `%LOCALAPPDATA%\FoxPlus\`
 5. `%ProgramData%\FoxPlus\`
 
+**Without a licence file, FoxPlus runs as a trial version.** Every function works, but protected `BUILD EXE` is off, and the trial ends 90 days after the FLL was built. After that the functions are locked until you add a licence. A licence file that is expired, damaged or made for another PC is refused; it does not become a trial.
+
 | Function | What it does |
 | :--- | :--- |
 | `LICENSE_MACHINEID()` | Code for this PC; send it when you request a licence |
-| `LICENSE_STATUS()` | Licence state, owner and expiry, as JSON |
+| `LICENSE_STATUS()` | Licence state, owner and expiry, as JSON; `trial` is `true` without a licence file |
 | `LICENSE_ACTIVATE(cFileOrJson)` | Activate for this session |
 | `TERMS_STATUS()`, `TERMS_SHOW([lForce])`, `TERMS_RESET()` | Terms and conditions prompt |
 
@@ -1191,7 +1195,7 @@ While FoxPlus is in beta, remember that the FLL you ship also [expires](#foxplus
 
 Please review [`DISCLAIMER.txt`](./DISCLAIMER.txt) before using or distributing `FoxPlus`:
 
-1. **Provided "AS IS" (Beta, No Warranty):** `FoxPlus.fll` (Beta, 90-day expiration from creation date), `FoxPlus64.exe`, `FoxPlus.prg`, tools, and sample scripts are provided **"AS IS"** without express or implied warranties of any kind.
+1. **Provided "AS IS" (Beta, No Warranty):** `FoxPlus.fll` (Beta, 90-day trial unless licensed), `FoxPlus64.exe`, `FoxPlus.prg`, tools, and sample scripts are provided **"AS IS"** without express or implied warranties of any kind.
 2. **No Liability for Data Loss or Issues:** The author/developer is **not responsible** for any data loss, `.DBF`/`.FPT`/`.CDX` or file corruption, printing/hardware errors, security incidents, downtime, lost profits, or any direct/indirect/consequential damages arising from using or being unable to use this utility.
 3. **Mandatory Developer Testing & Backups:** Before shipping to production, application developers are solely responsible for maintaining full verified backups and thoroughly testing every feature they use (database I/O, multi-user LAN locking, protected `.EXE` builds, real Excel/PDF files, live email/network endpoints, physical printers/serial ports, and clean target Windows PCs).
 4. **First-Time Development-Mode Popup (`TERMS_*`):** When first loaded in the VFP 9 IDE (`vfp9.exe`), `FoxPlus.fll` displays the Terms & Legal Disclaimer dialog and records acceptance date/time (UTC & local) in `HKCU\Software\FoxPlus\TermsAcceptance` and `%LOCALAPPDATA%\FoxPlus\terms_accepted.json` (inspect/re-test via `TERMS_STATUS()`, `TERMS_SHOW([lForce])`, `TERMS_RESET()`). Compiled end-user `.EXE` apps never show this popup.

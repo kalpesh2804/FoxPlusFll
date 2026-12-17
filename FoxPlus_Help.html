@@ -1,253 +1,728 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FoxPlus (Beta) — End-User Developer Guide &amp; API Reference</title>
+  <title>FoxPlus v0.2.3.0 — Developer Guide &amp; API Reference</title>
   <style>
     :root {
-      --bg: #f6f8fc;
-      --card: #ffffff;
-      --sidebar: #0f172a;
-      --sidebar-text: #cbd5e1;
-      --sidebar-active: #38bdf8;
-      --text: #1e293b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --sidebar-bg: #0b1120;
+      --sidebar-border: #1e293b;
+      --sidebar-text: #94a3b8;
+      --sidebar-hover-bg: rgba(148, 163, 184, 0.10);
+      --sidebar-hover-fg: #f8fafc;
+      --sidebar-active-bg: rgba(56, 189, 248, 0.14);
+      --sidebar-active-fg: #38bdf8;
+      --topbar-bg: rgba(255, 255, 255, 0.86);
+      --text: #0f172a;
+      --text-secondary: #334155;
       --muted: #64748b;
-      --accent: #0284c7;
-      --accent-soft: #e0f2fe;
+      --accent: #2563eb;
+      --accent-2: #0284c7;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
       --border: #e2e8f0;
+      --border-strong: #cbd5e1;
       --code-bg: #0f172a;
+      --code-header: #1e293b;
       --code-fg: #e2e8f0;
+      --inline-bg: #f1f5f9;
+      --inline-fg: #0f172a;
+      --inline-border: #e2e8f0;
       --out-bg: #f0fdf4;
-      --out-border: #86efac;
+      --out-border: #bbf7d0;
+      --out-accent: #16a34a;
       --out-fg: #14532d;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-accent: #dc2626;
+      --warn-fg: #78350f;
+      --table-head: #f8fafc;
+      --table-stripe: #fafbfd;
+      --table-hover: #f1f5f9;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+      --radius: 12px;
+      --sidebar-w: 300px;
+      --topbar-h: 58px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --sidebar-bg: #070b14;
+      --sidebar-border: #1e293b;
+      --topbar-bg: rgba(17, 24, 39, 0.88);
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #60a5fa;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-border: rgba(56, 189, 248, 0.28);
+      --border: #1f2937;
+      --border-strong: #334155;
+      --code-bg: #060a13;
+      --code-header: #131c2e;
+      --code-fg: #e2e8f0;
+      --inline-bg: #1e293b;
+      --inline-fg: #7dd3fc;
+      --inline-border: #334155;
+      --out-bg: rgba(22, 163, 74, 0.10);
+      --out-border: rgba(34, 197, 94, 0.28);
+      --out-accent: #4ade80;
+      --out-fg: #bbf7d0;
+      --warn-bg: rgba(245, 158, 11, 0.10);
+      --warn-border: rgba(245, 158, 11, 0.30);
+      --warn-accent: #f87171;
+      --warn-fg: #fde68a;
+      --table-head: #162033;
+      --table-stripe: #0f172a;
+      --table-hover: #1e293b;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.5);
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--topbar-h) + 20px);
+    }
+
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
       display: flex;
       min-height: 100vh;
-      line-height: 1.55;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
+    /* ── Top Sticky Header Bar ───────────────────────────────────── */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: var(--sidebar-w);
+      right: 0;
+      height: var(--topbar-h);
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 90;
+      gap: 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .ver-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      letter-spacing: 0.2px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* ── Sidebar Navigation ──────────────────────────────────────── */
     aside {
-      width: 286px;
-      background: var(--sidebar);
+      width: var(--sidebar-w);
+      background: var(--sidebar-bg);
       color: var(--sidebar-text);
       position: fixed;
       top: 0;
       left: 0;
       bottom: 0;
-      overflow-y: auto;
-      padding: 22px 16px;
-      border-right: 1px solid #1e293b;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--sidebar-border);
+      z-index: 100;
+      transition: transform 0.22s ease;
+    }
+
+    .brand-header {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--sidebar-border);
+      flex-shrink: 0;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 6px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+      flex-shrink: 0;
     }
 
     aside h1 {
-      font-size: 19px;
-      color: #fff;
-      margin: 0 0 4px 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 0;
       letter-spacing: -0.3px;
+      line-height: 1.2;
     }
 
     aside .ver {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-bottom: 14px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin: 2px 0 0 0;
+    }
+
+    .search-wrap {
+      position: relative;
+      padding: 12px 16px 10px;
+      border-bottom: 1px solid var(--sidebar-border);
+      flex-shrink: 0;
     }
 
     #searchBox {
       width: 100%;
-      padding: 8px 11px;
-      border-radius: 6px;
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #fff;
+      padding: 9px 52px 9px 34px;
+      border-radius: 8px;
+      border: 1px solid #1e293b;
+      background: #131c2e;
+      color: #f8fafc;
       font-size: 13px;
-      margin-bottom: 14px;
       outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    #searchBox::placeholder {
+      color: #64748b;
     }
 
     #searchBox:focus {
-      border-color: var(--sidebar-active);
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 27px;
+      top: 22px;
+      color: #64748b;
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 24px;
+      top: 20px;
+      font-size: 10.5px;
+      font-family: Consolas, monospace;
+      color: #64748b;
+      background: #0b1120;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      padding: 1px 5px;
+      pointer-events: none;
+    }
+
+    .search-meta {
+      font-size: 11.5px;
+      color: #38bdf8;
+      margin-top: 6px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .search-clear {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 11.5px;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+    }
+
+    .search-clear:hover {
+      color: #fff;
+    }
+
+    aside nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px 24px;
+    }
+
+    aside nav::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    aside nav::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 3px;
+    }
+
+    .nav-group {
+      margin-bottom: 14px;
+    }
+
+    .nav-group-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #475569;
+      padding: 6px 10px 4px;
+      user-select: none;
     }
 
     aside nav a {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       color: var(--sidebar-text);
       text-decoration: none;
-      font-size: 13.5px;
-      padding: 7px 10px;
-      border-radius: 6px;
-      margin-bottom: 2px;
-      transition: background 0.15s, color 0.15s;
+      font-size: 13px;
+      padding: 6.5px 10px;
+      border-radius: 7px;
+      margin-bottom: 1px;
+      border-left: 2px solid transparent;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
     }
 
     aside nav a:hover {
-      background: #1e293b;
-      color: #fff;
+      background: var(--sidebar-hover-bg);
+      color: var(--sidebar-hover-fg);
     }
 
+    aside nav a.active {
+      background: var(--sidebar-active-bg);
+      color: var(--sidebar-active-fg);
+      border-left-color: var(--sidebar-active-fg);
+      font-weight: 600;
+    }
+
+    /* ── Main Content Layout ─────────────────────────────────────── */
     main {
-      margin-left: 286px;
+      margin-left: var(--sidebar-w);
+      margin-top: var(--topbar-h);
       flex: 1;
-      max-width: 1060px;
-      padding: 34px 42px 80px;
+      max-width: 1080px;
+      width: 100%;
+      padding: 32px 44px 96px;
     }
 
+    /* ── Hero Banner ─────────────────────────────────────────────── */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0b1120 0%, #172554 52%, #0369a1 100%);
       color: #fff;
-      padding: 28px 32px;
-      border-radius: 14px;
-      margin-bottom: 28px;
-      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.15);
+      padding: 34px 36px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7dd3fc;
+      margin-bottom: 10px;
     }
 
     .hero h2 {
-      margin: 0 0 8px 0;
-      font-size: 26px;
+      margin: 0 0 10px 0;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.25;
+      color: #fff;
     }
 
     .hero p {
       margin: 0;
+      color: #cbd5e1;
+      font-size: 14.5px;
+      line-height: 1.65;
+      max-width: 900px;
+    }
+
+    .hero p b {
+      color: #fff;
+    }
+
+    .hero p code {
+      background: rgba(255, 255, 255, 0.13);
       color: #e0f2fe;
-      font-size: 15px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: "Cascadia Mono", Consolas, monospace;
+      font-size: 12.5px;
     }
 
     .badges {
-      margin-top: 14px;
+      margin-top: 18px;
       display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      color: #f0f9ff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ── Quick-Stats Strip ───────────────────────────────────────── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.3px;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── Documentation Cards ─────────────────────────────────────── */
+    section.doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    section.doc-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    section.doc-card h3 {
+      margin: 0 0 14px 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.3px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .badge {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
+    section.doc-card h3 code {
+      font-size: 15px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      padding: 1px 7px;
+      border-radius: 6px;
     }
 
-    section.doc-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px 28px;
-      margin-bottom: 24px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-    }
-
-    section.doc-card h3 {
-      margin: 0 0 8px 0;
-      font-size: 20px;
-      color: #0f172a;
-      border-bottom: 2px solid var(--accent-soft);
-      padding-bottom: 8px;
+    section.doc-card h4 {
+      margin: 20px 0 8px 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
     }
 
     section.doc-card p {
       margin: 8px 0 14px;
-      color: #334155;
+      color: var(--text-secondary);
       font-size: 14.5px;
     }
 
+    section.doc-card ul,
+    section.doc-card ol {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      padding-left: 22px;
+    }
+
+    section.doc-card li {
+      margin-bottom: 7px;
+    }
+
+    section.doc-card a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    section.doc-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Code Blocks ─────────────────────────────────────────────── */
     .code-wrap {
       position: relative;
-      margin: 12px 0 10px;
+      margin: 14px 0 12px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      background: var(--code-bg);
+      box-shadow: 0 4px 12px rgba(2, 6, 23, 0.14);
+    }
+
+    .code-wrap::before {
+      content: "FoxPro / VFP 9";
+      display: block;
+      background: var(--code-header);
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      padding: 7px 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-family: "Inter", "Segoe UI", sans-serif;
     }
 
     .copy-btn {
       position: absolute;
-      top: 8px;
+      top: 4px;
       right: 8px;
-      background: #334155;
-      color: #f8fafc;
-      border: none;
-      border-radius: 5px;
-      padding: 4px 10px;
-      font-size: 11.5px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .copy-btn:hover {
       background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .copy-btn.copied {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #fff;
     }
 
     pre.code {
-      background: var(--code-bg);
+      background: transparent;
       color: var(--code-fg);
       padding: 14px 16px;
-      border-radius: 8px;
       overflow-x: auto;
-      font-family: Consolas, "Cascadia Mono", monospace;
-      font-size: 13px;
+      font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      font-size: 12.8px;
       margin: 0;
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
+    pre.code .tok-cm {
+      color: #64748b;
+      font-style: italic;
+    }
+
+    pre.code .tok-str {
+      color: #86efac;
+    }
+
+    pre.code .tok-kw {
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+
+    pre.code .tok-num {
+      color: #fbbf24;
+    }
+
+    /* ── Output & Legal Callout Boxes ────────────────────────────── */
     .out-box {
       background: var(--out-bg);
       border: 1px solid var(--out-border);
+      border-left: 4px solid var(--out-accent);
       color: var(--out-fg);
       border-radius: 8px;
-      padding: 11px 15px;
-      font-family: Consolas, "Segoe UI", monospace;
-      font-size: 13px;
-      margin-top: 8px;
+      padding: 12px 16px;
+      font-family: "Cascadia Mono", Consolas, monospace;
+      font-size: 12.8px;
+      margin-top: 10px;
       white-space: pre-wrap;
+      overflow-x: auto;
     }
 
     .out-label {
       display: inline-block;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #15803d;
+      letter-spacing: 0.7px;
+      color: var(--out-accent);
       margin-bottom: 4px;
     }
 
     .legal-box {
-      background: #fffbeb;
-      border: 1px solid #f59e0b;
-      border-left: 5px solid #dc2626;
-      color: #7c2d12;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid var(--warn-accent);
+      color: var(--warn-fg);
       border-radius: 10px;
-      padding: 15px 20px;
+      padding: 16px 20px;
       margin-bottom: 24px;
       font-size: 13.5px;
+      line-height: 1.6;
     }
 
     .legal-box strong {
-      color: #991b1b;
+      color: var(--warn-accent);
     }
 
-    /* Visual Mockup of Enhanced VFP Rich MessageBox */
+    /* ── Visual Mockup of Enhanced VFP Rich MessageBox ───────────── */
     .msgbox-mock {
-      max-width: 470px;
+      max-width: 480px;
       border: 1px solid #94a3b8;
-      border-radius: 6px;
+      border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-      margin: 14px 0 6px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      margin: 14px 0 8px;
       font-family: "Segoe UI", sans-serif;
     }
 
     .msgbox-title {
       background: #f8fafc;
       border-bottom: 1px solid #e2e8f0;
-      padding: 6px 12px;
+      padding: 7px 12px;
       font-size: 12.5px;
       display: flex;
       justify-content: space-between;
@@ -279,113 +754,320 @@
     }
 
     .msgbox-footer {
-      background: #f0f0f0;
-      border-top: 1px solid #dfdfdf;
+      background: #f1f5f9;
+      border-top: 1px solid #e2e8f0;
       padding: 9px 14px;
       text-align: right;
     }
 
     .msgbox-btn {
-      background: #e1e1e1;
-      border: 1px solid #0078d7;
-      padding: 3px 22px;
+      background: #e2e8f0;
+      border: 1px solid #0284c7;
+      color: #0f172a;
+      padding: 4px 22px;
       font-size: 12.5px;
-      border-radius: 2px;
+      border-radius: 4px;
+    }
+
+    /* ── API Tables ──────────────────────────────────────────────── */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
     }
 
     table.api-tbl {
       width: 100%;
       border-collapse: collapse;
       font-size: 13.5px;
-      margin-top: 10px;
+      margin: 0;
     }
 
     table.api-tbl th,
     table.api-tbl td {
-      border: 1px solid var(--border);
-      padding: 8px 11px;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
       text-align: left;
       vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    table.api-tbl tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.api-tbl tbody tr:nth-child(even) {
+      background: var(--table-stripe);
+    }
+
+    table.api-tbl tbody tr:hover {
+      background: var(--table-hover);
     }
 
     table.api-tbl th {
-      background: #f1f5f9;
-      color: #0f172a;
-      font-weight: 600;
+      background: var(--table-head);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border-strong);
     }
 
     code.inline {
-      background: #f1f5f9;
+      background: var(--inline-bg);
+      border: 1px solid var(--inline-border);
       padding: 1px 6px;
-      border-radius: 4px;
-      font-family: Consolas, monospace;
-      font-size: 12.5px;
-      color: #0f172a;
+      border-radius: 5px;
+      font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      font-size: 12.3px;
+      color: var(--inline-fg);
+      word-break: break-word;
+    }
+
+    /* ── Empty Search State & Back-to-Top ────────────────────────── */
+    #noResults {
+      display: none;
+      text-align: center;
+      padding: 56px 24px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    #noResults h4 {
+      margin: 0 0 8px 0;
+      color: var(--text);
+      font-size: 17px;
+    }
+
+    #backToTop {
+      position: fixed;
+      right: 26px;
+      bottom: 26px;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 95;
+    }
+
+    #backToTop.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.55);
+      z-index: 95;
+    }
+
+    /* ── Responsive & Print ──────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      main {
+        padding: 24px 24px 72px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      aside {
+        transform: translateX(-100%);
+      }
+
+      aside.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-backdrop.open {
+        display: block;
+      }
+
+      .topbar {
+        left: 0;
+        padding: 0 16px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      main {
+        margin-left: 0;
+        padding: 20px 16px 72px;
+      }
+
+      section.doc-card {
+        padding: 20px 18px;
+      }
+
+      .hero {
+        padding: 24px 20px;
+      }
+
+      .hero h2 {
+        font-size: 22px;
+      }
+    }
+
+    @media print {
+
+      aside,
+      .topbar,
+      #backToTop,
+      .copy-btn {
+        display: none !important;
+      }
+
+      main {
+        margin: 0;
+        max-width: 100%;
+        padding: 0;
+      }
+
+      section.doc-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
     }
   </style>
 </head>
 
 <body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
 
-  <aside>
-    <h1>FoxPlus Help (Beta)</h1>
-    <div class="ver">v0.1 Beta — For 32-Bit xBase (x86) · by Kalpesh Chhatrala</div>
-    <input type="text" id="searchBox" placeholder="Search functions or topics..." oninput="filterDocs(this.value)">
-    <nav>
-      <a href="#quickstart">1. Zero-API Quick Start</a>
-      <a href="#rich-msgbox">2. Rich HTML MESSAGEBOX()</a>
-      <a href="#unicode-ui">3. Default Unicode UI &amp; Files</a>
-      <a href="#zip-unzip">4. ZIP / UNZIP (Password &amp; Progress)</a>
-      <a href="#json-engine">5. Bidirectional JSON Engine</a>
-      <a href="#sha-hash">6. All SHA / SHA-3 / HMAC Hashes</a>
-      <a href="#encryption">7. AES / ChaCha20 / RSA / DPAPI</a>
-      <a href="#multithread">8. Multi-Threading &amp; Callbacks</a>
-      <a href="#unicode-frx">9. Unicode .FRX Reporting</a>
-      <a href="#anim-gif">10. Animated GIF Controls</a>
-      <a href="#dbf-guard">11. DBF Guard &amp; Auto-Repair</a>
-      <a href="#large-files">12. SET LARGEDBF (4 GB) &amp; SQLX</a>
-      <a href="#runtime-sys">13. Runtime Switches &amp; SYS(5001..5092)</a>
-      <a href="#exe-protect">14. Anti-Hook, LZMS Compression &amp; EXE Protection</a>
-      <a href="#code-signing">15. File &amp; EXE Code Signing</a>
-      <a href="#dotnet-bridge">16. Direct .NET DLL Calls (No COM)</a>
-      <a href="#sidecar-memx">17. 64-Bit RAM (&gt;4 GB) &amp; KV (MEMX_*)</a>
-      <a href="#sidecar-dbx">18. 64-Bit mmap SQLite3 (DBX_*)</a>
-      <a href="#sidecar-odbcx">19. 64-Bit ODBC Bridge (ODBCX_*)</a>
-      <a href="#sidecar-dotnetx">20. 64-Bit .NET CLR Host (DOTNETX_*)</a>
-      <a href="#sidecar-uix">21. 64-Bit WinForms UI Host (UIX_*)</a>
-      <a href="#dbfx-engine">22. &gt;4 GB .DBF Engine (USEX / DBFX_*)</a>
-      <a href="#native-strings">23. Native &gt;16 MB VFP Strings &amp; SB_*</a>
-      <a href="#base64-engine">24. Base64 Encode/Decode &amp; Files</a>
-      <a href="#uuid-ulid">25. UUID v4/v7, GUID &amp; ULID</a>
-      <a href="#ftp-sftp">26. FTP, FTPS/FTPES &amp; SFTP Client</a>
-      <a href="#intellisense">27. VFP 9 IDE IntelliSense Setup</a>
-      <a href="#dist-protect">28. End-User Deployment &amp; App-Bound Licensing</a>
-      <a href="#test-4gb-dbf">29. Create 4 GB DBF &amp; Large FPT</a>
-      <a href="#xlsx-csv">30. Excel .XLSX &amp; RFC-4180 CSV</a>
-      <a href="#pdf-engine">31. Native PDF Create/Merge/Split</a>
-      <a href="#mail-imap">32. SMTP TLS/OAuth2 Email &amp; IMAP</a>
-      <a href="#http-jwt-ws">33. HTTP Upload, JWT &amp; WebSockets</a>
-      <a href="#qr-barcode">34. QR Codes &amp; 1D Barcodes</a>
-      <a href="#regex-engine">35. Native UTF-8 Regex Engine</a>
-      <a href="#dlg-webview">36. Modern Dialogs &amp; WebView Host</a>
-      <a href="#rawprint-serial">37. Raw Thermal Printer &amp; Serial</a>
-      <a href="#folder-watch">38. Real-Time Folder Watcher</a>
-      <a href="#img-wic">39. WIC Image Resize, Crop &amp; Convert</a>
-      <a href="#hashmap-engine">40. Fast O(1) HashMap Engine</a>
-      <a href="#utc-timezone">41. UTC, Timezone &amp; High-Res Timers</a>
-      <a href="#xml-xpath">42. XML, XPath &amp; JSON &lt;-&gt; XML</a>
-      <a href="#totp-cred">43. TOTP 2FA &amp; Credential Vault</a>
-      <a href="#http-server">44. Embedded Local HTTP/REST Server</a>
-      <a href="#test-10gb-dbf">45. Create 10 GB DBF Test Script</a>
-      <a href="#dbf-encryption">46. Runtime DBF Encryption (AES-256-CTR)</a>
-      <a href="#win32-suite">47. Win32 System, Registry &amp; Net Suite</a>
-      <a href="#legal-disclaimer">Legal Disclaimer &amp; Liability</a>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation">&#9776;</button>
+      <div class="breadcrumb">FoxPlus Docs &rsaquo; <strong id="activeSectionTitle">Overview</strong></div>
+    </div>
+    <div class="topbar-right">
+      <span class="ver-pill">v0.2.3.0 Beta</span>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Switch Light / Dark theme">
+        <span id="themeIcon">&#9790;</span> <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <aside id="sidebar">
+    <div class="brand-header">
+      <div class="brand-row">
+        <div class="brand-logo">FP</div>
+        <div>
+          <h1>FoxPlus Docs</h1>
+          <div class="ver">v0.2.3.0 · VFP 9 SP2 (x86 + x64)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">&#128269;</span>
+      <input type="text" id="searchBox" placeholder="Search API or topic..." oninput="filterDocs(this.value)">
+      <span class="search-kbd">Ctrl K</span>
+      <div class="search-meta" id="searchMeta">
+        <span id="searchCount">0 matches</span>
+        <button class="search-clear" onclick="clearSearch()">Clear</button>
+      </div>
+    </div>
+
+    <nav id="sideNav">
+      <div class="nav-group">
+        <div class="nav-group-title">Getting Started</div>
+        <a href="#quickstart">1. Zero-API Quick Start</a>
+        <a href="#runtime-sys">13. Runtime Switches &amp; SYS()</a>
+        <a href="#intellisense">27. VFP 9 IDE IntelliSense</a>
+        <a href="#dist-protect">28. Deployment &amp; Licensing</a>
+        <a href="#legal-disclaimer">Legal Disclaimer &amp; Terms</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Unicode &amp; Modern UI</div>
+        <a href="#rich-msgbox">2. Rich HTML MESSAGEBOX()</a>
+        <a href="#unicode-ui">3. Default Unicode UI &amp; Files</a>
+        <a href="#unicode-frx">9. Unicode .FRX Reporting</a>
+        <a href="#anim-gif">10. Animated GIF Controls</a>
+        <a href="#dlg-webview">36. Modern Dialogs &amp; WebView</a>
+        <a href="#sidecar-uix">21. 64-Bit WinForms UI (UIX_*)</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Large Data &amp; 64-Bit Engine</div>
+        <a href="#large-files">12. SET LARGEDBF (4 GB) &amp; SQLX</a>
+        <a href="#dbfx-engine">22. &gt;4 GB .DBF Engine (DBFX_*)</a>
+        <a href="#native-strings">23. Native &gt;16 MB Strings &amp; SB_*</a>
+        <a href="#dbf-guard">11. DBF Guard &amp; Auto-Repair</a>
+        <a href="#dbf-encryption">46. Runtime DBF Encryption</a>
+        <a href="#sidecar-memx">17. 64-Bit RAM &amp; KV (MEMX_*)</a>
+        <a href="#sidecar-dbx">18. 64-Bit SQLite3 (DBX_*)</a>
+        <a href="#sidecar-odbcx">19. 64-Bit ODBC (ODBCX_*)</a>
+        <a href="#test-4gb-dbf">29. Create 4 GB DBF Script</a>
+        <a href="#test-10gb-dbf">45. Create 10 GB DBF Script</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Security &amp; Protection</div>
+        <a href="#exe-protect">14. EXE Protection &amp; Anti-Hook</a>
+        <a href="#code-signing">15. File &amp; EXE Code Signing</a>
+        <a href="#sha-hash">6. SHA / SHA-3 / HMAC Hashes</a>
+        <a href="#encryption">7. AES / ChaCha20 / RSA / DPAPI</a>
+        <a href="#totp-cred">43. TOTP 2FA &amp; Credential Vault</a>
+        <a href="#base64-engine">24. Base64 Encode &amp; Decode</a>
+        <a href="#uuid-ulid">25. UUID v4/v7, GUID &amp; ULID</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Documents, Formats &amp; Media</div>
+        <a href="#json-engine">5. Bidirectional JSON Engine</a>
+        <a href="#xlsx-csv">30. Excel .XLSX &amp; CSV</a>
+        <a href="#pdf-engine">31. Native PDF Engine</a>
+        <a href="#xml-xpath">42. XML, XPath &amp; JSON &lt;-&gt; XML</a>
+        <a href="#zip-unzip">4. ZIP / UNZIP Archives</a>
+        <a href="#qr-barcode">34. QR Codes &amp; 1D Barcodes</a>
+        <a href="#regex-engine">35. Native UTF-8 Regex</a>
+        <a href="#img-wic">39. WIC Image Processing</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Networking, .NET &amp; Win32</div>
+        <a href="#multithread">8. Multi-Threading &amp; Callbacks</a>
+        <a href="#dotnet-bridge">16. Direct .NET DLLs (32-Bit)</a>
+        <a href="#sidecar-dotnetx">20. 64-Bit .NET Host (DOTNETX_*)</a>
+        <a href="#ftp-sftp">26. FTP, FTPS &amp; SFTP Client</a>
+        <a href="#mail-imap">32. SMTP TLS/OAuth2 &amp; IMAP</a>
+        <a href="#http-jwt-ws">33. HTTP Upload, JWT &amp; WS</a>
+        <a href="#http-server">44. Embedded Local REST Server</a>
+        <a href="#rawprint-serial">37. Raw Printer &amp; Serial Ports</a>
+        <a href="#folder-watch">38. Real-Time Folder Watcher</a>
+        <a href="#hashmap-engine">40. Fast O(1) HashMap Engine</a>
+        <a href="#utc-timezone">41. UTC, Timezone &amp; Timers</a>
+        <a href="#win32-suite">47. Win32 System &amp; Registry</a>
+      </div>
     </nav>
   </aside>
 
   <main>
     <div class="hero">
-      <h2>FoxPlus 0.2 Beta — Modern Runtime &amp; Limitations Engine for VFP 9 SP2</h2>
+      <div class="hero-eyebrow">&#9889; Visual FoxPro 9 SP2 Modern Runtime Extension</div>
+      <h2>FoxPlus v0.2.3.0 — Developer Guide &amp; API Reference</h2>
       <p>Drop <b>FoxPlus.fll</b> (+ <b>FoxPlus64.exe</b>) into any 32-Bit xBase project to unlock default UTF-8
         Unicode UI &amp; Reports, Rich HTML MessageBoxes, &gt;16 MB Native Strings, &gt;4 GB <code>.DBF</code> Tables
         (transparent auto-switch via <code>SYS(5088)</code>/<code>SYS(5089)</code> plus explicit
@@ -397,22 +1079,48 @@
         Raw Thermal Printer &amp; Serial Ports, Folder Watcher, WIC Imaging, O(1) HashMaps, UTC/Timezones, TOTP 2FA,
         Windows Credential Vault,
         Authenticode Signing, <b>FOXP_ENC_V4</b> LZMS + AES-256-GCM EXE Compression &amp; Protection (with live
-        progress UI), Transparent Runtime <code>.DBF/.FPT/.CDX/.IDX</code> AES-256-CTR Encryption (<code>SET DBF ENCRYPTION ON/OFF/ALL</code>), and RSA-2048 Licensing
-        with <b>zero VC++ Redistributable required</b>.</p>
+        progress UI), Transparent Runtime <code>.DBF/.FPT/.CDX/.IDX</code> AES-256-CTR Encryption
+        (<code>SET DBF ENCRYPTION ON/OFF/ALL</code>), and RSA-2048 Licensing
+        with <b>zero VC++ Redistributable required</b>.
+      </p>
       <div class="badges">
-        <span class="badge">Beta Version (90-Day Expiry)</span>
+        <span class="badge">v0.2.3.0 Beta</span>
         <span class="badge">Zero VC++ Redist (/MT)</span>
         <span class="badge">Zero Form Rewrites</span>
         <span class="badge">Default UTF-8 Unicode</span>
-        <span class="badge">&gt;4 GB DBF (AutoUseX &amp; DBFX_*)</span>
-        <span class="badge">&gt;16 MB Native Strings</span>
+        <span class="badge">&gt;4 GB DBF &amp; &gt;16 MB Strings</span>
         <span class="badge">64-Bit Sidecar (.NET / ODBC / UI)</span>
         <span class="badge">LZMS + AES-256-GCM EXE Protect</span>
-        <span class="badge">Runtime DBF AES-256 Encryption</span>
+        <span class="badge">Runtime DBF Encryption</span>
         <span class="badge">Zero-Office .XLSX &amp; Native PDF</span>
         <span class="badge">SMTP TLS / JWT / WS / REST</span>
-        <span class="badge">RSA-2048 App-Bound Licensing</span>
       </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val">470+</div>
+        <div class="stat-lbl">Native C++ FLL Functions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">&gt;4 GB</div>
+        <div class="stat-lbl">64-Bit DBF/FPT &amp; Sidecar RAM</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">0 Deps</div>
+        <div class="stat-lbl">Static /MT — No VC++ Redist</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">48 Guides</div>
+        <div class="stat-lbl">Copy-Ready VFP 9 Examples</div>
+      </div>
+    </div>
+
+    <div id="noResults">
+      <h4>No matching topics or functions</h4>
+      <p>Try searching for a function prefix like <code class="inline">DBFX_</code>, <code class="inline">PDF_</code>,
+        <code class="inline">HTTP_</code>, or <code class="inline">SYS(</code>.</p>
+      <button class="icon-btn" onclick="clearSearch()" style="margin-top:8px;">Reset Search</button>
     </div>
 
     <div class="legal-box">
@@ -490,17 +1198,19 @@ SET DBF ENCRYPTION OFF
         <tr>
           <td><code class="inline">SET_UNICODE([vMode])</code> / <code class="inline">UNICODE_STATUS()</code></td>
           <td>Function equivalent of <code class="inline">SET UNICODE ON/OFF</code> (<code
-              class="inline">SYS(5001)</code>) and detailed Unicode hook JSON status.</td>
+              class="inline">SYS(5001)</code>). <code class="inline">UNICODE_STATUS()</code> returns <code
+              class="inline">.T.</code> / <code class="inline">.F.</code>.</td>
         </tr>
         <tr>
           <td><code class="inline">SET_LARGEDBF([vMode])</code> / <code class="inline">LARGEDBF_STATUS()</code></td>
           <td>Function equivalent of <code class="inline">SET LARGEDBF ON/OFF</code> (<code
-              class="inline">SYS(5002)</code>) and 4 GB native bridge JSON status.</td>
+              class="inline">SYS(5002)</code>). <code class="inline">LARGEDBF_STATUS()</code> returns <code
+              class="inline">.T.</code> / <code class="inline">.F.</code>.</td>
         </tr>
         <tr>
-          <td><code class="inline">SET_PROTECTION([vMode])</code> / <code class="inline">PROTECTION_STATUS()</code></td>
+          <td><code class="inline">SET_PROTECTION([vMode])</code></td>
           <td>Function equivalent of <code class="inline">SET PROTECTION ON/OFF</code> (<code
-              class="inline">SYS(5003)</code>) and runtime/build-seal protection status.</td>
+              class="inline">SYS(5003)</code>). Read it with <code class="inline">SET("PROTECTION")</code>.</td>
         </tr>
         <tr>
           <td><code class="inline">FOXP_HIGHDPI([nMode])</code> / <code class="inline">FOXP_GETDPI([hWnd])</code></td>
@@ -513,26 +1223,25 @@ SET DBF ENCRYPTION OFF
         <tr>
           <td><code class="inline">FOXP_SYS(nCode [, vVal])</code> / <code
               class="inline">FOXP_CONFIG(cKey [, vVal])</code></td>
-          <td>Programmatic equivalents of <code class="inline">SYS(5001..5092)</code> using numeric codes or readable
-            string keys.</td>
+          <td>Programmatic equivalents of <code class="inline">SYS(5001..5095)</code> using numeric codes or readable
+            string keys. Use <code class="inline">FOXP_SYS()</code> inside <code class="inline">EVALUATE()</code>
+            (compile-time <code class="inline">SYS(5xxx)</code> / <code class="inline">SET("UNICODE")</code> rewriting
+            applies to compiled code).</td>
         </tr>
       </table>
     </section>
 
     <!-- 2. RICH HTML MESSAGEBOX -->
     <section class="doc-card" id="rich-msgbox">
-      <h3>2. Screen-Centered Rich HTML <code>MESSAGEBOX()</code> / <code>MSGBOX()</code> (Bold, Italic, Underline,
+      <h3>2. Screen-Centered Rich HTML <code>MESSAGEBOX()</code> (Bold, Italic, Underline,
         Color)</h3>
-      <p>Every <code class="inline">MESSAGEBOX()</code> and <code class="inline">MSGBOX()</code> (when <code
-          class="inline">SYS(5013, 1)</code> / <code class="inline">FOXP_CONFIG("msgboxAlias", 1)</code> is
-        enabled)—plain ASCII, UTF-8 Unicode, or Rich HTML—is automatically
+      <p>Every <code class="inline">MESSAGEBOX()</code>—plain ASCII, UTF-8 Unicode, or Rich HTML—is automatically
         displayed <b>centered on the screen</b>! Use inline HTML tags <code
           class="inline">&lt;b&gt;bold&lt;/b&gt;</code>, <code class="inline">&lt;i&gt;italic&lt;/i&gt;</code>, <code
           class="inline">&lt;u&gt;underline&lt;/u&gt;</code>, <code class="inline">&lt;s&gt;strike&lt;/s&gt;</code>,
         <code class="inline">&lt;color=#RRGGBB&gt;...&lt;/color&gt;</code>, and <code class="inline">&lt;br&gt;</code>
-        directly inside native <code class="inline">MESSAGEBOX()</code> or <code class="inline">MSGBOX()</code> (plus
-        <code class="inline">U8_RICHMSGBOX()</code> when passing an explicit timeout or owner <code
-          class="inline">hWnd</code>).
+        directly inside native <code class="inline">MESSAGEBOX()</code>. Its own fourth parameter (timeout in ms) works
+        with formatted text too.
       </p>
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
@@ -619,23 +1328,20 @@ STRTOFILE(lcText, "C:\Temp\你好世界_report.txt", 0)
         </tr>
         <tr>
           <td><b>Dialogs, Clipboard &amp; Env</b></td>
-          <td><code class="inline">U8_MSGBOX(cText [, nType [, cTitle [, hWnd [, nTimeoutMs]]]])</code>, <code
-              class="inline">U8_RICHMSGBOX(...)</code>, <code class="inline">U8_SETCLIP(c)</code>, <code
-              class="inline">U8_GETCLIP()</code>, <code class="inline">U8_GETENV(cName)</code>, <code
-              class="inline">U8_SETENV(cName, vVal)</code></td>
+          <td><code class="inline">U8_SETCLIP(c)</code>, <code class="inline">U8_GETCLIP()</code>, <code
+              class="inline">U8_GETENV(cName)</code>, <code class="inline">U8_SETENV(cName, vVal)</code></td>
         </tr>
         <tr>
           <td><b>Long-Path Unicode Files &amp; Sets</b></td>
           <td><code class="inline">U8_FILE(cPath)</code>, <code
               class="inline">U8_STRTOFILE(cData, cPath [, nFlag])</code>, <code
               class="inline">U8_FILETOSTR(cPath)</code>, <code class="inline">U8_DELFILE(cPath)</code>, <code
-              class="inline">U8_INSET(cNeedle, cList [, cDelim [, lCaseSensitive]])</code> (&gt;255-item <code
-              class="inline">INLIST()</code> replacement), <code
-              class="inline">U8_HTTPREQ(cVerb, cUrl [, cHeaders [, cBody]])</code></td>
+              class="inline">U8_INSET(cNeedle, cList [, cDelim [, lIgnoreCase]])</code> (&gt;255-item <code
+              class="inline">INLIST()</code> replacement)</td>
         </tr>
         <tr>
           <td><b>Win32 Unicode Edit Overlay</b></td>
-          <td><code class="inline">U8_EDITATTACH(...)</code>, <code class="inline">U8_EDITSYNC([lForce])</code>, <code
+          <td><code class="inline">U8_EDITATTACH(...)</code>, <code class="inline">U8_EDITSYNC([nHwnd])</code>, <code
               class="inline">U8_EDITHIDE()</code>, <code class="inline">U8_EDITACTIVE()</code>, <code
               class="inline">U8_EDITCREATE(...)</code>, <code class="inline">U8_EDITSETTEXT(h, c)</code>, <code
               class="inline">U8_EDITGETTEXT([h])</code>, <code class="inline">U8_EDITGETWIDE([h])</code>, <code
@@ -843,7 +1549,9 @@ loFromDisk = JSON("C:\Temp\invoice_101.json")
         direct raw Key+IV <code class="inline">AES_RAW</code> for .NET/Java/OpenSSL interop, public-key <code
           class="inline">RSA_*</code> encryption &amp; digital signatures, <code class="inline">CRYPTO_PBKDF2</code>,
         <code class="inline">CRYPTO_RAND</code>, and Windows OS <code class="inline">DPAPI_PROTECT</code>.
-        For transparent automatic runtime encryption of <code class="inline">.DBF/.FPT/.CDX/.IDX</code> tables inside a project folder (<code class="inline">SET DBF ENCRYPTION ON/OFF/ALL</code>), see <a href="#dbf-encryption">Section 46: Transparent Runtime DBF Encryption</a>.
+        For transparent automatic runtime encryption of <code class="inline">.DBF/.FPT/.CDX/.IDX</code> tables inside a
+        project folder (<code class="inline">SET DBF ENCRYPTION ON/OFF/ALL</code>), see <a
+          href="#dbf-encryption">Section 46: Transparent Runtime DBF Encryption</a>.
       </p>
       <p><b>Supported Symmetric Ciphers:</b> <code class="inline">"AES-256-GCM"</code> (default AEAD), <code
           class="inline">"AES-256-CBC"</code>, <code class="inline">"AES-128-CBC"</code>, <code
@@ -956,7 +1664,7 @@ ENDDEFINE</pre>
         </tr>
         <tr>
           <td><code
-              class="inline">MT_EXEC(cCmdLine [, cWorkDir [, oObjOrFn [, cDone [, oProg [, cProg [, lHide]]]]]])</code>
+              class="inline">MT_EXEC(cCmdLine [, cWorkDir [, nTimeoutMs [, vCallbackOrObj [, cFinishMethod [, cProgMethod]]]]])</code>
           </td>
           <td>Runs an external process asynchronously, capturing stdout/stderr and exit code.</td>
         </tr>
@@ -965,7 +1673,7 @@ ENDDEFINE</pre>
           <td>Copies large files on a background OS thread with live percentage callbacks.</td>
         </tr>
         <tr>
-          <td><code class="inline">MT_HASHFILE(cPath [, cAlgo [, oObjOrFn [, cDone [, cProg]]]])</code></td>
+          <td><code class="inline">MT_HASHFILE(cPath [, vCallbackOrObj [, cDone [, cProg]]])</code></td>
           <td>Computes SHA/SHA-3/MD5/CRC32 digests in background with progress updates.</td>
         </tr>
         <tr>
@@ -986,7 +1694,8 @@ ENDDEFINE</pre>
         </tr>
         <tr>
           <td><code class="inline">MT_WAIT(nId [, nMs [, lPump]])</code> / <code class="inline">MT_CANCEL(nId)</code> /
-            <code class="inline">MT_FREE([nId])</code></td>
+            <code class="inline">MT_FREE([nId])</code>
+          </td>
           <td>Waits cleanly (pumping VFP events when <code class="inline">.T.</code>), requests cancellation, or frees
             task handle(s) (<code class="inline">0</code> = all finished).</td>
         </tr>
@@ -1047,7 +1756,7 @@ THISFORM.cmdSync.Picture = "spinner.gif"</pre>
           <th>Description</th>
         </tr>
         <tr>
-          <td><code class="inline">GIF_SPINNER(cOutPath [, nSize [, cColorHex]])</code> / <code
+          <td><code class="inline">GIF_SPINNER(cOutPath [, nSize [, nRgbColor]])</code> / <code
               class="inline">GIF_INFO(cPath)</code></td>
           <td>Generates a smooth 8-frame transparent spinner GIF or returns JSON frame count &amp; dimensions.</td>
         </tr>
@@ -1151,8 +1860,9 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
           <td><b>64-Bit SQLX Engine (<code class="inline">SQLX_*</code>)</b></td>
           <td><code class="inline">SQLX_OPEN(cPath [, nFlags])</code>, <code class="inline">SQLX_CLOSE([nH])</code>,
             <code class="inline">SQLX_EXEC(nH, cSql)</code>, <code class="inline">SQLX_QUERYJSON(nH, cSql)</code>, <code
-              class="inline">SQLX_TOCURSOR(nH, cSql, cAlias [, nPage [, nPageSz]])</code>, <code
-              class="inline">SQLX_COLCOUNT(nH, cTable)</code>, <code class="inline">SQLX_ERRMSG(nH)</code></td>
+              class="inline">SQLX_TOCURSOR(nH, cSql, cAlias [, nFirstCol [, nColCount]])</code>, <code
+              class="inline">SQLX_COLCOUNT(nH, cSql)</code>, <code class="inline">SQLX_ERRMSG(nH)</code>
+          </td>
         </tr>
       </table>
     </section>
@@ -1191,7 +1901,7 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
 ? "Current UTC Time   :", SYS(5075), "| via FOXP_CONFIG:", FOXP_CONFIG("utcTime")
 ? "Clipboard Retries  :", SYS(5051)                    &amp;&amp; Default 10 retries on transient lock
 ? "Table Open Retries :", FOXP_CONFIG("openTableRetries", 8)
-? "AutoUseX Mode/MB   :", SYS(5088), SYS(5089)       &amp;&amp; 2 (active everywhere incl. built EXEs), 3994 MB (3.9 GB)
+? "AutoUseX Mode/MB   :", SYS(5088), SYS(5089)       &amp;&amp; 0 (off by default), 3994 MB (3.9 GB)
 ? "Open File Handles  :", FOXP_OPENFILES()
 
 * Auto-attach split non-structural .CDX / .IDX companion index files:
@@ -1209,11 +1919,11 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
         Standard VFP INT(0.29/0.01) : 28 | FoxPlus: 29
         FOXP_DIV(267.5, 100, 3) : 2.675
         FOXP_STR(267.5/100, 6, 2): [ 2.68]
-        APPDATA UTF-8 Path : C:\Users\YourName\AppData\Roaming
+        APPDATA UTF-8 Path : C:\Users\kalpesh\AppData\Roaming
         Current UTC Time : 2026-11-28T17:40:12.418Z | via FOXP_CONFIG: 2026-11-28T17:40:12.418Z
         Clipboard Retries : 10
         Table Open Retries : 8
-        AutoUseX Mode/MB : 1 3994</div>
+        AutoUseX Mode/MB : 0 3994</div>
       <h4 style="margin-top:22px;margin-bottom:8px;color:#0f172a;">Complete <code class="inline">SYS(5001..5092)</code>
         &amp; <code class="inline">FOXP_CONFIG()</code> Reference Catalog</h4>
       <table class="api-tbl">
@@ -1265,13 +1975,10 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
           <td>Drains pending Win32 messages cleanly during queued UI edits or callbacks</td>
         </tr>
         <tr>
-          <td><code class="inline">SYS(5011)</code>, <code class="inline">SYS(5012)</code>, <code
-              class="inline">SYS(5013)</code> · <code class="inline">MSGBOX()</code></td>
-          <td><code class="inline">"richmsgtimeoutms"</code>, <code class="inline">"richmsgcount"</code>, <code
-              class="inline">"msgboxalias"</code></td>
-          <td><code class="inline">0 / Count / 1</code></td>
-          <td>Auto-dismiss timer (ms), rich dialog counter, and <code class="inline">MSGBOX()</code> HTML/Unicode
-            shorthand alias</td>
+          <td><code class="inline">SYS(5011)</code>, <code class="inline">SYS(5012)</code></td>
+          <td><code class="inline">"richmsgtimeoutms"</code>, <code class="inline">"richmsgcount"</code></td>
+          <td><code class="inline">0 / Count</code></td>
+          <td>Auto-dismiss timer (ms) and rich dialog counter</td>
         </tr>
         <tr>
           <td><code class="inline">SYS(5014)</code>, <code class="inline">SYS(5015)</code>, <code
@@ -1395,7 +2102,8 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
           <td>Exact decimal snap toggles for <code class="inline">ROUND()</code>, Datetime integer seconds, <code
               class="inline">STR()</code>, <code class="inline">FOXP_DIV()</code>, <code class="inline">INT()</code>,
             <code class="inline">FLOOR()</code>, <code class="inline">CEILING()</code>, decimal precision limits (<code
-              class="inline">1..15</code>), and significant FP digits (<code class="inline">10..17</code>)</td>
+              class="inline">1..15</code>), and significant FP digits (<code class="inline">10..17</code>)
+          </td>
         </tr>
         <tr>
           <td><code class="inline">SYS(5071)</code>, <code class="inline">SYS(5072)</code>, <code
@@ -1440,22 +2148,43 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
         <tr>
           <td><code class="inline">SYS(5088)</code>, <code class="inline">SYS(5089)</code> · AutoUseX</td>
           <td><code class="inline">"autousex"</code>, <code class="inline">"autousexmb"</code></td>
-          <td><code class="inline">2 / 3994</code></td>
-          <td><b><code class="inline">SYS(5088)</code>:</b> <code class="inline">0</code>=OFF, <code
-              class="inline">1</code>=ON at runtime only (suspended on <code
-              class="inline">BUILD PROJECT/APP/EXE</code> &amp; <code class="inline">COMPILE FORM/CLASSLIB</code>), <code
-              class="inline">2</code>=ON everywhere including built EXEs [default] (dependency-free <code
-              class="inline">EVALUATE()</code> wrap with automatic native fallback before <code
-              class="inline">SET LIBRARY</code>).<br><b><code
-                class="inline">SYS(5089)</code>:</b> Table size threshold in MB (<code class="inline">1..4095</code>,
+          <td><code class="inline">0 / 3994</code></td>
+          <td><b><code class="inline">SYS(5088)</code>:</b> <code class="inline">0</code>=OFF [default], <code
+              class="inline">1</code>=ON at runtime only (suspended on <code class="inline">BUILD PROJECT/APP/EXE</code>
+            &amp; <code class="inline">COMPILE FORM/CLASSLIB</code>), <code class="inline">2</code>=ON everywhere
+            including built EXEs (dependency-free <code class="inline">EVALUATE()</code> wrap with automatic native
+            fallback before <code class="inline">SET LIBRARY</code>).<br><b><code class="inline">SYS(5089)</code>:</b>
+            Table size threshold in MB (<code class="inline">1..4095</code>,
             default <code class="inline">3994</code> MB = 3.9 GB) to auto-route <code class="inline">USE</code>/<code
-              class="inline">BROWSE</code>/<code class="inline">SCAN</code>/DML/SQL/metadata functions to 64-bit DBFX.</td>
+              class="inline">BROWSE</code>/<code class="inline">SCAN</code>/DML/SQL/metadata functions to 64-bit DBFX.
+          </td>
         </tr>
         <tr>
-          <td><code class="inline">SYS(5090)</code>, <code class="inline">SYS(5091)</code>, <code class="inline">SYS(5092)</code> · DBF Encryption</td>
-          <td><code class="inline">"dbfencryption"</code>, <code class="inline">"dbfcryptfolder"</code>, <code class="inline">"dbfcryptkey"</code></td>
+          <td><code class="inline">SYS(5090)</code>, <code class="inline">SYS(5091)</code>, <code
+              class="inline">SYS(5092)</code> · DBF Encryption</td>
+          <td><code class="inline">"dbfencryption"</code>, <code class="inline">"dbfcryptfolder"</code>, <code
+              class="inline">"dbfcryptkey"</code></td>
           <td><code class="inline">0 / CurDir / ""</code></td>
-          <td><b><code class="inline">SYS(5090)</code>:</b> Runtime DBF/FPT/CDX/IDX encryption mode (<code class="inline">0</code>=OFF, <code class="inline">1</code>=ON, <code class="inline">2</code>=ALL).<br><b><code class="inline">SYS(5091)</code>:</b> Project folder filter (<code class="inline">;</code>-separated paths; defaults to active directory).<br><b><code class="inline">SYS(5092)</code>:</b> Session password (<code class="inline">"1"</code> if key is active).</td>
+          <td><b><code class="inline">SYS(5090)</code>:</b> Runtime DBF/FPT/CDX/IDX encryption mode (<code
+              class="inline">0</code>=OFF, <code class="inline">1</code>=ON, <code
+              class="inline">2</code>=ALL).<br><b><code class="inline">SYS(5091)</code>:</b> Project folder filter
+            (<code class="inline">;</code>-separated paths; defaults to active directory).<br><b><code
+                class="inline">SYS(5092)</code>:</b> Session password (<code class="inline">"1"</code> if key is
+            active).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5093)</code>, <code class="inline">SYS(5094)</code>, <code
+              class="inline">SYS(5095)</code> · 64-Bit IPC, Auto-Flush &amp; I/O Cache</td>
+          <td><code class="inline">"ipc64timeout"</code>, <code class="inline">"autoflushms"</code>, <code
+              class="inline">"iocache"</code></td>
+          <td><code class="inline">120000 / 5000 / 1</code></td>
+          <td><b><code class="inline">SYS(5093)</code>:</b> 64-bit helper (<code class="inline">FoxPlus64.exe</code>)
+            IPC timeout in ms (<code class="inline">0</code> = wait indefinitely while helper is alive).<br><b><code
+                class="inline">SYS(5094)</code>:</b> Dirty-only DBF auto-flush interval in ms (default <code
+              class="inline">5000</code>; <code class="inline">0</code> = flush on close/explicit <code
+              class="inline">FLUSH</code> only).<br><b><code class="inline">SYS(5095)</code>:</b> Native up-to-4 GB
+            adaptive read-ahead I/O cache (<code class="inline">1</code>=ON default, <code class="inline">0</code>=OFF).
+          </td>
         </tr>
       </table>
     </section>
@@ -1463,10 +2192,12 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
     <!-- 14. ANTI-HOOK, LZMS COMPRESSION & PREPARED EXE PROTECTION -->
     <section class="doc-card" id="exe-protect">
       <h3>14. Anti-Hook Guard, <code>FOXP_ENC_V4</code> LZMS Compression &amp; EXE Protection</h3>
-      <p>Enabled <b>automatically by default</b> (<code class="inline">SET PROTECTION ON</code> / <code
-          class="inline">SYS(5003, 1)</code> / <code class="inline">FOXP_CONFIG("protection", 1)</code>): locks patched
+      <p><b>OFF by default</b> (<code class="inline">SYS(5003)</code> returns <code class="inline">"0"</code> on load).
+        Enable with <code class="inline">SET PROTECTION ON</code> (<code class="inline">SYS(5003, 1)</code> / <code
+          class="inline">FOXP_CONFIG("protection", 1)</code>) before <code class="inline">BUILD EXE</code> to lock
+        patched
         IAT thunks to <code class="inline">PAGE_READONLY</code>,
-        monitors critical Win32 API prologues against inline detours, and <b>automatically compresses, encrypts, and
+        monitor critical Win32 API prologues against inline detours, and <b>automatically compress, encrypt, and
           seals every VFP 9 <code class="inline">.EXE</code> produced by <code class="inline">BUILD EXE</code></b> (as
         well as manually protected EXEs via <code class="inline">EXE_PROTECT()</code>).
       </p>
@@ -1485,7 +2216,8 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
               class="inline">RT_RCDATA #9242</code>, attaches an App-Bound Token (<code
               class="inline">RT_RCDATA #9243</code>), and seals the PE with <b>HMAC-SHA256</b>—typically shrinking
             unencrypted EXEs by <b>90–95%</b> (e.g., <code class="inline">112.86 MB</code> &rarr; <code
-              class="inline">5.30 MB</code>) with zero extra DLLs.</td>
+              class="inline">5.30 MB</code>) with zero extra DLLs.
+          </td>
         </tr>
         <tr>
           <td><b>2. Pure Native Zero-CRT Win32 Loader</b></td>
@@ -1521,25 +2253,22 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
           <th>Description</th>
         </tr>
         <tr>
-          <td><code class="inline">EXE_PROTECT(cExePath [, cKey])</code></td>
-          <td>Compresses (LZMS), AES-256-GCM encrypts, seals (<code class="inline">FOXP_ENC_V4</code>), and embeds
-            App-Bound Token in-place on an existing <code class="inline">.EXE</code>.</td>
+          <td><code class="inline">EXE_PROTECT(cExePath)</code></td>
+          <td>Compresses (LZMS), AES-256-GCM encrypts, seals (<code class="inline">FOXP_ENC_V4</code>), and embeds an
+            encrypted App-Bound Token in-place on an existing <code class="inline">.EXE</code>. Uses the native loader's
+            built-in key (custom <code class="inline">cKey</code> is not supported); deters casual decompiling and file
+            tampering.</td>
         </tr>
         <tr>
-          <td><code class="inline">EXE_VERIFY([cExePath [, cKey]])</code></td>
-          <td>Returns full JSON verification report including <code class="inline">vaultVersion</code>, <code
+          <td><code class="inline">VerifyProtection([cExePath [, cKey [, lJson]]])</code></td>
+          <td>Returns <code class="inline">.T./.F.</code> if sealed/valid, or a full JSON report when <code
+              class="inline">lJson = .T.</code>, including <code class="inline">vaultVersion</code>, <code
               class="inline">compressed</code>, <code class="inline">compression</code>, <code
               class="inline">origAppBytes</code>, <code class="inline">vaultBytes</code>, <code
               class="inline">vfpEncryptedInput</code>, and HMAC match.</td>
         </tr>
         <tr>
-          <td><code class="inline">VerifyProtection([cExePath [, cKey [, lJson]]])</code></td>
-          <td>Returns <code class="inline">.T./.F.</code> if sealed/valid, or the full <code
-              class="inline">EXE_VERIFY()</code> JSON string when <code class="inline">lJson = .T.</code></td>
-        </tr>
-        <tr>
-          <td><code class="inline">SET_PROTECTION([vMode])</code> / <code class="inline">PROTECTION_STATUS()</code> /
-            <code class="inline">PROTECT_STATUS()</code></td>
+          <td><code class="inline">SET_PROTECTION([vMode])</code> / <code class="inline">PROTECT_STATUS()</code></td>
           <td>Toggles IAT/anti-hook + <code class="inline">BUILD EXE</code> auto-protection and returns detailed JSON
             runtime guard &amp; self-seal diagnostics.</td>
         </tr>
@@ -1548,8 +2277,9 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
         <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
 
-* 1) SET PROTECTION is ON by default; BUILD EXE compresses &amp; seals automatically!
-? SET("PROTECTION"), SYS(5003), PROTECTION_STATUS()
+* 1) Enable SET PROTECTION ON before BUILD EXE to compress &amp; seal automatically:
+SET PROTECTION ON
+? SET("PROTECTION"), SYS(5003)
 BUILD EXE "C:\Temp\test.exe" FROM MyProj.pjx
 
 * Or protect an already-built EXE in-place manually:
@@ -1557,7 +2287,7 @@ BUILD EXE "C:\Temp\test.exe" FROM MyProj.pjx
 
 * 2) Verify .EXE compression, encryption, and HMAC seal anytime:
 ? VerifyProtection("C:\Temp\test.exe")           &amp;&amp; .T.
-? EXE_VERIFY("C:\Temp\test.exe")                 &amp;&amp; Full JSON report (same as VerifyProtection(..., .T.))
+? VerifyProtection("C:\Temp\test.exe", "", .T.)  &amp;&amp; Full JSON report
 ? PROTECT_STATUS()
 
 * 3) Toggle OFF / ON anytime:
@@ -1628,7 +2358,8 @@ SET PROTECTION ON                &amp;&amp; Re-locks IAT PAGE_READONLY &amp; aut
     <!-- 16. DIRECT .NET DLL CALLS WITHOUT COM -->
     <section class="doc-card" id="dotnet-bridge">
       <h3>16. Direct In-Process <code>.NET</code> DLL Calls Without COM Registration (<code>DOTNET_CREATE</code> /
-        <code>DOTNET_TYPE</code>)</h3>
+        <code>DOTNET_TYPE</code>)
+      </h3>
       <p>Load any standard <code class="inline">AnyCPU</code> or <code class="inline">x86</code> <b>.NET Framework 4.x
           DLL</b> directly into VFP 9—with <b>zero COM registration</b>, <b>zero <code class="inline">regasm</code></b>,
         and <b>zero <code class="inline">[ComVisible(true)]</code></b>! Both <code class="inline">DOTNET_CREATE()</code>
@@ -1723,13 +2454,15 @@ MEMX_STOP()</pre>
               class="inline">MEMX_READ(nH, nOff64, nLen)</code>, <code
               class="inline">MEMX_FILL(nH, nOff64, nLen [, nByte])</code>, <code
               class="inline">MEMX_TOFILE(nH, cPath [, nOff64 [, nLen]])</code>, <code
-              class="inline">MEMX_FROMFILE(nH, cPath [, nOff64 [, nLen]])</code></td>
+              class="inline">MEMX_FROMFILE(nH, cPath [, nOff64 [, nLen]])</code>
+          </td>
         </tr>
         <tr>
           <td><b>64-Bit KV Store</b></td>
           <td><code class="inline">MEMX_SET(cKey, cVal)</code>, <code class="inline">MEMX_GET(cKey [, cDefault])</code>,
             <code class="inline">MEMX_HAS(cKey)</code>, <code class="inline">MEMX_DEL(cKey)</code>, <code
-              class="inline">MEMX_COUNT()</code>, <code class="inline">MEMX_CLEAR()</code></td>
+              class="inline">MEMX_COUNT()</code>, <code class="inline">MEMX_CLEAR()</code>
+          </td>
         </tr>
       </table>
     </section>
@@ -1741,7 +2474,8 @@ MEMX_STOP()</pre>
         configurable RAM cache and up to 2 GB memory-mapped I/O, streaming &gt;255 columns and &gt;254-char UTF-8 fields
         into
         VFP cursors (<code class="inline">DBX_TOCURSOR</code>) or JSON (<code class="inline">DBX_QUERYJSON</code>).
-        <b>Sample:</b> <code class="inline">samples\18_sidecar_64bit_sqlite_dbx.prg</code></p>
+        <b>Sample:</b> <code class="inline">samples\18_sidecar_64bit_sqlite_dbx.prg</code>
+      </p>
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
         <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
@@ -1831,14 +2565,17 @@ UIX_DESTROY(loTb)</pre>
     <!-- 22. >4 GB CLEAN-ROOM .DBF ENGINE -->
     <section class="doc-card" id="dbfx-engine">
       <h3>22. Clean-Room &gt;4 GB <code>.DBF</code> / <code>.FPT</code> Engine (AutoUseX, <code>USEX</code>,
-        <code>SELECTX</code>, <code>DBFX_*</code>)</h3>
+        <code>SELECTX</code>, <code>DBFX_*</code>)
+      </h3>
       <p>Breaks VFP's 2 GB / 4 GB 32-bit DBF/FPT offset ceiling using 64-bit streaming I/O paired with paged native VFP
-        cursors. Supports transparent <b>AutoUseX</b> (<code class="inline">SYS(5088)=2</code> default across runtime,
-        <code class="inline">BUILD PROJECT/APP/EXE</code>, and <code class="inline">COMPILE FORM/CLASSLIB</code>,
-        threshold <code class="inline">SYS(5089)=3994</code> MB = 3.9 GB) where standard <code
-          class="inline">USE</code> (including <code class="inline">&amp;macro</code> and <code
-          class="inline">;</code> multi-line), <code class="inline">BROWSE</code>/<code
-          class="inline">EDIT</code>/<code class="inline">CHANGE</code>, <code class="inline">SCAN...ENDSCAN</code>,
+        cursors. <b>Automatic routing (AutoUseX) is off by default.</b> Turn it on with <code
+          class="inline">SYS(5088, 2)</code> before you compile or build, and again when your program starts. While it
+        is off, a native table stops growing at 4 GB with error 1103, and a table already over 4 GB gives error 1103 on
+        plain <code class="inline">USE</code>; open it with <code class="inline">USEX</code>. When it is on (
+        threshold <code class="inline">SYS(5089)=3994</code> MB = 3.9 GB) where standard <code class="inline">USE</code>
+        (including <code class="inline">&amp;macro</code> and <code class="inline">;</code> multi-line), <code
+          class="inline">BROWSE</code>/<code class="inline">EDIT</code>/<code class="inline">CHANGE</code>, <code
+          class="inline">SCAN...ENDSCAN</code>,
         <code class="inline">APPEND BLANK</code>, <code class="inline">INSERT INTO</code>, <code
           class="inline">REPLACE</code>/<code class="inline">DELETE</code>/<code class="inline">RECALL</code>/<code
           class="inline">COUNT</code>/<code class="inline">SUM</code>/<code class="inline">AVERAGE</code>/<code
@@ -1853,7 +2590,8 @@ UIX_DESTROY(loTb)</pre>
           class="inline">RLOCK()</code>, <code class="inline">CURVAL()</code>, <code class="inline">OLDVAL()</code>,
         <code class="inline">GETFLDSTATE()</code>, etc.) automatically route to DBFX—while keeping built projects
         free of compile-time FLL dependencies and guarding unsupported cursor-window commands with VFP error
-        <code class="inline">1098</code>.</p>
+        <code class="inline">1098</code>.
+      </p>
       <p><b>VFP Parity Highlights:</b> Structural <code class="inline">.CDX</code> &rarr; <code
           class="inline">.XDX</code> tag migration (preserving <code class="inline">PRIMARY</code>/<code
           class="inline">CANDIDATE</code>/<code class="inline">UNIQUE</code>/<code class="inline">FOR</code>), Database
@@ -1863,7 +2601,8 @@ UIX_DESTROY(loTb)</pre>
         preservation &amp; join column <code class="inline">_A</code>/<code class="inline">_B</code> de-duplication in
         <code class="inline">SELECTX</code>, &gt;255-char/multiline UDF strings &amp; exact midnight DateTimes, and
         proper error propagation on unknown/failing UDFs. <b>Sample:</b> <code
-          class="inline">samples\22_dbfx_over_4gb_tables.prg</code></p>
+          class="inline">samples\22_dbfx_over_4gb_tables.prg</code>
+      </p>
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
         <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
@@ -1914,7 +2653,8 @@ CLOSEX ALL                 &amp;&amp; or CLOSEX IN SELECT("big5g") / USEX IN SEL
               class="inline">DBFX_KEYMATCH</code> (<code class="inline">KEYMATCHX</code>), <code
               class="inline">DBFX_SETKEY</code>, <code class="inline">DBFX_SETFILTER</code>, <code
               class="inline">DBFX_FILTER</code> (<code class="inline">FILTERX</code>), <code
-              class="inline">DBFX_SETRELATION</code></td>
+              class="inline">DBFX_SETRELATION</code>
+          </td>
         </tr>
         <tr>
           <td><b>SQL, Queries &amp; Bulk DML</b></td>
@@ -2014,8 +2754,7 @@ BASE64_DECFILE("report.b64.txt", "restored.pdf", .T.)</pre>
 
     <!-- 25. UUID / GUID / ULID -->
     <section class="doc-card" id="uuid-ulid">
-      <h3>25. UUID (v4 / v7), GUID &amp; Strictly Monotonic ULID (<code>UUID_*</code>, <code>GUID</code>,
-        <code>ULID*</code>)</h3>
+      <h3>25. UUID (v4 / v7), GUID &amp; Strictly Monotonic ULID (<code>UUID_*</code>, <code>ULID*</code>)</h3>
       <p>CSPRNG-backed unique identifiers: random RFC 4122 UUID v4 / GUIDs, time-ordered monotonic RFC 9562 UUID v7
         (database index friendly), and 26-char strictly monotonic Crockford Base32 ULIDs with millisecond timestamp
         extraction.
@@ -2029,7 +2768,7 @@ lcU = UUID_V4()
 ? lcU, UUID_ISVALID(lcU)  &amp;&amp; .T.
 ? UUID_V7()               &amp;&amp; Monotonic v7 (database primary key friendly!)
 ? UUID_TIME(UUID_V7())    &amp;&amp; Unix epoch milliseconds
-? GUID(.T.)               &amp;&amp; Uppercase braced Windows GUID "{...}"
+? UUID_V4(.T., .F., .T.)  &amp;&amp; Uppercase braced Windows GUID "{...}"
 lcId = ULID()             &amp;&amp; 26-char Crockford Base32 monotonic ULID
 ? lcId, ULID_TIME(lcId), ULID_ISVALID(lcId)</pre>
       </div>
@@ -2105,7 +2844,7 @@ DO Install_IntelliSense.prg WITH .T.</pre>
 
     <!-- 28. DEPLOYMENT & APP-BOUND LICENSING -->
     <section class="doc-card" id="dist-protect">
-      <h3>28. Zero-VC++ End-User Deployment, License Activation
+      <h3>28. Zero-VC++ End-User Deployment, License Activation &amp; <code>FoxPlus_KeyGen.exe</code>
         (<code>LICENSE_*</code>)</h3>
       <p><b>Zero VC++ Redistributable Required:</b> Both <code class="inline">FoxPlus.fll</code> and
         <code class="inline">FoxPlus64.exe</code> are statically linked (<code class="inline">/MT</code>) and depend
@@ -2153,6 +2892,48 @@ DO Install_IntelliSense.prg WITH .T.</pre>
             4) <code class="inline">%LOCALAPPDATA%\FoxPlus\foxplus.lic</code><br>
             5) <code class="inline">%ProgramData%\FoxPlus\foxplus.lic</code></td>
         </tr>
+        <tr>
+          <td><code class="inline">TRIAL</code><br>(no licence file)</td>
+          <td>Used when no <code class="inline">foxplus.lic</code> is found. Every function works, but protected
+            <code class="inline">BUILD EXE</code> is off.
+          </td>
+          <td>Ends 90 days after <code class="inline">FoxPlus.fll</code> was built. Its functions are then locked until
+            a
+            licence is added. The limit does not apply to <code class="inline">DEV_LICENSE</code> or <code
+              class="inline">APP_BOUND</code>. <code class="inline">LICENSE_STATUS()</code> shows the end date in <code
+              class="inline">expiryUtc</code>. A
+            licence file that is expired, damaged or for another PC is refused; it does not become a trial.</td>
+        </tr>
+      </table>
+
+      <h4 style="margin-top:18px;margin-bottom:8px;color:#0f172a;">Publisher Offline Key Issuing (<code
+          class="inline">tools\FoxPlus_KeyGen.exe</code>)</h4>
+      <p>Keep <code class="inline">tools\FoxPlus_KeyGen.exe</code> and <code
+          class="inline">private_keys\FoxPlus_MasterPrivate.b64</code> strictly offline—never ship them to customers or
+        evaluators.</p>
+      <table class="api-tbl">
+        <tr>
+          <th>CLI Flag / Command</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td><code class="inline">init &lt;priv.b64&gt; &lt;pub.h&gt;</code></td>
+          <td>Generates a new RSA-2048 private key and C++ public header (<code
+              class="inline">FoxPlus_LicenseKey.h</code>).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">issue ... --out foxplus.lic</code></td>
+          <td>Signs a JSON license payload: <code class="inline">--key</code>, <code class="inline">--owner</code>,
+            <code class="inline">--type &lt;DEV|EVAL&gt;</code>, <code class="inline">--machine &lt;*|HWID&gt;</code>,
+            <code class="inline">--days &lt;N&gt;</code> (<code class="inline">0</code>=perpetual), <code
+              class="inline">--allow-build &lt;0|1&gt;</code>, <code class="inline">--app-days &lt;N&gt;</code>,
+            optional <code class="inline">--expiry-utc</code> / <code class="inline">--app-expiry-utc</code>.
+          </td>
+        </tr>
+        <tr>
+          <td><code class="inline">verify --key &lt;priv&gt; --lic &lt;lic&gt;</code></td>
+          <td>Verifies signature integrity and prints the decoded payload JSON.</td>
+        </tr>
       </table>
 
       <h4 style="margin-top:18px;margin-bottom:8px;color:#0f172a;">Licensing &amp; Terms API Functions (Always Callable
@@ -2169,7 +2950,8 @@ DO Install_IntelliSense.prg WITH .T.</pre>
         </tr>
         <tr>
           <td><code class="inline">LICENSE_STATUS()</code></td>
-          <td>Returns JSON with <code class="inline">licensed</code>, <code class="inline">mode</code> (<code
+          <td>Returns JSON with <code class="inline">licensed</code> (<code class="inline">true</code> in a trial too),
+            <code class="inline">trial</code>, <code class="inline">mode</code> (<code class="inline">TRIAL</code>/<code
               class="inline">APP_BOUND</code>/<code class="inline">DEV_LICENSE</code>/<code
               class="inline">UNLICENSED</code>), <code class="inline">reason</code>, <code
               class="inline">allowBuildExe</code>, <code class="inline">owner</code>, <code
@@ -2192,7 +2974,11 @@ DO Install_IntelliSense.prg WITH .T.</pre>
 
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-        <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
+        <pre
+          class="code">* Publisher machine: issue a perpetual DEV license or machine-locked EVAL license
+* FoxPlus_KeyGen.exe issue --key private_keys\FoxPlus_MasterPrivate.b64 --owner "Acme" --type DEV --machine * --days 0 --allow-build 1 --out foxplus.lic
+
+SET LIBRARY TO FoxPlus.fll ADDITIVE
 ? LICENSE_MACHINEID()                      &amp;&amp; Send to publisher for HWID-locked keys
 ? LICENSE_STATUS()                         &amp;&amp; JSON: {"licensed":true,"mode":"DEV_LICENSE",...}
 * ? LICENSE_ACTIVATE("C:\Temp\foxplus.lic")  &amp;&amp; or pass raw JSON string '{"payload":...,"signature":...}'
@@ -2200,7 +2986,7 @@ DO Install_IntelliSense.prg WITH .T.</pre>
 * Build compressed + encrypted + App-Bound end-user EXE (zero .lic needed on client PCs):
 SET PROTECTION ON
 BUILD EXE "D:\Release\MyApp.exe" FROM MyProj.pjx
-? EXE_VERIFY("D:\Release\MyApp.exe")       &amp;&amp; vaultVersion:4, compressed:true, appBoundToken:true</pre>
+? VerifyProtection("D:\Release\MyApp.exe", "", .T.)  &amp;&amp; vaultVersion:4, compressed:true, appBoundToken:true</pre>
       </div>
       <p><b>Runnable Sample:</b> <code class="inline">DO samples\28_licensing_and_app_binding.prg</code></p>
     </section>
@@ -2293,7 +3079,8 @@ DO samples\29_create_4gb_dbf_and_large_fpt.prg WITH .F., llOk, lcOut, "D:\BigTes
         <tr>
           <td><code class="inline">XLSX_IMPORT</code></td>
           <td><code class="inline">(cXlsxFile, cCursorAlias [, vSheet [, lHeaders]])</code> &rarr; Imported rows or
-            <code class="inline">-1</code></td>
+            <code class="inline">-1</code>
+          </td>
         </tr>
         <tr>
           <td><code class="inline">CSV_EXPORT</code></td>
@@ -2364,7 +3151,8 @@ DO samples\29_create_4gb_dbf_and_large_fpt.prg WITH .F., llOk, lcOut, "D:\BigTes
         <tr>
           <td><code class="inline">FoxPlus_ReportToPdf</code></td>
           <td><code class="inline">(tcFrxPath, tcOutPdfPath [, tcAlias [, tnW [, tnH]]])</code> &rarr; Page count or
-            <code class="inline">-1</code></td>
+            <code class="inline">-1</code>
+          </td>
         </tr>
       </table>
       <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
@@ -2443,7 +3231,8 @@ ENDIF</pre>
     <!-- 33. HTTP UPLOAD, JWT & WEBSOCKET -->
     <section class="doc-card" id="http-jwt-ws">
       <h3>33. Modern HTTP Upload, JWT (<code>HS256/RS256</code>) &amp; WebSockets (<code>HTTP_*</code>,
-        <code>JWT_*</code>, <code>WS_*</code>)</h3>
+        <code>JWT_*</code>, <code>WS_*</code>)
+      </h3>
       <p>Structured WinHTTP requests returning full status/headers/body JSON, multipart <code
           class="inline">form-data</code> file uploads, native <code class="inline">HS256/HS384/HS512/RS256</code> JWT
         signing &amp; verification, and bidirectional WinHTTP WebSocket clients.</p>
@@ -2455,7 +3244,8 @@ ENDIF</pre>
         <tr>
           <td><code class="inline">HTTP_REQUEST</code></td>
           <td><code class="inline">(cMethod, cUrl [, cHeaders [, cBody [, nTimeoutMs [, cOutFile]]]])</code> &rarr; JSON
-            <code class="inline">{ok,status,bytes,headers,body,error}</code></td>
+            <code class="inline">{ok,status,bytes,headers,body,error}</code>
+          </td>
         </tr>
         <tr>
           <td><code class="inline">HTTP_UPLOAD</code></td>
@@ -2508,7 +3298,8 @@ hWs = WS_CONNECT("ws://127.0.0.1:8080/")
         <tr>
           <td><code class="inline">QR_GENERATE</code></td>
           <td><code class="inline">(cUtf8Text, cOutPath [, nModulePx [, cEcLevel [, cFgHex [, cBgHex]]]])</code> &rarr;
-            <code class="inline">.T./.F.</code> (<code class="inline">L/M/Q/H</code>)</td>
+            <code class="inline">.T./.F.</code> (<code class="inline">L/M/Q/H</code>)
+          </td>
         </tr>
         <tr>
           <td><code class="inline">QR_BASE64</code></td>
@@ -2517,7 +3308,8 @@ hWs = WS_CONNECT("ws://127.0.0.1:8080/")
         <tr>
           <td><code class="inline">BARCODE_GENERATE</code></td>
           <td><code class="inline">(cText, cOutPath [, cType [, nModulePx [, nHeightPx [, lShowText]]]])</code> &rarr;
-            <code class="inline">.T./.F.</code> (<code class="inline">CODE128/CODE39/EAN13/EAN8</code>)</td>
+            <code class="inline">.T./.F.</code> (<code class="inline">CODE128/CODE39/EAN13/EAN8</code>)
+          </td>
         </tr>
       </table>
       <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
@@ -2651,21 +3443,23 @@ lcFiles = DLG_OPENFILE("Select Files", "FoxPro PRG|*.prg|All Files|*.*", "sample
           <th>Signature &amp; Return Value</th>
         </tr>
         <tr>
-          <td><code class="inline">RAWPRINT_LIST / SEND / LASTERROR</code></td>
-          <td><code class="inline">RAWPRINT_LIST()</code> &rarr; JSON printers; <code
-              class="inline">RAWPRINT_SEND(cPrinter, cRaw [, cDoc])</code> &rarr; bytes/<code class="inline">-1</code>;
-            <code class="inline">RAWPRINT_LASTERROR()</code></td>
+          <td><code class="inline">RAWPRINT_SEND / LASTERROR</code></td>
+          <td><code class="inline">RAWPRINT_SEND(cPrinter, cRaw [, cDoc])</code> &rarr; bytes/<code
+              class="inline">-1</code>;
+            <code class="inline">RAWPRINT_LASTERROR()</code>
+          </td>
         </tr>
         <tr>
           <td><code class="inline">SERIAL_LIST / OPEN / WRITE / READ / CLOSE</code></td>
           <td><code class="inline">SERIAL_LIST()</code> &rarr; JSON COM ports; <code
               class="inline">SERIAL_OPEN(cPort [, nBaud [, nBits [, cParity [, nStop [, nTimeout]]]]])</code> &rarr;
             <code class="inline">hSer</code>; <code class="inline">SERIAL_WRITE(hSer, cBytes)</code>; <code
-              class="inline">SERIAL_READ(hSer [, nMax])</code>; <code class="inline">SERIAL_CLOSE([hSer])</code></td>
+              class="inline">SERIAL_READ(hSer [, nMax])</code>; <code class="inline">SERIAL_CLOSE([hSer])</code>
+          </td>
         </tr>
       </table>
       <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
-        <pre class="code">? RAWPRINT_LIST()
+        <pre class="code">? PRINTER_LIST()
 ? SERIAL_LIST()
 
 * Example ESC/POS raw receipt:
@@ -3002,7 +3796,8 @@ ENDIF
           records) + 2.50 GB <code class="inline">.FPT</code></b> beyond VFP 9's 2 GB/4 GB table wall via the clean-room
         <code class="inline">USEX</code> / <code class="inline">DBFX_*</code> engine. Creates <code
           class="inline">samples\big_dbf_10gb_test\test_10gb.dbf</code> fast via NTFS sparse allocation by default (or
-        real physical disk bytes when parameter 8 is <code class="inline">.T.</code>).</p>
+        real physical disk bytes when parameter 8 is <code class="inline">.T.</code>).
+      </p>
       <table class="api-tbl">
         <tr>
           <th>Mode / Command</th>
@@ -3057,13 +3852,34 @@ CLOSEX ALL</pre>
 
     <!-- 46. TRANSPARENT RUNTIME DBF ENCRYPTION -->
     <section class="doc-card" id="dbf-encryption">
-      <h3>46. Transparent Runtime DBF Encryption (<code>SET DBF ENCRYPTION ON/OFF/ALL</code> &amp; <code>DBF_CRYPT_*</code>)</h3>
-      <p>Encrypts xBase tables transparently at runtime inside configured project folder(s) using Windows CNG <b>AES-256-CTR</b> with a 64-byte <code class="inline">FXPE</code> header, <b>PBKDF2-HMAC-SHA256 (100,000 iterations)</b> master key derivation, per-file random 16-byte salt &amp; nonce, and <b>HMAC-SHA256</b> key verification. If <code class="inline">FoxPlus.fll</code> is not loaded (or the wrong password is supplied), VFP cannot open encrypted tables (Error 15 <i>Not a table</i> / access denied).</p>
+      <h3>46. Transparent Runtime DBF Encryption (<code>SET DBF ENCRYPTION ON/OFF/ALL</code> &amp;
+        <code>DBF_CRYPT_*</code>)</h3>
+      <p>Encrypts xBase tables transparently at runtime inside configured project folder(s) using Windows CNG
+        <b>AES-256-CTR</b> with a 64-byte <code class="inline">FXPE</code> header, <b>PBKDF2-HMAC-SHA256 (100,000
+          iterations)</b> master key derivation, per-file random 16-byte salt &amp; nonce, and <b>HMAC-SHA256</b> key
+        verification. If <code class="inline">FoxPlus.fll</code> is not loaded (or the wrong password is supplied), VFP
+        cannot open encrypted tables (Error 15 <i>Not a table</i> / access denied).</p>
       <ul>
-        <li><b>Strict File &amp; Folder Scope:</b> Encrypts <b>only</b> <code class="inline">.DBF</code>, <code class="inline">.FPT</code>, <code class="inline">.CDX</code>, and <code class="inline">.IDX</code> files inside the configured project folder(s) (recursively). Other file types (<code class="inline">.txt</code>, <code class="inline">.prg</code>, <code class="inline">.frx</code>, <code class="inline">.ini</code>, etc.), <code class="inline">foxuser.dbf/.fpt</code>, <code class="inline">%TEMP%</code>, and tables outside the project folder are never modified.</li>
-        <li><b><code class="inline">SET DBF ENCRYPTION ON</code>:</b> Newly created tables (<code class="inline">CREATE TABLE</code>, <code class="inline">COPY TO</code>, <code class="inline">INDEX ON</code>) are created encrypted automatically, and existing encrypted tables open/update transparently (<code class="inline">USE</code>, <code class="inline">SEEK</code>, <code class="inline">PACK</code>, <code class="inline">ZAP</code>, <code class="inline">ALTER TABLE</code>, <code class="inline">USE ... AGAIN SHARED</code>).</li>
-        <li><b><code class="inline">SET DBF ENCRYPTION ALL</code>:</b> Everything in <code class="inline">ON</code>, plus any plain <code class="inline">.DBF/.FPT/.CDX/.IDX</code> opened inside the project folder is automatically encrypted in place atomically.</li>
-        <li><b><code class="inline">SET DBF ENCRYPTION OFF</code>:</b> When transitioning from <code class="inline">ON</code> or <code class="inline">ALL</code> to <code class="inline">OFF</code> while encrypted files exist in the project folder, displays a prompt asking whether to decrypt all existing tables and remove encryption (<b>Yes</b> = decrypt &amp; turn OFF, <b>No</b> = turn OFF keeping files encrypted, <b>Cancel</b> = stay enabled).</li>
+        <li><b>Strict File &amp; Folder Scope:</b> Encrypts <b>only</b> <code class="inline">.DBF</code>, <code
+            class="inline">.FPT</code>, <code class="inline">.CDX</code>, and <code class="inline">.IDX</code> files
+          inside the configured project folder(s) (recursively). Other file types (<code class="inline">.txt</code>,
+          <code class="inline">.prg</code>, <code class="inline">.frx</code>, <code class="inline">.ini</code>, etc.),
+          <code class="inline">foxuser.dbf/.fpt</code>, <code class="inline">%TEMP%</code>, and tables outside the
+          project folder are never modified.</li>
+        <li><b><code class="inline">SET DBF ENCRYPTION ON</code>:</b> Newly created tables (<code
+            class="inline">CREATE TABLE</code>, <code class="inline">COPY TO</code>, <code
+            class="inline">INDEX ON</code>) are created encrypted automatically, and existing encrypted tables
+          open/update transparently (<code class="inline">USE</code>, <code class="inline">SEEK</code>, <code
+            class="inline">PACK</code>, <code class="inline">ZAP</code>, <code class="inline">ALTER TABLE</code>, <code
+            class="inline">USE ... AGAIN SHARED</code>).</li>
+        <li><b><code class="inline">SET DBF ENCRYPTION ALL</code>:</b> Everything in <code class="inline">ON</code>,
+          plus any plain <code class="inline">.DBF/.FPT/.CDX/.IDX</code> opened inside the project folder is
+          automatically encrypted in place atomically.</li>
+        <li><b><code class="inline">SET DBF ENCRYPTION OFF</code>:</b> When transitioning from <code
+            class="inline">ON</code> or <code class="inline">ALL</code> to <code class="inline">OFF</code> while
+          encrypted files exist in the project folder, displays a prompt asking whether to decrypt all existing tables
+          and remove encryption (<b>Yes</b> = decrypt &amp; turn OFF, <b>No</b> = turn OFF keeping files encrypted,
+          <b>Cancel</b> = stay enabled).</li>
       </ul>
       <table class="api-tbl">
         <tr>
@@ -3071,12 +3887,16 @@ CLOSEX ALL</pre>
           <th>Description</th>
         </tr>
         <tr>
-          <td><code class="inline">SET DBF ENCRYPTION ON | OFF | ALL [KEY cPwd]</code><br><code class="inline">SET DBF ENCRYPTION TO cMode</code> / <code class="inline">SET("DBF ENCRYPTION")</code></td>
-          <td>Native VFP command syntax (4-char <code class="inline">ENCR</code> abbreviation supported) to enable/disable runtime DBF encryption or query current mode (<code class="inline">"OFF"</code>, <code class="inline">"ON"</code>, <code class="inline">"ALL"</code>).</td>
+          <td><code class="inline">SET DBF ENCRYPTION ON | OFF | ALL [KEY cPwd]</code><br><code
+              class="inline">SET DBF ENCRYPTION TO cMode</code> / <code class="inline">SET("DBF ENCRYPTION")</code></td>
+          <td>Native VFP command syntax (4-char <code class="inline">ENCR</code> abbreviation supported) to
+            enable/disable runtime DBF encryption or query current mode (<code class="inline">"OFF"</code>, <code
+              class="inline">"ON"</code>, <code class="inline">"ALL"</code>).</td>
         </tr>
         <tr>
           <td><code class="inline">DBF_CRYPT_KEY(cPassword [, cProjectFolder])</code></td>
-          <td>Derives the session AES-256 master key via PBKDF2-SHA256 and sets the active project folder filter (<code class="inline">;</code>-separated paths supported; defaults to current directory).</td>
+          <td>Derives the session AES-256 master key via PBKDF2-SHA256 and sets the active project folder filter (<code
+              class="inline">;</code>-separated paths supported; defaults to current directory).</td>
         </tr>
         <tr>
           <td><code class="inline">DBF_CRYPT_FOLDER([cProjectFolder])</code></td>
@@ -3084,23 +3904,38 @@ CLOSEX ALL</pre>
         </tr>
         <tr>
           <td><code class="inline">DBF_CRYPT_ENCRYPT(cFileOrFolder [, cPwd [, lRecursive]])</code></td>
-          <td>First-time atomic encryption of a <code class="inline">.DBF/.FPT/.CDX/.IDX</code> (auto-includes companion <code class="inline">.FPT</code>/<code class="inline">.CDX</code>) or an entire folder recursively. Returns count of newly encrypted files, or <code class="inline">-1</code> on error.</td>
+          <td>First-time atomic encryption of a <code class="inline">.DBF/.FPT/.CDX/.IDX</code> (auto-includes companion
+            <code class="inline">.FPT</code>/<code class="inline">.CDX</code>) or an entire folder recursively. Returns
+            count of newly encrypted files, or <code class="inline">-1</code> on error.</td>
         </tr>
         <tr>
           <td><code class="inline">DBF_CRYPT_DECRYPT(cFileOrFolder [, cPwd [, lRecursive]])</code></td>
-          <td>Decrypts a file (and companion <code class="inline">.FPT</code>/<code class="inline">.CDX</code>) or folder recursively back to plain native VFP format. Returns decrypted file count, or <code class="inline">-1</code> on error.</td>
+          <td>Decrypts a file (and companion <code class="inline">.FPT</code>/<code class="inline">.CDX</code>) or
+            folder recursively back to plain native VFP format. Returns decrypted file count, or <code
+              class="inline">-1</code> on error.</td>
         </tr>
         <tr>
           <td><code class="inline">SET_DBF_ENCRYPTION(cModeOrInt [, nOffAction [, cPwd [, cFolder]]])</code></td>
-          <td>Function equivalent. When setting <code class="inline">"OFF"</code>, <code class="inline">nOffAction</code> controls prompt behavior: <code class="inline">0</code>=interactive prompt [default], <code class="inline">1</code>=decrypt all existing files without prompt, <code class="inline">2</code>=leave files encrypted without prompt.</td>
+          <td>Function equivalent. When setting <code class="inline">"OFF"</code>, <code
+              class="inline">nOffAction</code> controls prompt behavior: <code class="inline">0</code>=interactive
+            prompt [default], <code class="inline">1</code>=decrypt all existing files without prompt, <code
+              class="inline">2</code>=leave files encrypted without prompt.</td>
         </tr>
         <tr>
-          <td><code class="inline">DBF_CRYPT_ISENCRYPTED(cFilePath)</code> / <code class="inline">DBF_CRYPT_STATUS()</code> / <code class="inline">DBF_CRYPT_LASTERROR()</code></td>
-          <td>Checks whether a table/memo/index file uses the <code class="inline">FXPE</code> encrypted format (even while open <code class="inline">EXCLUSIVE</code>), returns current mode (<code class="inline">"OFF"/"ON"/"ALL"</code>), or returns the last error string.</td>
+          <td><code class="inline">DBF_CRYPT_ISENCRYPTED(cFilePath)</code> / <code
+              class="inline">DBF_CRYPT_STATUS()</code> / <code class="inline">DBF_CRYPT_LASTERROR()</code></td>
+          <td>Checks whether a table/memo/index file uses the <code class="inline">FXPE</code> encrypted format (even
+            while open <code class="inline">EXCLUSIVE</code>), returns current mode (<code
+              class="inline">"OFF"/"ON"/"ALL"</code>), or returns the last error string.</td>
         </tr>
         <tr>
-          <td><code class="inline">SYS(5090 [, vMode [, nOffAction]])</code> / <code class="inline">SYS(5091 [, cFolder])</code> / <code class="inline">SYS(5092 [, cPwd [, cFolder]])</code></td>
-          <td><code class="inline">SYS()</code> slots for encryption mode (<code class="inline">0/1/2</code>), project folder filter, and session password (<code class="inline">"dbfEncryption"</code>, <code class="inline">"dbfCryptFolder"</code>, <code class="inline">"dbfCryptKey"</code> in <code class="inline">FOXP_CONFIG()</code>).</td>
+          <td><code class="inline">SYS(5090 [, vMode [, nOffAction]])</code> / <code
+              class="inline">SYS(5091 [, cFolder])</code> / <code class="inline">SYS(5092 [, cPwd [, cFolder]])</code>
+          </td>
+          <td><code class="inline">SYS()</code> slots for encryption mode (<code class="inline">0/1/2</code>), project
+            folder filter, and session password (<code class="inline">"dbfEncryption"</code>, <code
+              class="inline">"dbfCryptFolder"</code>, <code class="inline">"dbfCryptKey"</code> in <code
+              class="inline">FOXP_CONFIG()</code>).</td>
         </tr>
       </table>
       <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
@@ -3142,17 +3977,18 @@ USE
       <div class="out-box"><span class="out-label">Output</span>
         Encrypted files : 3
         .T.
-        Mode / Status   : ON ON
-        Encrypted read  : 1 .T.
-        New table enc?  : .T. .T.
+        Mode / Status : ON ON
+        Encrypted read : 1 .T.
+        New table enc? : .T. .T.
         Auto-encrypted? : .T.
-        After OFF(1)    : OFF .F.</div>
+        After OFF(1) : OFF .F.</div>
     </section>
 
     <!-- 47. WIN32 SYSTEM, REGISTRY, NETWORK, PROCESS, PRINTER, SERVICE & WINDOW SUITE -->
     <section class="doc-card" id="win32-suite">
       <h3>47. Win32 System Suite (Registry, INI, Ping/Net, Process, Printer, Services, Shell, Power &amp; Window)</h3>
-      <p>Zero-struct UTF-8 wrappers for essential Windows APIs (eliminating manual <code class="inline">DECLARE</code> + <code class="inline">RtlMoveMemory</code> buffer/pointer code):</p>
+      <p>Zero-struct UTF-8 wrappers for essential Windows APIs (eliminating manual <code class="inline">DECLARE</code> +
+        <code class="inline">RtlMoveMemory</code> buffer/pointer code):</p>
       <table class="api-tbl">
         <tr>
           <th>Category</th>
@@ -3160,27 +3996,51 @@ USE
         </tr>
         <tr>
           <td><b>Registry &amp; INI</b></td>
-          <td><code class="inline">REG_GET(cRoot, cSubKey, cVal [, vDef [, l64]])</code>, <code class="inline">REG_SET(cRoot, cSubKey, cVal, vVal [, cType [, l64]])</code>, <code class="inline">REG_DEL(cRoot, cSubKey [, cVal [, l64]])</code>, <code class="inline">REG_ENUM(cRoot, cSubKey [, lVals [, l64]])</code>, <code class="inline">INI_GET()</code>, <code class="inline">INI_SET()</code>, <code class="inline">INI_SECTIONS()</code></td>
+          <td><code class="inline">REG_GET(cRoot, cSubKey, cVal [, vDef [, l64]])</code>, <code
+              class="inline">REG_SET(cRoot, cSubKey, cVal, vVal [, cType [, l64]])</code>, <code
+              class="inline">REG_DEL(cRoot, cSubKey [, cVal [, l64]])</code>, <code
+              class="inline">REG_ENUM(cRoot, cSubKey [, lVals [, l64]])</code>, <code class="inline">INI_GET()</code>,
+            <code class="inline">INI_SET()</code>, <code class="inline">INI_SECTIONS()</code></td>
         </tr>
         <tr>
           <td><b>Network &amp; Mapped Drives</b></td>
-          <td><code class="inline">NET_PING(cHost [, nMs [, nCnt]])</code>, <code class="inline">NET_ADAPTERS()</code>, <code class="inline">NET_ISONLINE()</code>, <code class="inline">NET_MAPDRIVE(cDrive, cUnc [, cUser [, cPwd [, lPersist]]])</code>, <code class="inline">NET_UNMAPDRIVE()</code>, <code class="inline">NET_GETUNC(cLocalPath)</code></td>
+          <td><code class="inline">NET_PING(cHost [, nMs [, nCnt]])</code>, <code class="inline">NET_ADAPTERS()</code>,
+            <code class="inline">NET_ISONLINE()</code>, <code
+              class="inline">NET_MAPDRIVE(cDrive, cUnc [, cUser [, cPwd [, lPersist]]])</code>, <code
+              class="inline">NET_UNMAPDRIVE()</code>, <code class="inline">NET_GETUNC(cLocalPath)</code></td>
         </tr>
         <tr>
           <td><b>Process, Mutex &amp; Admin</b></td>
-          <td><code class="inline">PROC_RUN(cExe [, cArgs [, cDir [, lHide [, nMs]]]])</code> (captures stdout/stderr + exitCode), <code class="inline">PROC_SHELL(cFile [, cArgs [, cVerb]])</code> (supports <code class="inline">"runas"</code>), <code class="inline">PROC_LIST([cFilter])</code>, <code class="inline">PROC_KILL(nPid)</code>, <code class="inline">PROC_ISADMIN()</code>, <code class="inline">PROC_ISWOW64()</code>, <code class="inline">PROC_CMDLINE()</code>, <code class="inline">APP_MUTEX(cName [, lRel])</code></td>
+          <td><code class="inline">PROC_RUN(cExe [, cArgs [, cDir [, lHide [, nMs]]]])</code> (captures stdout/stderr +
+            exitCode), <code class="inline">PROC_SHELL(cFile [, cArgs [, cVerb]])</code> (supports <code
+              class="inline">"runas"</code>), <code class="inline">PROC_LIST([cFilter])</code>, <code
+              class="inline">PROC_KILL(nPid)</code>, <code class="inline">PROC_ISADMIN()</code>, <code
+              class="inline">PROC_ISWOW64()</code>, <code class="inline">PROC_CMDLINE()</code>, <code
+              class="inline">APP_MUTEX(cName [, lRel])</code></td>
         </tr>
         <tr>
           <td><b>Print Spooler &amp; Services</b></td>
-          <td><code class="inline">PRINTER_GETDEFAULT()</code>, <code class="inline">PRINTER_SETDEFAULT(cName)</code>, <code class="inline">PRINTER_LIST()</code>, <code class="inline">PRINTER_JOBS(cName)</code>, <code class="inline">SVC_LIST([cMach])</code>, <code class="inline">SVC_STATUS(cSvc)</code>, <code class="inline">SVC_START(cSvc)</code>, <code class="inline">SVC_STOP(cSvc)</code></td>
+          <td><code class="inline">PRINTER_GETDEFAULT()</code>, <code class="inline">PRINTER_SETDEFAULT(cName)</code>,
+            <code class="inline">PRINTER_LIST()</code>, <code class="inline">PRINTER_JOBS(cName)</code>, <code
+              class="inline">SVC_LIST([cMach])</code>, <code class="inline">SVC_STATUS(cSvc)</code>, <code
+              class="inline">SVC_START(cSvc)</code>, <code class="inline">SVC_STOP(cSvc)</code></td>
         </tr>
         <tr>
           <td><b>File Version &amp; Shell</b></td>
-          <td><code class="inline">FILE_VERSIONINFO(cExeOrDll)</code>, <code class="inline">SHELL_ASSOC(cExt [, cVerb])</code>, <code class="inline">SHELL_RECYCLE(cPath [, lConfirm])</code>, <code class="inline">SHELL_UNIQUENAME(cPath)</code></td>
+          <td><code class="inline">FILE_VERSIONINFO(cExeOrDll)</code>, <code
+              class="inline">SHELL_ASSOC(cExt [, cVerb])</code>, <code
+              class="inline">SHELL_RECYCLE(cPath [, lConfirm])</code>, <code
+              class="inline">SHELL_UNIQUENAME(cPath)</code></td>
         </tr>
         <tr>
           <td><b>System, Power, Monitor &amp; Window</b></td>
-          <td><code class="inline">SYS_DISKSPACE([cDrive])</code>, <code class="inline">SYS_INFO()</code>, <code class="inline">SYS_IDLEMS()</code>, <code class="inline">SYS_LOCKWORKSTATION()</code>, <code class="inline">PWR_STATUS()</code>, <code class="inline">PWR_KEEPALIVE([lOn [, lDisplay]])</code>, <code class="inline">MON_LIST([nHwnd])</code>, <code class="inline">WIN_SETALPHA(nHwnd, n0..255)</code>, <code class="inline">WIN_DARKTITLE(nHwnd [, lOn])</code>, <code class="inline">WIN_FLASH(nHwnd)</code>, <code class="inline">KBD_GETLAYOUT()</code>, <code class="inline">KBD_SETLAYOUT(cKlid)</code>, <code class="inline">KBD_KEYSTATE(nVk [, lToggle])</code>, <code class="inline">WIN32_LASTERROR()</code></td>
+          <td><code class="inline">SYS_DISKSPACE([cDrive])</code>, <code class="inline">SYS_INFO()</code>, <code
+              class="inline">SYS_IDLEMS()</code>, <code class="inline">SYS_LOCKWORKSTATION()</code>, <code
+              class="inline">PWR_STATUS()</code>, <code class="inline">PWR_KEEPALIVE([lOn [, lDisplay]])</code>, <code
+              class="inline">MON_LIST([nHwnd])</code>, <code class="inline">WIN_SETALPHA(nHwnd, n0..255)</code>, <code
+              class="inline">WIN_DARKTITLE(nHwnd [, lOn])</code>, <code class="inline">WIN_FLASH(nHwnd)</code>, <code
+              class="inline">KBD_GETLAYOUT()</code>, <code class="inline">KBD_SETLAYOUT(cKlid)</code>, <code
+              class="inline">KBD_KEYSTATE(nVk [, lToggle])</code>, <code class="inline">WIN32_LASTERROR()</code></td>
         </tr>
       </table>
       <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
@@ -3210,17 +4070,18 @@ ENDIF
       <h3>Legal Disclaimer, Limitation of Liability &amp; Pre-Production Testing Requirement</h3>
       <div class="legal-box" style="margin-bottom:14px;">
         <strong>BETA RELEASE, NO WARRANTY &amp; NO LIABILITY FOR DATA LOSS:</strong> <code
-          class="inline">FoxPlus.fll</code> is currently a <b>Beta</b> release that expires and cannot be loaded <b>90
-          days</b> after its FLL creation date. By using <code class="inline">FoxPlus.fll</code>,
+          class="inline">FoxPlus.fll</code> is currently a <b>Beta</b> release. Without a licence file it
+        is a trial that ends <b>90 days</b> after the FLL was built; a valid licence does not expire with the build. By
+        using <code class="inline">FoxPlus.fll</code>,
         <code class="inline">FoxPlus64.exe</code>, <code class="inline">FoxPlus.prg</code>, or any included sample
         script/tool,
         you agree that all usage is strictly at your own risk and that you will validate all behaviors on backed-up test
         data before production rollout.
       </div>
       <ul>
-        <li><b>Beta Release &amp; 90-Day Expiration:</b> This <b>Beta</b> build of <code
-            class="inline">FoxPlus.fll</code> is time-limited and automatically refuses to load after <b>90 days</b>
-          from the FLL creation date.</li>
+        <li><b>Beta Release &amp; 90-Day Trial:</b> Without a licence file, <code class="inline">FoxPlus.fll</code> is a
+          trial and its functions are locked <b>90 days</b> after the FLL was
+          built. With a valid licence this limit does not apply.</li>
         <li><b>Provided &ldquo;AS IS&rdquo;:</b> This utility and all sample scripts are supplied strictly on an
           &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis, without warranties of any kind (express or implied),
           including merchantability, fitness for a particular purpose, uninterrupted operation, or error-free
@@ -3245,28 +4106,212 @@ ENDIF
             class="inline">%LOCALAPPDATA%\FoxPlus\terms_accepted.json</code>. <b>End users running compiled <code
               class="inline">.EXE</code> builds NEVER see this popup.</b> Use <code
             class="inline">TERMS_STATUS()</code>, <code class="inline">TERMS_SHOW([lForce])</code>, or <code
-            class="inline">TERMS_RESET()</code> in development.</li>
+            class="inline">TERMS_RESET()</code> in development.
+        </li>
         <li><b>Full Terms:</b> Also included in standalone plain-text form in <code
             class="inline">DISCLAIMER.txt</code>.</li>
       </ul>
     </section>
   </main>
 
+  <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">&#8593;</button>
+
   <script>
-    function copyCode(btn) {
-      const code = btn.parentElement.querySelector('pre').innerText;
-      navigator.clipboard.writeText(code).then(() => {
-        const orig = btn.innerText;
-        btn.innerText = 'Copied!';
-        setTimeout(() => btn.innerText = orig, 1400);
-      });
+    // ── Theme Switcher (persisted in localStorage) ──
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      if (icon && label) {
+        icon.innerHTML = theme === 'dark' ? '&#9728;' : '&#9790;';
+        label.textContent = theme === 'dark' ? 'Light' : 'Dark';
+      }
+      try { localStorage.setItem('foxplus-docs-theme', theme); } catch (e) { }
     }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    }
+    (function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem('foxplus-docs-theme'); } catch (e) { }
+      if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        saved = 'dark';
+      }
+      applyTheme(saved === 'dark' ? 'dark' : 'light');
+    })();
+
+    // ── Mobile Sidebar Drawer ──
+    function toggleSidebar(force) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      const open = (typeof force === 'boolean') ? force : !sb.classList.contains('open');
+      sb.classList.toggle('open', open);
+      bd.classList.toggle('open', open);
+    }
+
+    // ── Copy Code with Visual Feedback ──
+    function copyCode(btn) {
+      const pre = btn.parentElement.querySelector('pre');
+      const code = pre ? pre.innerText : '';
+      const done = () => {
+        const orig = btn.innerText;
+        btn.innerText = 'Copied ✓';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.innerText = orig; btn.classList.remove('copied'); }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      }
+    }
+
+    // ── Live Filter for Both Cards & Sidebar Nav ──
     function filterDocs(q) {
       const term = q.trim().toLowerCase();
-      document.querySelectorAll('section.doc-card').forEach(sec => {
-        sec.style.display = (!term || sec.innerText.toLowerCase().includes(term)) ? '' : 'none';
+      const cards = document.querySelectorAll('section.doc-card');
+      const visibleIds = new Set();
+      let shown = 0;
+
+      cards.forEach(sec => {
+        const match = !term || sec.innerText.toLowerCase().includes(term);
+        sec.style.display = match ? '' : 'none';
+        if (match) { visibleIds.add(sec.id); shown++; }
       });
+
+      document.querySelectorAll('#sideNav .nav-group').forEach(grp => {
+        let anyLink = false;
+        grp.querySelectorAll('a').forEach(a => {
+          const id = (a.getAttribute('href') || '').replace('#', '');
+          const hit = !term || visibleIds.has(id) || a.innerText.toLowerCase().includes(term);
+          a.style.display = hit ? '' : 'none';
+          if (hit) anyLink = true;
+        });
+        grp.style.display = anyLink ? '' : 'none';
+      });
+
+      const meta = document.getElementById('searchMeta');
+      const cnt = document.getElementById('searchCount');
+      const empty = document.getElementById('noResults');
+      if (meta && cnt) {
+        meta.style.display = term ? 'flex' : 'none';
+        cnt.textContent = shown + (shown === 1 ? ' match' : ' matches');
+      }
+      if (empty) empty.style.display = (term && shown === 0) ? 'block' : 'none';
     }
+
+    function clearSearch() {
+      const sb = document.getElementById('searchBox');
+      if (sb) { sb.value = ''; sb.focus(); }
+      filterDocs('');
+    }
+
+    // ── Keyboard Shortcut: Ctrl+K or / focuses search; Esc clears ──
+    document.addEventListener('keydown', e => {
+      const sb = document.getElementById('searchBox');
+      if (!sb) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        sb.focus();
+        sb.select();
+      } else if (e.key === '/' && document.activeElement !== sb && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        sb.focus();
+      } else if (e.key === 'Escape' && document.activeElement === sb) {
+        clearSearch();
+        sb.blur();
+      }
+    });
+
+    // ── Wrap Wide API Tables & Apply Lightweight VFP Syntax Highlighting ──
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('table.api-tbl').forEach(tbl => {
+        if (!tbl.parentElement.classList.contains('table-wrap')) {
+          const w = document.createElement('div');
+          w.className = 'table-wrap';
+          tbl.parentNode.insertBefore(w, tbl);
+          w.appendChild(tbl);
+        }
+      });
+
+      // Close mobile sidebar when clicking any nav link
+      document.querySelectorAll('#sideNav a').forEach(a => {
+        a.addEventListener('click', () => toggleSidebar(false));
+      });
+
+      // Lightweight, safe VFP syntax highlighting
+      const vfpKw = /\b(SET|LIBRARY|TO|ADDITIVE|LOCAL|PRIVATE|PUBLIC|IF|ELSE|ENDIF|DO|WHILE|ENDDO|FOR|ENDFOR|NEXT|SCAN|ENDSCAN|TRY|CATCH|ENDTRY|RETURN|PROCEDURE|FUNCTION|ENDPROC|ENDFUNC|DEFINE|CLASS|ENDDEFINE|USE|IN|INTO|CURSOR|TABLE|SELECT|FROM|WHERE|ORDER|GROUP|BY|HAVING|CREATE|REPLACE|WITH|DELETE|PACK|INDEX|ON|TAG|OFF|ALL|KEY|AND|OR|NOT|AS|BUILD|EXE|QUIT|CLEAR)\b/g;
+      document.querySelectorAll('pre.code').forEach(pre => {
+        const lines = pre.textContent.split('\n');
+        const html = lines.map(line => {
+          const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          if (/^\s*\*/.test(line)) return '<span class="tok-cm">' + esc(line) + '</span>';
+          const cmIdx = line.indexOf('&&');
+          let codePart = cmIdx >= 0 ? line.slice(0, cmIdx) : line;
+          const cmPart = cmIdx >= 0 ? '<span class="tok-cm">' + esc(line.slice(cmIdx)) + '</span>' : '';
+          let out = '';
+          let i = 0;
+          while (i < codePart.length) {
+            const ch = codePart[i];
+            if (ch === '"' || ch === "'") {
+              let j = i + 1;
+              while (j < codePart.length && codePart[j] !== ch) j++;
+              if (j < codePart.length) j++;
+              out += '<span class="tok-str">' + esc(codePart.slice(i, j)) + '</span>';
+              i = j;
+            } else {
+              let j = i;
+              while (j < codePart.length && codePart[j] !== '"' && codePart[j] !== "'") j++;
+              let seg = esc(codePart.slice(i, j));
+              seg = seg.replace(vfpKw, '<span class="tok-kw">$1</span>');
+              seg = seg.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="tok-num">$1</span>');
+              out += seg;
+              i = j;
+            }
+          }
+          return out + cmPart;
+        }).join('\n');
+        pre.innerHTML = html;
+      });
+
+      // Scroll-spy for sidebar active state + breadcrumb + Back-to-Top button
+      const sections = Array.from(document.querySelectorAll('section.doc-card[id]'));
+      const navMap = new Map();
+      document.querySelectorAll('#sideNav a[href^="#"]').forEach(a => {
+        navMap.set(a.getAttribute('href').slice(1), a);
+      });
+      const crumb = document.getElementById('activeSectionTitle');
+      const btt = document.getElementById('backToTop');
+
+      function onScroll() {
+        const y = window.scrollY;
+        if (btt) btt.classList.toggle('show', y > 400);
+        let cur = sections[0];
+        for (let i = 0; i < sections.length; i++) {
+          if (sections[i].style.display === 'none') continue;
+          const rect = sections[i].getBoundingClientRect();
+          if (rect.top <= 120) cur = sections[i];
+          else break;
+        }
+        if (cur) {
+          navMap.forEach(a => a.classList.remove('active'));
+          const link = navMap.get(cur.id);
+          if (link) {
+            link.classList.add('active');
+            if (crumb) crumb.textContent = link.textContent.trim();
+          }
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    });
   </script>
 </body>
 
