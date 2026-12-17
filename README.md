@@ -1141,6 +1141,7 @@ FOXP_CONFIG("maxStringBytes", 268435456)     && same thing, by name
 | `SYS(5002)` | `"largeDbf"` | `1` | Master `SET LARGEDBF ON/OFF` switch enabling native 4 GB `.DBF`/`.FPT`/`.CDX` I/O |
 | `SYS(5003)` | `"protection"` | `1` | Master `SET PROTECTION ON/OFF` IAT guard & automatic `BUILD EXE` sealing |
 | `SYS(5088)` / `SYS(5089)` | `"autoUseX"` / `"autoUseXMB"` | `0 / 3994` | Off by default. When on, auto-route plain FoxPro table commands, `SCAN`, DML, SQL, and metadata functions to 64-bit DBFX when `.DBF`/`.FPT` is ≥ threshold MB (3.9 GB) (`0`=off, `1`=on in VFP only, `2`=on everywhere incl. built EXEs) |
+| `SYS(5096)` | `"dbfxScanReadOnly"` | `0` | Off by default. Faster `SCAN` on DBFX tables: skips the check, between batches of rows, for changes made directly in the VFP cursor. FoxPlus-routed `REPLACE` and `DELETE` inside the loop are still saved; **changes made any other way inside the loop (form controls, code compiled without routing) are lost.** Turn it on only around such loops |
 | `SYS(5004)` / `SYS(5005)` | `"tamperAction"` / `"largeFileLockReloc"` | `1 / 1` | Security tamper action policy (`0..2`) and `+1 TB` lock relocation for 4 GB tables |
 | `SYS(5006)` / `SYS(5007)` | `"versionInfo"` / `"realOsVersion"` | `1 / 1` | Updated `VERSION()` metadata and accurate Windows 10/11 build numbers in `OS()` |
 | `SYS(5010)` | `"msgPump"` | Call | Drain Win32 UI messages safely between queued control updates |

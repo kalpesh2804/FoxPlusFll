@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FoxPlus v0.2.4.0 — Developer Guide &amp; API Reference</title>
+  <title>FoxPlus v0.2.4.1 — Developer Guide &amp; API Reference</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -961,7 +961,7 @@
       <div class="breadcrumb">FoxPlus Docs &rsaquo; <strong id="activeSectionTitle">Overview</strong></div>
     </div>
     <div class="topbar-right">
-      <span class="ver-pill">v0.2.4.0 Beta</span>
+      <span class="ver-pill">v0.2.4.1 Beta</span>
       <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Switch Light / Dark theme">
         <span id="themeIcon">&#9790;</span> <span id="themeLabel">Dark</span>
       </button>
@@ -974,7 +974,7 @@
         <div class="brand-logo">FP</div>
         <div>
           <h1>FoxPlus Docs</h1>
-          <div class="ver">v0.2.4.0 · VFP 9 SP2 (x86 + x64)</div>
+          <div class="ver">v0.2.4.1 · VFP 9 SP2 (x86 + x64)</div>
         </div>
       </div>
     </div>
@@ -1067,7 +1067,7 @@
   <main>
     <div class="hero">
       <div class="hero-eyebrow">&#9889; Visual FoxPro 9 SP2 Modern Runtime Extension</div>
-      <h2>FoxPlus v0.2.4.0 — Developer Guide &amp; API Reference</h2>
+      <h2>FoxPlus v0.2.4.1 — Developer Guide &amp; API Reference</h2>
       <p>Drop <b>FoxPlus.fll</b> (+ <b>FoxPlus64.exe</b>) into any 32-Bit xBase project to unlock default UTF-8
         Unicode UI &amp; Reports, Rich HTML MessageBoxes, &gt;16 MB Native Strings, &gt;4 GB <code>.DBF</code> Tables
         (transparent auto-switch via <code>SYS(5088)</code>/<code>SYS(5089)</code> plus explicit
@@ -1084,7 +1084,7 @@
         with <b>zero VC++ Redistributable required</b>.
       </p>
       <div class="badges">
-        <span class="badge">v0.2.4.0 Beta</span>
+        <span class="badge">v0.2.4.1 Beta</span>
         <span class="badge">Zero VC++ Redist (/MT)</span>
         <span class="badge">Zero Form Rewrites</span>
         <span class="badge">Default UTF-8 Unicode</span>
@@ -1223,7 +1223,7 @@ SET DBF ENCRYPTION OFF
         <tr>
           <td><code class="inline">FOXP_SYS(nCode [, vVal])</code> / <code
               class="inline">FOXP_CONFIG(cKey [, vVal])</code></td>
-          <td>Programmatic equivalents of <code class="inline">SYS(5001..5095)</code> using numeric codes or readable
+          <td>Programmatic equivalents of <code class="inline">SYS(5001..5096)</code> using numeric codes or readable
             string keys. Use <code class="inline">FOXP_SYS()</code> inside <code class="inline">EVALUATE()</code>
             (compile-time <code class="inline">SYS(5xxx)</code> / <code class="inline">SET("UNICODE")</code> rewriting
             applies to compiled code).</td>
@@ -2185,6 +2185,12 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
               class="inline">FLUSH</code> only).<br><b><code class="inline">SYS(5095)</code>:</b> Native up-to-4 GB
             adaptive read-ahead I/O cache (<code class="inline">1</code>=ON default, <code class="inline">0</code>=OFF).
           </td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5096)</code> · DBFX read-only SCAN</td>
+          <td><code class="inline">"dbfxscanreadonly"</code></td>
+          <td><code class="inline">0</code></td>
+          <td>Opt-in speed-up for <code class="inline">SCAN</code> on DBFX tables (<code class="inline">1</code>=ON, <code class="inline">0</code>=OFF default). Before loading each new batch of rows, FoxPlus normally checks the previous batch for changes made directly in the VFP cursor. With <code class="inline">1</code> that check is skipped. Changes made with FoxPlus-routed commands such as <code class="inline">REPLACE</code> and <code class="inline">DELETE</code> in code compiled with routing on are still saved. <b>Changes made any other way inside the loop (form controls, code compiled without routing) are lost.</b> Turn it on only around loops that do not do that, and back off afterwards.</td>
         </tr>
       </table>
     </section>
