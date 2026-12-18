@@ -1223,7 +1223,7 @@ SET DBF ENCRYPTION OFF
         <tr>
           <td><code class="inline">FOXP_SYS(nCode [, vVal])</code> / <code
               class="inline">FOXP_CONFIG(cKey [, vVal])</code></td>
-          <td>Programmatic equivalents of <code class="inline">SYS(5001..5125)</code> using numeric codes or readable
+          <td>Programmatic equivalents of <code class="inline">SYS(5001..5126)</code> using numeric codes or readable
             string keys. Use <code class="inline">FOXP_SYS()</code> inside <code class="inline">EVALUATE()</code>
             (compile-time <code class="inline">SYS(5xxx)</code> / <code class="inline">SET("UNICODE")</code> rewriting
             applies to compiled code).</td>
@@ -1869,7 +1869,7 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
 
     <!-- 13. RUNTIME OPTIONS, SYS(5001..5092) & FOXP_CONFIG() -->
     <section class="doc-card" id="runtime-sys">
-      <h3>13. Runtime Switches, Precision Math, <code>SYS(5001..5125)</code> &amp; <code>FOXP_CONFIG()</code></h3>
+      <h3>13. Runtime Switches, Precision Math, <code>SYS(5001..5126)</code> &amp; <code>FOXP_CONFIG()</code></h3>
       <p>FoxPlus provides exact decimal math wrappers (<code class="inline">FOXP_ROUND()</code>, <code
           class="inline">FOXP_INT()</code>, <code class="inline">FOXP_FLOOR()</code>, <code
           class="inline">FOXP_CEIL()</code>, <code class="inline">FOXP_DIV()</code>, <code
@@ -1880,7 +1880,7 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
           class="inline">SYS(1104)</code> working-set flushing, companion index attachment, optional <code
           class="inline">BUILD EXE</code> LAA/manifest embedding, transparent AutoUseX &gt;4 GB routing (<code
           class="inline">SYS(5088)</code>/<code class="inline">SYS(5089)</code>),
-        and a complete non-overlapping <code class="inline">SYS(5001..5125)</code> namespace paired with readable <code
+        and a complete non-overlapping <code class="inline">SYS(5001..5126)</code> namespace paired with readable <code
           class="inline">FOXP_CONFIG("key" [, val])</code> keys (plus <code
           class="inline">FOXP_SYS(nCode [, val])</code>).
         <b>Sample:</b> <code class="inline">samples\13_runtime_sys5xxx_and_math.prg</code>
@@ -1924,7 +1924,7 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
         Clipboard Retries : 10
         Table Open Retries : 8
         AutoUseX Mode/MB : 0 3994</div>
-      <h4 style="margin-top:22px;margin-bottom:8px;color:#0f172a;">Complete <code class="inline">SYS(5001..5125)</code>
+      <h4 style="margin-top:22px;margin-bottom:8px;color:#0f172a;">Complete <code class="inline">SYS(5001..5126)</code>
         &amp; <code class="inline">FOXP_CONFIG()</code> Reference Catalog</h4>
       <table class="api-tbl">
         <tr>
@@ -2360,6 +2360,12 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
           <td><code class="inline">1</code></td>
           <td><code class="inline">1</code>=with SQL Server Native Client 11 and ODBC Driver 17/18, <code class="inline">VARCHAR(MAX)</code> and <code class="inline">NVARCHAR(MAX)</code> columns arrive as Memo and <code class="inline">VARBINARY(MAX)</code> as Blob (VFP otherwise makes an empty C(0) field and the data is lost). Load FoxPlus before the first SQL connection of the VFP session; if VFP already used ODBC before FoxPlus was loaded, restart VFP.</td>
         </tr>
+        <tr>
+          <td><code class="inline">SYS(5126)</code> · SFTP strict host key</td>
+          <td><code class="inline">"sftpstricthostkey"</code></td>
+          <td><code class="inline">0</code></td>
+          <td><code class="inline">1</code>=<code class="inline">SFTP_CONNECT</code> accepts only servers already listed in <code class="inline">known_hosts</code>. <code class="inline">0</code>=a new server's key is saved on first contact; a changed key is always refused.</td>
+        </tr>
       </table>
     </section>
 
@@ -2516,7 +2522,9 @@ SET PROTECTION ON                &amp;&amp; Re-locks IAT PAGE_READONLY &amp; aut
 
 * 5) Verify Digital Signature &amp; Integrity (verifies both Authenticode &amp; detached .p7s):
 ? SIGN_VERIFY("D:\Release\MyApp.exe")
- ? SIGN_VERIFY("D:\Data\ledger.dbf")</pre>
+ ? SIGN_VERIFY("D:\Data\ledger.dbf")
+* A trusted Authenticode signature is also checked for revocation (may contact the CA):
+* "revocation": "good", "revoked" (status REVOKED, ok=false), "unknown" (offline) or "not_checked"</pre>
       </div>
       <div class="out-box"><span class="out-label">Output</span>
         [{"subject":"My Company Name","issuer":"DigiCert Assured ID Code Signing
@@ -2675,7 +2683,7 @@ DBX_CLOSE(lnDb)</pre>
         x64) without needing 32-bit DSNs (<code class="inline">ODBCX_DRIVERS</code>, <code
           class="inline">ODBCX_CONNECT</code>, <code class="inline">ODBCX_EXEC</code>, <code
           class="inline">ODBCX_QUERYJSON</code>, <code class="inline">ODBCX_TOCURSOR</code>, <code
-          class="inline">ODBCX_DISCONNECT</code>). <b>Sample:</b> <code
+          class="inline">ODBCX_DISCONNECT</code>). If the server reports an error while rows are being read, <code class="inline">ODBCX_TOCURSOR</code> returns <code class="inline">-1</code> and <code class="inline">MEMX_LASTERROR()</code> holds the server's message; the cursor then holds only the rows read before the error. <b>Sample:</b> <code
           class="inline">samples\19_sidecar_64bit_odbc.prg</code></p>
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
@@ -2977,7 +2985,9 @@ ELSE
 ENDIF
 
 * SFTP (SSH port 22, password or private key file):
-lnSftp = SFTP_CONNECT("sftp.example.com", "user", "C:\Keys\id_ed25519")</pre>
+lnSftp = SFTP_CONNECT("sftp.example.com", "user", "C:\Keys\id_ed25519")
+* A new server's key is saved on first contact and a changed key is refused (OpenSSH accept-new).
+* SYS(5126, 1): accept only servers already in known_hosts.</pre>
       </div>
     </section>
 
@@ -3253,7 +3263,7 @@ DO samples\29_create_4gb_dbf_and_large_fpt.prg WITH .F., llOk, lcOut, "D:\BigTes
         <tr>
           <td><code class="inline">XLSX_IMPORT</code></td>
           <td><code class="inline">(cXlsxFile, cCursorAlias [, vSheet [, lHeaders]])</code> &rarr; Imported rows or
-            <code class="inline">-1</code>
+            <code class="inline">-1</code>. Cells formatted as dates arrive as <code class="inline">YYYY-MM-DD</code>, date-times as <code class="inline">YYYY-MM-DDThh:mm:ss</code> (use <code class="inline">EVALUATE("{^" + x + "}")</code> to get a VFP date). Durations such as <code class="inline">[h]:mm</code> stay numbers.
           </td>
         </tr>
         <tr>
@@ -3672,7 +3682,7 @@ lcFiles = DLG_OPENFILE("Select Files", "FoxPro PRG|*.prg|All Files|*.*", "sample
         <tr>
           <td><code class="inline">WATCH_POLL</code></td>
           <td><code class="inline">(hWatch)</code> &rarr; JSON array <code class="inline">[{action, file}]</code>
-            (non-blocking drain)</td>
+            (non-blocking drain). Up to 100,000 events wait between polls. If more arrive, or Windows itself loses events, one <code class="inline">"OVERFLOW"</code> event is reported: rescan the folder.</td>
         </tr>
         <tr>
           <td><code class="inline">WATCH_STOP</code></td>
@@ -3939,7 +3949,7 @@ lcOtp = TOTP_CODE(lcSec)
         <tr>
           <td><code class="inline">HTTPSRV_POLL / RESPOND</code></td>
           <td><code class="inline">HTTPSRV_POLL(hSrv [, nTimeoutMs])</code> &rarr; JSON request; <code
-              class="inline">HTTPSRV_RESPOND(nReqId, nStatus, cBody [, cType [, cHdrs]])</code></td>
+              class="inline">HTTPSRV_RESPOND(nReqId, nStatus, cBody [, cType [, cHdrs]])</code>. Request bodies up to 16 MB; larger ones get <code class="inline">413 Payload Too Large</code>, and an incomplete body gets <code class="inline">400</code>, without reaching your code.</td>
         </tr>
       </table>
       <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>

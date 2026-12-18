@@ -494,7 +494,7 @@ Reads and writes `.xlsx` and `.csv` files. Microsoft Office is not needed.
 | Function | What it does |
 | :--- | :--- |
 | `XLSX_EXPORT(cAlias, cFile [, cSheet [, lHeaders]])` | Save a table or cursor as Excel |
-| `XLSX_IMPORT(cFile, cCursor [, vSheet [, lHeaders]])` | Read a sheet into a cursor |
+| `XLSX_IMPORT(cFile, cCursor [, vSheet [, lHeaders]])` | Read a sheet into a cursor. Dates arrive as `YYYY-MM-DD`, date-times as `YYYY-MM-DDThh:mm:ss` |
 | `XLSX_SHEETS(cFile)` | Sheet names |
 | `XLSX_READJSON(cFile [, vSheet [, lHeaders]])` | Read a sheet as JSON |
 | `CSV_EXPORT(cAlias, cFile [, cDelim [, lHeaders [, lBom]]])` | Save as CSV |
@@ -813,7 +813,7 @@ Sign programs (`.exe`, `.dll`, `.fll`, `.ocx`, `.msi`, `.cab`, `.ps1`) with a ce
 | Function | What it does |
 | :--- | :--- |
 | `SIGN_FILE(cFile, cCert [, cPwdOrStore [, cTimestampUrl [, cHash [, cDescription]]]])` | Sign. `cCert` is a `.pfx` file, thumbprint, company name or `"AUTO"` |
-| `SIGN_VERIFY(cFile [, lRequireTrusted])` | Check a signature |
+| `SIGN_VERIFY(cFile [, lRequireTrusted])` | Check a signature; a trusted one is also checked for revocation (`"revocation"` field) |
 | `CERT_LIST([cStore [, cLocation [, lCodeSignOnly]]])` | List certificates |
 | `CERT_CREATE_SELFSIGNED(cName [, cPfxFile [, cPassword [, lAddToStore]]])`, `CERT_DELETE(cThumbprint)` | Create or delete a test certificate |
 
@@ -1098,7 +1098,7 @@ WATCH_STOP(hWatch)
 | Function | What it does |
 | :--- | :--- |
 | `WATCH_START(cFolder [, lSubfolders [, nFilter]])` | Start watching |
-| `WATCH_POLL(h)` | Changes since the last call |
+| `WATCH_POLL(h)` | Changes since the last call; an `OVERFLOW` event means some were lost, so rescan the folder |
 | `WATCH_STOP([h])` | Stop one or all |
 
 Poll often. If a very large number of files change at once, some events can be missed, so check the folder as well when every file matters.
@@ -1190,6 +1190,7 @@ FOXP_CONFIG("maxStringBytes", 268435456)     && same thing, by name
 | `SYS(5123)` | `"fastDefaults"` | `0` | Sets `SYS(3055, 2040)` and `SET ODOMETER TO 1000` |
 | `SYS(5124)` | `"strictFullPath"` | `0` | Kept for compatibility; has no effect (VFP 9 SP2 already gives error 1 for a missing full path) |
 | `SYS(5125)` | `"sqlMaxFix"` | `1` | SQL Server `VARCHAR(MAX)`/`NVARCHAR(MAX)` arrive as Memo and `VARBINARY(MAX)` as Blob with Native Client 11 and ODBC Driver 17/18, instead of an empty C(0) field. Load FoxPlus before the first SQL connection |
+| `SYS(5126)` | `"sftpStrictHostKey"` | `0` | `1` = `SFTP_CONNECT` accepts only servers already in `known_hosts`. `0` = a new server's key is saved on first contact; a changed key is always refused |
 
 </details>
 
