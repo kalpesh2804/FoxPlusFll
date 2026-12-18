@@ -1223,7 +1223,7 @@ SET DBF ENCRYPTION OFF
         <tr>
           <td><code class="inline">FOXP_SYS(nCode [, vVal])</code> / <code
               class="inline">FOXP_CONFIG(cKey [, vVal])</code></td>
-          <td>Programmatic equivalents of <code class="inline">SYS(5001..5096)</code> using numeric codes or readable
+          <td>Programmatic equivalents of <code class="inline">SYS(5001..5125)</code> using numeric codes or readable
             string keys. Use <code class="inline">FOXP_SYS()</code> inside <code class="inline">EVALUATE()</code>
             (compile-time <code class="inline">SYS(5xxx)</code> / <code class="inline">SET("UNICODE")</code> rewriting
             applies to compiled code).</td>
@@ -1869,7 +1869,7 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
 
     <!-- 13. RUNTIME OPTIONS, SYS(5001..5092) & FOXP_CONFIG() -->
     <section class="doc-card" id="runtime-sys">
-      <h3>13. Runtime Switches, Precision Math, <code>SYS(5001..5092)</code> &amp; <code>FOXP_CONFIG()</code></h3>
+      <h3>13. Runtime Switches, Precision Math, <code>SYS(5001..5125)</code> &amp; <code>FOXP_CONFIG()</code></h3>
       <p>FoxPlus provides exact decimal math wrappers (<code class="inline">FOXP_ROUND()</code>, <code
           class="inline">FOXP_INT()</code>, <code class="inline">FOXP_FLOOR()</code>, <code
           class="inline">FOXP_CEIL()</code>, <code class="inline">FOXP_DIV()</code>, <code
@@ -1880,7 +1880,7 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
           class="inline">SYS(1104)</code> working-set flushing, companion index attachment, optional <code
           class="inline">BUILD EXE</code> LAA/manifest embedding, transparent AutoUseX &gt;4 GB routing (<code
           class="inline">SYS(5088)</code>/<code class="inline">SYS(5089)</code>),
-        and a complete non-overlapping <code class="inline">SYS(5001..5092)</code> namespace paired with readable <code
+        and a complete non-overlapping <code class="inline">SYS(5001..5125)</code> namespace paired with readable <code
           class="inline">FOXP_CONFIG("key" [, val])</code> keys (plus <code
           class="inline">FOXP_SYS(nCode [, val])</code>).
         <b>Sample:</b> <code class="inline">samples\13_runtime_sys5xxx_and_math.prg</code>
@@ -1924,7 +1924,7 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
         Clipboard Retries : 10
         Table Open Retries : 8
         AutoUseX Mode/MB : 0 3994</div>
-      <h4 style="margin-top:22px;margin-bottom:8px;color:#0f172a;">Complete <code class="inline">SYS(5001..5092)</code>
+      <h4 style="margin-top:22px;margin-bottom:8px;color:#0f172a;">Complete <code class="inline">SYS(5001..5125)</code>
         &amp; <code class="inline">FOXP_CONFIG()</code> Reference Catalog</h4>
       <table class="api-tbl">
         <tr>
@@ -2191,6 +2191,174 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
           <td><code class="inline">"dbfxscanreadonly"</code></td>
           <td><code class="inline">0</code></td>
           <td>Opt-in speed-up for <code class="inline">SCAN</code> on DBFX tables (<code class="inline">1</code>=ON, <code class="inline">0</code>=OFF default). Before loading each new batch of rows, FoxPlus normally checks the previous batch for changes made directly in the VFP cursor. With <code class="inline">1</code> that check is skipped. Changes made with FoxPlus-routed commands such as <code class="inline">REPLACE</code> and <code class="inline">DELETE</code> in code compiled with routing on are still saved. <b>Changes made any other way inside the loop (form controls, code compiled without routing) are lost.</b> Turn it on only around loops that do not do that, and back off afterwards.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5097)</code> · Default SELECT cursor mode</td>
+          <td><code class="inline">"selectcursormode"</code></td>
+          <td><code class="inline">0</code></td>
+          <td>Compile-time default for native <code class="inline">SELECT ... INTO CURSOR</code> statements that omit <code class="inline">NOFILTER</code>/<code class="inline">READWRITE</code>: <code class="inline">0</code>=standard VFP, <code class="inline">1</code>=auto-append <code class="inline">NOFILTER</code>, <code class="inline">2</code>=auto-append <code class="inline">READWRITE</code>.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5098)</code> · Long <code class="inline">GETENV()</code></td>
+          <td><code class="inline">"longgetenv"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=native <code class="inline">GETENV()</code> returns full unlimited-length UTF-8 values (&gt;255 chars, e.g. long <code class="inline">PATH</code>); <code class="inline">0</code>=truncate at VFP's 255-char limit. Also note <code class="inline">FGETS()</code> automatically supports lines &gt;8,192 bytes up to <code class="inline">SYS(5021)</code>, and <code class="inline">FOXP_STRCMP(c1, c2 [, lIgnoreCase])</code> compares &gt;16 MB strings directly in C++.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5099)</code> · Custom <code class="inline">QUIT</code> routine</td>
+          <td><code class="inline">"onquit"</code></td>
+          <td><code class="inline">""</code></td>
+          <td>Optional VFP command string (e.g. <code class="inline">"DO cleanup"</code>) executed automatically before <code class="inline">QUIT</code> terminates the application (re-entrancy guarded).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5100)</code>, <code class="inline">SYS(5101)</code> · Preview toolbar buttons</td>
+          <td><code class="inline">"previewprintbtn"</code>, <code class="inline">"previewclosebtn"</code></td>
+          <td><code class="inline">1 / 1</code></td>
+          <td>Enable (<code class="inline">1</code>) or disable (<code class="inline">0</code>) the individual <b>Print</b> (<code class="inline">SYS(5100)</code>) and <b>Close</b> (<code class="inline">SYS(5101)</code>) buttons on the VFP Print Preview toolbar.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5102)</code> · Auto message pump interval</td>
+          <td><code class="inline">"automsgpumpms"</code></td>
+          <td><code class="inline">0</code></td>
+          <td>Automatic Windows message pumping interval in milliseconds (<code class="inline">0</code>=off, <code class="inline">10..60000</code> ms) during long file/table I/O loops to prevent Windows "Not Responding" freezes.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5103)</code> · Long/Unicode <code class="inline">FULLPATH()</code></td>
+          <td><code class="inline">"longfullpath"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=<code class="inline">FULLPATH()</code> resolves paths over 250 characters and UTF-8 Unicode paths via Win32 <code class="inline">GetFullPathNameW</code> while preserving native VFP behavior for short ASCII paths.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5104)</code> · <code class="inline">SET LIBRARY</code> to PRG</td>
+          <td><code class="inline">"setlibprg"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=automatically redirects <code class="inline">SET LIBRARY TO &lt;file&gt;.prg [ADDITIVE]</code> to <code class="inline">SET PROCEDURE TO &lt;file&gt;.prg [ADDITIVE]</code> at compile time.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5105)</code> · Process temp folder</td>
+          <td><code class="inline">"temppath"</code></td>
+          <td>OS <code class="inline">TEMP</code></td>
+          <td>Gets or overrides the process <code class="inline">TEMP</code>/<code class="inline">TMP</code> directory at runtime (automatically creating missing folders).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5106)</code> · Auto-create parent folders</td>
+          <td><code class="inline">"autocreatedir"</code></td>
+          <td><code class="inline">0</code></td>
+          <td><code class="inline">1</code>=automatically creates missing parent directories when creating new files/tables (<code class="inline">CREATE TABLE</code>, <code class="inline">COPY TO</code>, <code class="inline">STRTOFILE()</code>) if <code class="inline">ERROR_PATH_NOT_FOUND</code> occurs.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5107)</code> · Auto CLEAR PROGRAM on CD</td>
+          <td><code class="inline">"clearprogoncd"</code></td>
+          <td><code class="inline">0</code></td>
+          <td><code class="inline">1</code>=automatically executes <code class="inline">CLEAR PROGRAM</code> after <code class="inline">CD</code>/<code class="inline">CHDIR</code>/<code class="inline">SET DEFAULT TO</code> so cached FXP files in the old folder are flushed.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5108)</code> · 64-bit &amp; Unicode ADIR()</td>
+          <td><code class="inline">"largeadir"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=<code class="inline">ADIR()</code> uses Win32 wide APIs with 64-bit file sizes (fixing VFP's 2 GB overflow) and Unicode/long path support.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5109)</code> · GETWORDNUM/COUNT CR delimiter</td>
+          <td><code class="inline">"getworddelim"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=includes <code class="inline">CHR(13)</code> in default delimiters for <code class="inline">GETWORDNUM()</code> and <code class="inline">GETWORDCOUNT()</code> (space, tab, CR, LF).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5110)</code> · TEXT TO auto-PRIVATE</td>
+          <td><code class="inline">"texttoprivate"</code></td>
+          <td><code class="inline">0</code></td>
+          <td><code class="inline">1</code>=automatically declares a <code class="inline">PRIVATE</code> variable for <code class="inline">TEXT TO &lt;var&gt;</code> (skipping <code class="inline">LOCAL</code> vars and <code class="inline">ADDITIVE</code>).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5111)</code> · COPY FILE preserves case</td>
+          <td><code class="inline">"copyfilecase"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=<code class="inline">COPY FILE</code> uses Win32 <code class="inline">CopyFileW</code> so destination filenames preserve exact case instead of being forced lowercase.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5112)</code> · Fast/safe STRCONV()</td>
+          <td><code class="inline">"faststrconv"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=<code class="inline">STRCONV()</code> handles UTF-8/UTF-16/Base64/Hex modes (<code class="inline">5, 6, 9–16</code>) in native C++ without 16 MB truncation or decode crashes.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5113)</code> · DBCS-safe RATC() / LEFTC()</td>
+          <td><code class="inline">"safedbcs"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=<code class="inline">RATC()</code> and <code class="inline">LEFTC()</code> use DBCS-boundary-safe scanning and safely handle negative/out-of-range lengths.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5114)</code> · SELECT … UNION BLOCKSIZE 1</td>
+          <td><code class="inline">"unionblocksize"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=runs <code class="inline">SELECT … UNION</code> with <code class="inline">SET BLOCKSIZE TO 1</code> and restores the previous blocksize, preventing Error 41 memo corruption.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5115)</code> · Scalar MAX()/MIN() in SQL</td>
+          <td><code class="inline">"sqlminmax"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=rewrites 2+-argument <code class="inline">MAX(a,b,...)</code> and <code class="inline">MIN(a,b,...)</code> inside SQL <code class="inline">SELECT</code> to scalar <code class="inline">FOXP_MAX()</code>/<code class="inline">FOXP_MIN()</code> while preserving 1-arg SQL aggregates.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5116)</code> · REPLACE &gt;127 fields</td>
+          <td><code class="inline">"replace127"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=automatically splits <code class="inline">REPLACE</code> statements with more than 120 fields into chunked <code class="inline">FOXP_MULTIREPLACE()</code> calls.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5117)</code> · FOPEN()/FCREATE() never handle 0</td>
+          <td><code class="inline">"nohandle0"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=ensures <code class="inline">FOPEN()</code> and <code class="inline">FCREATE()</code> never return file handle <code class="inline">0</code> (reserving handle 0 on <code class="inline">NUL</code> if needed).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5118)</code> · Safe SYS(2017) memo CRC32</td>
+          <td><code class="inline">"safesys2017"</code></td>
+          <td><code class="inline">0</code></td>
+          <td><code class="inline">1</code>=computes <code class="inline">SYS(2017)</code> record CRC32 in C++ (including memo fields when flag bit 1 is set) without crashing. The values differ from VFP's own <code class="inline">SYS(2017)</code>, so do not turn it on if you compare against checksums stored earlier. <code class="inline">0</code>=VFP's own <code class="inline">SYS(2017)</code>.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5119)</code> · Safe SYS(2901) validation</td>
+          <td><code class="inline">"safesys2901"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=a value outside 0..65535 raises error 11 (Function argument value, type, or count is invalid) instead of crashing VFP. Valid values are passed to VFP unchanged.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5120)</code> · Long SET("FILTER")</td>
+          <td><code class="inline">"longsetfn"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=routes <code class="inline">SET("FILTER")</code> through <code class="inline">FILTER()</code> to avoid Error 18 when over 255 characters. <code class="inline">SET("KEY")</code> is left alone: it returns the SET KEY range, not the index expression.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5121)</code> · Fix SYS(2001)</td>
+          <td><code class="inline">"fixsys2001"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=fixes <code class="inline">SYS(2001,"INDEX")</code> and <code class="inline">SYS(2001,"FILTER")</code> to return accurate, full-length results.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5122)</code> · 64-bit DIR listing</td>
+          <td><code class="inline">"largedir"</code></td>
+          <td><code class="inline">0</code></td>
+          <td><code class="inline">1</code>=<code class="inline">DIR</code> displays exact 64-bit file sizes for files over 2 GB, in FoxPlus's own listing format. <code class="inline">0</code>=VFP's own <code class="inline">DIR</code>.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5123)</code> · Fast SYS(3055) &amp; ODOMETER defaults</td>
+          <td><code class="inline">"fastdefaults"</code></td>
+          <td><code class="inline">0</code></td>
+          <td><code class="inline">1</code>=sets <code class="inline">SYS(3055, 2040)</code> and <code class="inline">SET ODOMETER TO 1000</code> (<code class="inline">0</code> restores <code class="inline">320</code> and <code class="inline">100</code>).</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5124)</code> · Strict full-path open</td>
+          <td><code class="inline">"strictfullpath"</code></td>
+          <td><code class="inline">0</code></td>
+          <td>Kept for compatibility; has no effect. VFP 9 SP2 already reports error 1 when an explicit full path does not exist, and blocking the fallback by timing also refused valid opens.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5125)</code> · SQL Server (MAX) columns</td>
+          <td><code class="inline">"sqlmaxfix"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=with SQL Server Native Client 11 and ODBC Driver 17/18, <code class="inline">VARCHAR(MAX)</code> and <code class="inline">NVARCHAR(MAX)</code> columns arrive as Memo and <code class="inline">VARBINARY(MAX)</code> as Blob (VFP otherwise makes an empty C(0) field and the data is lost). Load FoxPlus before the first SQL connection of the VFP session; if VFP already used ODBC before FoxPlus was loaded, restart VFP.</td>
         </tr>
       </table>
     </section>

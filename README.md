@@ -255,7 +255,7 @@ SYS(5088, 2)
 
 When a table's `.DBF` or `.FPT` then reaches **3994 MB** (3.9 GB), FoxPlus routes your normal commands to the 64-bit engine. Smaller tables stay with native VFP. Your code must be compiled while `FoxPlus.fll` is loaded.
 
-While automatic routing is off, a native table stops growing at 4 GB with error 1103. A table that is already over 4 GB cannot be opened with plain `USE` (error 1103); open it with `USEX`.
+While automatic routing is off, a native table stops growing at 4 GB: `APPEND` stops with VFP's error 1190 (exclusive) or 1105 (shared), and the table stays readable. A table that is already over 4 GB cannot be opened with plain `USE`; VFP shows "File is over 4 GB. To handle >4 GB files, enable it: SYS(5088, 1)". Turn on `SYS(5088, 1)`, or open it with `USEX`.
 
 | Group | Supported commands |
 | :--- | :--- |
@@ -279,6 +279,8 @@ While automatic routing is off, a native table stops growing at 4 GB with error 
 | `SYS(5089, nMB)` | Size at which routing starts (default 3994) |
 
 ### 2. Direct: commands ending in X
+
+Like `USE`, `USEX` opens a table **exclusively** unless you add `SHARED` (or `SET EXCLUSIVE OFF` is in effect). If the table is already open exclusively elsewhere, `USEX` stops with error 1705 "File access is denied".
 
 ```foxpro
 DBFX_CREATE("D:\Big\ledger.dbf", "id I, code C(20), amt N(12,2), note M")
@@ -1160,6 +1162,34 @@ FOXP_CONFIG("maxStringBytes", 268435456)     && same thing, by name
 | `SYS(5080)`–`SYS(5083)` | `"nameTableCount"`, `"nameFromIndex"`, `"indexFromName"`, `"exceptionTitle"` | Query / Text | Name Table Index (`NTI`) inspection and fatal exception dialog title |
 | `SYS(5084)`–`SYS(5087)` | `"catchAccessViolation"`, `"catchConsistency"`, `"catchPureCall"`, `"catchBufferOverrun"` | `1` | Top-level structured handlers for Access Violation, Internal Consistency, CRT purecall, and buffer-overrun faults |
 | `SYS(5090)`–`SYS(5092)` | `"dbfEncryption"`, `"dbfCryptFolder"`, `"dbfCryptKey"` | `0 / CurDir / ""` | Transparent AES-256-CTR runtime encryption for `.DBF`/`.FPT`/`.CDX`/`.IDX` inside project folder (`0`=OFF, `1`=ON, `2`=ALL), project folder filter (`;`-separated), and session master key |
+| `SYS(5097)` | `"selectCursorMode"` | `0` | Default `NOFILTER` (`1`) or `READWRITE` (`2`) for `SELECT ... INTO CURSOR` statements without an explicit clause |
+| `SYS(5098)` | `"longGetEnv"` | `1` | Unlimited-length UTF-8 `GETENV()` (>255 chars). Also `FGETS()` supports lines >8,192 bytes up to `SYS(5021)`, and `FOXP_STRCMP(c1, c2 [, lIgnoreCase])` compares >16 MB strings |
+| `SYS(5099)` | `"onQuit"` | `""` | Optional VFP command executed automatically before `QUIT` |
+| `SYS(5100)` / `SYS(5101)` | `"previewPrintBtn"` / `"previewCloseBtn"` | `1 / 1` | Enable (`1`) or disable (`0`) the Print and Close buttons on the Print Preview toolbar |
+| `SYS(5102)` | `"autoMsgPumpMs"` | `0` | Automatic Windows message pumping interval in ms (`10..60000`, `0`=off) during long I/O loops |
+| `SYS(5103)` | `"longFullPath"` | `1` | `FULLPATH()` support for >250-char and Unicode paths |
+| `SYS(5104)` | `"setLibPrg"` | `1` | Automatically redirect `SET LIBRARY TO <file>.prg [ADDITIVE]` to `SET PROCEDURE TO` |
+| `SYS(5105)` | `"tempPath"` | OS `TEMP` | Get or override the process `TEMP`/`TMP` directory at runtime (auto-creates folders) |
+| `SYS(5106)` | `"autoCreateDir"` | `0` | Auto-create missing parent folders when creating files/tables (`CREATE TABLE`, `COPY TO`, `STRTOFILE()`) |
+| `SYS(5107)` | `"clearProgOnCd"` | `0` | Run `CLEAR PROGRAM` automatically after `CD`, so programs from the old folder are not reused |
+| `SYS(5108)` | `"largeAdir"` | `1` | `ADIR()` reports exact sizes of files over 2 GB and Unicode names |
+| `SYS(5109)` | `"getWordDelim"` | `1` | `GETWORDNUM()`/`GETWORDCOUNT()` with custom delimiters also treat CR/LF as delimiters |
+| `SYS(5110)` | `"textToPrivate"` | `0` | `TEXT TO <var>` declares the variable PRIVATE when it is not declared |
+| `SYS(5111)` | `"copyFileCase"` | `1` | `COPY FILE` keeps the upper/lower case of the target file name |
+| `SYS(5112)` | `"fastStrConv"` | `1` | Faster, crash-safe `STRCONV()` for large strings |
+| `SYS(5113)` | `"safeDbcs"` | `1` | `LEFTC()`/`RATC()` never split a double-byte character; `LEFTC(x, 0)` returns "" |
+| `SYS(5114)` | `"unionBlockSize"` | `1` | `SELECT … UNION` with memo fields uses `SET BLOCKSIZE TO 1`, avoiding memo corruption |
+| `SYS(5115)` | `"sqlMinMax"` | `1` | `MAX(a, b)`/`MIN(a, b)` with two or more arguments work inside SQL (VFP gives error 1300) |
+| `SYS(5116)` | `"replace127"` | `1` | `REPLACE` with more than 127 fields works |
+| `SYS(5117)` | `"noHandle0"` | `1` | `FOPEN()`/`FCREATE()` never return handle 0 |
+| `SYS(5118)` | `"safeSys2017"` | `0` | `SYS(2017)` computed by FoxPlus, including memo fields. Values differ from VFP's own, so it is off by default |
+| `SYS(5119)` | `"safeSys2901"` | `1` | `SYS(2901)` outside 0..65535 gives error 11 instead of crashing |
+| `SYS(5120)` | `"longSetFn"` | `1` | `SET("FILTER")` over 255 characters works (no error 18) |
+| `SYS(5121)` | `"fixSys2001"` | `1` | `SYS(2001, "INDEX")` and `SYS(2001, "FILTER")` return the real values |
+| `SYS(5122)` | `"largeDir"` | `0` | `DIR` shows exact sizes of files over 2 GB, in FoxPlus's own listing format |
+| `SYS(5123)` | `"fastDefaults"` | `0` | Sets `SYS(3055, 2040)` and `SET ODOMETER TO 1000` |
+| `SYS(5124)` | `"strictFullPath"` | `0` | Kept for compatibility; has no effect (VFP 9 SP2 already gives error 1 for a missing full path) |
+| `SYS(5125)` | `"sqlMaxFix"` | `1` | SQL Server `VARCHAR(MAX)`/`NVARCHAR(MAX)` arrive as Memo and `VARBINARY(MAX)` as Blob with Native Client 11 and ODBC Driver 17/18, instead of an empty C(0) field. Load FoxPlus before the first SQL connection |
 
 </details>
 
@@ -1174,6 +1204,14 @@ FOXP_CONFIG("maxStringBytes", 268435456)     && same thing, by name
 - the standard VFP 9 SP2 runtime files
 
 A protected EXE has no 90-day limit. An EXE built without protection, and shipped without a licence file, runs as a trial and stops working when the trial ends.
+
+**Building a project that calls FoxPlus functions:** add `FoxPlus.fll` to the project and mark it **Excluded**. Otherwise VFP's Project Manager does not know the FoxPlus functions, and `BUILD` stops with a "Locate File: Unable to find Unknown FOXP_…" prompt for each one.
+
+```foxpro
+loProj = _VFP.ActiveProject
+loProj.Files.Add("FoxPlus.fll")
+loProj.Files("FoxPlus.fll").Exclude = .T.
+```
 
 **Developers** activate their own PC with a `foxplus.lic` file. FoxPlus looks for it in this order:
 
