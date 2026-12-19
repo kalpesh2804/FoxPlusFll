@@ -1223,7 +1223,7 @@ SET DBF ENCRYPTION OFF
         <tr>
           <td><code class="inline">FOXP_SYS(nCode [, vVal])</code> / <code
               class="inline">FOXP_CONFIG(cKey [, vVal])</code></td>
-          <td>Programmatic equivalents of <code class="inline">SYS(5001..5126)</code> using numeric codes or readable
+          <td>Programmatic equivalents of <code class="inline">SYS(5001..5129)</code> using numeric codes or readable
             string keys. Use <code class="inline">FOXP_SYS()</code> inside <code class="inline">EVALUATE()</code>
             (compile-time <code class="inline">SYS(5xxx)</code> / <code class="inline">SET("UNICODE")</code> rewriting
             applies to compiled code).</td>
@@ -1869,7 +1869,7 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
 
     <!-- 13. RUNTIME OPTIONS, SYS(5001..5092) & FOXP_CONFIG() -->
     <section class="doc-card" id="runtime-sys">
-      <h3>13. Runtime Switches, Precision Math, <code>SYS(5001..5126)</code> &amp; <code>FOXP_CONFIG()</code></h3>
+      <h3>13. Runtime Switches, Precision Math, <code>SYS(5001..5129)</code> &amp; <code>FOXP_CONFIG()</code></h3>
       <p>FoxPlus provides exact decimal math wrappers (<code class="inline">FOXP_ROUND()</code>, <code
           class="inline">FOXP_INT()</code>, <code class="inline">FOXP_FLOOR()</code>, <code
           class="inline">FOXP_CEIL()</code>, <code class="inline">FOXP_DIV()</code>, <code
@@ -1880,7 +1880,7 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
           class="inline">SYS(1104)</code> working-set flushing, companion index attachment, optional <code
           class="inline">BUILD EXE</code> LAA/manifest embedding, transparent AutoUseX &gt;4 GB routing (<code
           class="inline">SYS(5088)</code>/<code class="inline">SYS(5089)</code>),
-        and a complete non-overlapping <code class="inline">SYS(5001..5126)</code> namespace paired with readable <code
+        and a complete non-overlapping <code class="inline">SYS(5001..5129)</code> namespace paired with readable <code
           class="inline">FOXP_CONFIG("key" [, val])</code> keys (plus <code
           class="inline">FOXP_SYS(nCode [, val])</code>).
         <b>Sample:</b> <code class="inline">samples\13_runtime_sys5xxx_and_math.prg</code>
@@ -1924,7 +1924,7 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
         Clipboard Retries : 10
         Table Open Retries : 8
         AutoUseX Mode/MB : 0 3994</div>
-      <h4 style="margin-top:22px;margin-bottom:8px;color:#0f172a;">Complete <code class="inline">SYS(5001..5126)</code>
+      <h4 style="margin-top:22px;margin-bottom:8px;color:#0f172a;">Complete <code class="inline">SYS(5001..5129)</code>
         &amp; <code class="inline">FOXP_CONFIG()</code> Reference Catalog</h4>
       <table class="api-tbl">
         <tr>
@@ -2247,6 +2247,12 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
           <td><code class="inline">1</code>=automatically creates missing parent directories when creating new files/tables (<code class="inline">CREATE TABLE</code>, <code class="inline">COPY TO</code>, <code class="inline">STRTOFILE()</code>) if <code class="inline">ERROR_PATH_NOT_FOUND</code> occurs.</td>
         </tr>
         <tr>
+          <td><code class="inline">SYS(5107)</code> · Clear program cache on <code class="inline">CD</code></td>
+          <td><code class="inline">"clearprogoncd"</code></td>
+          <td><code class="inline">0</code></td>
+          <td><code class="inline">1</code>=automatically executes <code class="inline">CLEAR PROGRAM</code> after <code class="inline">CD</code> / <code class="inline">CHDIR</code> / <code class="inline">SET DEFAULT TO</code> so cached <code class="inline">.FXP</code> programs from the previous folder are flushed.</td>
+        </tr>
+        <tr>
           <td><code class="inline">SYS(5107)</code> · Auto CLEAR PROGRAM on CD</td>
           <td><code class="inline">"clearprogoncd"</code></td>
           <td><code class="inline">0</code></td>
@@ -2365,6 +2371,24 @@ SET LARGEDBF ON                &amp;&amp; or SYS(5002, 1) / FOXP_CONFIG("largeDb
           <td><code class="inline">"sftpstricthostkey"</code></td>
           <td><code class="inline">0</code></td>
           <td><code class="inline">1</code>=<code class="inline">SFTP_CONNECT</code> accepts only servers already listed in <code class="inline">known_hosts</code>. <code class="inline">0</code>=a new server's key is saved on first contact; a changed key is always refused.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5127)</code> · No program files from disk</td>
+          <td><code class="inline">"nodiskcode"</code></td>
+          <td><code class="inline">0</code></td>
+          <td><code class="inline">1</code>=a built EXE/APP (VFP runtime) never loads compiled program files (<code class="inline">.fxp</code>, <code class="inline">.spx</code>, <code class="inline">.mpx</code>, <code class="inline">.qpx</code>) from disk, only from inside the EXE/APP files. Without it, a program the EXE does not contain runs from any <code class="inline">.fxp</code> placed next to it. Reading such files as data (<code class="inline">FILETOSTR()</code>) is refused too. No effect in the VFP IDE.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5128)</code> · Page Setup with printer choice</td>
+          <td><code class="inline">"pagesetupprinter"</code></td>
+          <td><code class="inline">0</code></td>
+          <td><code class="inline">1</code>=<code class="inline">SYS(1037)</code> and VFP's Page Setup show the Print Setup dialog (printer list, Properties, paper, orientation) instead of Windows' Page Setup dialog, which has no Printer button since Windows Vista. Margins stay as they were.</td>
+        </tr>
+        <tr>
+          <td><code class="inline">SYS(5129)</code> · No shadow on selected report objects</td>
+          <td><code class="inline">"frxnocurpos"</code></td>
+          <td><code class="inline">1</code></td>
+          <td><code class="inline">1</code>=reports and labels are read with <code class="inline">CURPOS</code> = .F., so objects that were selected when the report was saved no longer print with a shadow under <code class="inline">SET REPORTBEHAVIOR 80</code>. Reports built into an EXE are fixed too. The file on disk is not changed.</td>
         </tr>
       </table>
     </section>
@@ -3028,7 +3052,7 @@ DO Install_IntelliSense.prg WITH .T.</pre>
 
     <!-- 28. DEPLOYMENT & APP-BOUND LICENSING -->
     <section class="doc-card" id="dist-protect">
-      <h3>28. Zero-VC++ End-User Deployment, License Activation &amp; <code>FoxPlus_KeyGen.exe</code>
+      <h3>28. Zero-VC++ End-User Deployment, License Activation &amp; <code>FoxPlus_LicenseGenerator.exe</code>
         (<code>LICENSE_*</code>)</h3>
       <p><b>Zero VC++ Redistributable Required:</b> Both <code class="inline">FoxPlus.fll</code> and
         <code class="inline">FoxPlus64.exe</code> are statically linked (<code class="inline">/MT</code>) and depend
@@ -3081,20 +3105,30 @@ DO Install_IntelliSense.prg WITH .T.</pre>
           <td>Used when no <code class="inline">foxplus.lic</code> is found. Every function works, but protected
             <code class="inline">BUILD EXE</code> is off.
           </td>
-          <td>Ends 90 days after <code class="inline">FoxPlus.fll</code> was built. Its functions are then locked until
-            a
-            licence is added. The limit does not apply to <code class="inline">DEV_LICENSE</code> or <code
-              class="inline">APP_BOUND</code>. <code class="inline">LICENSE_STATUS()</code> shows the end date in <code
-              class="inline">expiryUtc</code>. A
-            licence file that is expired, damaged or for another PC is refused; it does not become a trial.</td>
+          <td>Ends 90 days after FoxPlus is first used on that PC (the date is kept in the registry and in
+            <code class="inline">%ProgramData%\FoxPlus</code>). Its functions are then locked until a licence is added.
+            If a licence used on that PC has expired, deleting it does not start a new trial
+            (<code class="inline">reason</code> <code class="inline">LICENSE_EXPIRED_NO_TRIAL</code>). The limit does not apply to
+            <code class="inline">DEV_LICENSE</code> or <code class="inline">APP_BOUND</code>.
+            <code class="inline">LICENSE_STATUS()</code> shows the start in <code class="inline">trialStartUtc</code> and the end in
+            <code class="inline">expiryUtc</code>. A licence file that is expired, damaged or for another PC is refused; it does not become a trial.</td>
         </tr>
       </table>
 
       <h4 style="margin-top:18px;margin-bottom:8px;color:#0f172a;">Publisher Offline Key Issuing (<code
-          class="inline">tools\FoxPlus_KeyGen.exe</code>)</h4>
-      <p>Keep <code class="inline">tools\FoxPlus_KeyGen.exe</code> and <code
+          class="inline">tools\FoxPlus_LicenseGenerator.exe</code>)</h4>
+      <p>Keep <code class="inline">tools\FoxPlus_LicenseGenerator.exe</code> and <code
           class="inline">private_keys\FoxPlus_MasterPrivate.b64</code> strictly offline—never ship them to customers or
         evaluators.</p>
+      <p>Start <code class="inline">FoxPlus_LicenseGenerator.exe</code> without arguments (double-click) to open the licence window:
+        enter the customer's name and the code <code class="inline">LICENSE_MACHINEID()</code> shows on their PC (a second PC
+        is optional), choose the type, the number of days and whether protected EXEs may be built, and click
+        <b>Issue licence</b>. Every licence, including the complete licence file, is saved in
+        <code class="inline">FoxPlus_Licences.db</code> (SQLite) next to the private key. <b>Licences...</b> lists them in a
+        grid with search and sorting, and can save a customer's lost licence file again, copy a licence ID, mark a licence
+        as withdrawn, import licences issued earlier and export the list as CSV. The program needs no other files:
+        it uses the SQLite that is part of Windows 10 and 11. From the command line, <code class="inline">--db default</code>
+        records a licence in the same database.</p>
       <table class="api-tbl">
         <tr>
           <th>CLI Flag / Command</th>
@@ -3108,7 +3142,7 @@ DO Install_IntelliSense.prg WITH .T.</pre>
         <tr>
           <td><code class="inline">issue ... --out foxplus.lic</code></td>
           <td>Signs a JSON license payload: <code class="inline">--key</code>, <code class="inline">--owner</code>,
-            <code class="inline">--type &lt;DEV|EVAL&gt;</code>, <code class="inline">--machine &lt;*|HWID&gt;</code>,
+            <code class="inline">--type &lt;DEV|EVAL|SITE&gt;</code>, <code class="inline">--machine &lt;HWID[,HWID2]&gt;</code> (one or two PCs; <code class="inline">*</code> = any PC, only for a <code class="inline">SITE</code> licence with an end date; a licence with <code class="inline">*</code> that is not such a SITE licence is refused with <code class="inline">ANY_MACHINE_NOT_ALLOWED</code>). Every licence gets a random <code class="inline">licId</code>, shown by <code class="inline">LICENSE_STATUS()</code> and carried into every App-Bound EXE, so a leaked licence can be traced and withdrawn (<code class="inline">REVOKED</code>) in a later FoxPlus release,
             <code class="inline">--days &lt;N&gt;</code> (<code class="inline">0</code>=perpetual), <code
               class="inline">--allow-build &lt;0|1&gt;</code>, <code class="inline">--app-days &lt;N&gt;</code>,
             optional <code class="inline">--expiry-utc</code> / <code class="inline">--app-expiry-utc</code>.
@@ -3160,7 +3194,7 @@ DO Install_IntelliSense.prg WITH .T.</pre>
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
         <pre
           class="code">* Publisher machine: issue a perpetual DEV license or machine-locked EVAL license
-* FoxPlus_KeyGen.exe issue --key private_keys\FoxPlus_MasterPrivate.b64 --owner "Acme" --type DEV --machine * --days 0 --allow-build 1 --out foxplus.lic
+* FoxPlus_LicenseGenerator.exe issue --key private_keys\FoxPlus_MasterPrivate.b64 --owner "Acme" --type DEV --machine XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX --days 0 --allow-build 1 --out foxplus.lic
 
 SET LIBRARY TO FoxPlus.fll ADDITIVE
 ? LICENSE_MACHINEID()                      &amp;&amp; Send to publisher for HWID-locked keys
@@ -3249,8 +3283,10 @@ DO samples\29_create_4gb_dbf_and_large_fpt.prg WITH .F., llOk, lcOut, "D:\BigTes
         </tr>
         <tr>
           <td><code class="inline">XLSX_EXPORT</code></td>
-          <td><code class="inline">(cAlias, cOutFile [, cSheetName [, lHeaders]])</code> &rarr; Exported rows or <code
-              class="inline">-1</code></td>
+          <td><code class="inline">(cAlias, cOutFile [, cSheetName [, lHeaders [, nLongText]]])</code> &rarr; Exported rows or <code
+              class="inline">-1</code>. Text longer than Excel's 32,767-character cell limit: <code class="inline">nLongText</code>
+              <code class="inline">0</code> = cut (default), <code class="inline">1</code> = error naming the cell,
+              <code class="inline">2</code> = cut in the cell and kept in full on an extra <code class="inline">LongText</code> sheet (cell, field, Part 1, Part 2, ...)</td>
         </tr>
         <tr>
           <td><code class="inline">XLSX_SHEETS</code></td>
@@ -3280,6 +3316,7 @@ DO samples\29_create_4gb_dbf_and_large_fpt.prg WITH .F., llOk, lcOut, "D:\BigTes
       <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>
         <pre class="code">SET LIBRARY TO FoxPlus.fll ADDITIVE
 ? XLSX_EXPORT("curSmpOffice", "orders.xlsx", "Invoices", .T.)
+? XLSX_EXPORT("curSmpOffice", "notes.xlsx", "Invoices", .T., 2)   &amp;&amp; long memos kept in full on a LongText sheet
 ? XLSX_SHEETS("orders.xlsx")
 ? XLSX_READJSON("orders.xlsx", "Invoices", .T.)
 ? XLSX_IMPORT("orders.xlsx", "curXlsBack", 1, .T.)
@@ -4255,7 +4292,7 @@ ENDIF
       <div class="legal-box" style="margin-bottom:14px;">
         <strong>BETA RELEASE, NO WARRANTY &amp; NO LIABILITY FOR DATA LOSS:</strong> <code
           class="inline">FoxPlus.fll</code> is currently a <b>Beta</b> release. Without a licence file it
-        is a trial that ends <b>90 days</b> after the FLL was built; a valid licence does not expire with the build. By
+        is a trial that ends <b>90 days</b> after FoxPlus is first used on that PC; a valid licence does not expire with the build. By
         using <code class="inline">FoxPlus.fll</code>,
         <code class="inline">FoxPlus64.exe</code>, <code class="inline">FoxPlus.prg</code>, or any included sample
         script/tool,
@@ -4264,8 +4301,7 @@ ENDIF
       </div>
       <ul>
         <li><b>Beta Release &amp; 90-Day Trial:</b> Without a licence file, <code class="inline">FoxPlus.fll</code> is a
-          trial and its functions are locked <b>90 days</b> after the FLL was
-          built. With a valid licence this limit does not apply.</li>
+          trial and its functions are locked <b>90 days</b> after FoxPlus is first used on that PC. With a valid licence this limit does not apply.</li>
         <li><b>Provided &ldquo;AS IS&rdquo;:</b> This utility and all sample scripts are supplied strictly on an
           &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis, without warranties of any kind (express or implied),
           including merchantability, fitness for a particular purpose, uninterrupted operation, or error-free
