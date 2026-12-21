@@ -1,56 +1,73 @@
-================================================================================
-FoxPlus (Beta) — LEGAL DISCLAIMER, LIMITATION OF LIABILITY & PRE-PRODUCTION NOTICE
-================================================================================
+============================================================================
+FoxPlus - TERMS & CONDITIONS, LIMITATION OF LIABILITY & PRE-PRODUCTION NOTICE
+============================================================================
 
-PLEASE READ THIS NOTICE CAREFULLY BEFORE INSTALLING, LINKING, COMPILING WITH,
-OR DISTRIBUTING FoxPlus (INCLUDING FoxPlus.fll, FoxPlus64.exe, FoxPlus.prg,
-INSTALLERS, TOOLS, DOCUMENTATION, AND SAMPLE SCRIPTS).
+PLEASE READ THESE TERMS CAREFULLY BEFORE INSTALLING, LINKING, COMPILING WITH,
+OR DISTRIBUTING FoxPlus (FoxPlus.fll, FoxPlus64.exe, FoxPlus.prg, tools,
+documentation, and sample scripts). FoxPlus is developed by SamKalp Labs LLP
+("the Company"). By accepting, you (the developer) agree to the following.
 
-1. PROVIDED "AS IS" (BETA RELEASE) — NO WARRANTY
---------------------------------------------------------------------------------
-FoxPlus (Beta Version — without a licence file, FoxPlus.fll is a trial that ends
-90 days after the FLL was built) and all accompanying binaries, libraries, source snippets, and
-sample scripts are provided strictly on an "AS IS" and "AS AVAILABLE" basis,
-without
-warranties of any kind, whether express, implied, or statutory, including but
-not limited to implied warranties of merchantability, fitness for a particular
-purpose, title, accuracy, or non-infringement. No guarantee is made that
-operation will be uninterrupted, error-free, or compatible with every Visual
-FoxPro 9.0 configuration, third-party extension, OS update, or hardware setup.
+1. WARRANTY LIMITATIONS - PROVIDED "AS IS"
+FoxPlus is provided strictly on an "AS IS" and "AS AVAILABLE" basis, without
+warranties of any kind, express or implied, including implied warranties of
+merchantability, fitness for a particular purpose, title, non-infringement, or
+uninterrupted, error-free operation. FoxPlus may be offered as a beta release;
+beta builds may contain defects and are not guaranteed to be production-ready.
+The Company warrants only that it will use commercially reasonable efforts to
+correct reproducible defects reported during the supported period.
 
-2. NO RESPONSIBILITY FOR DATA LOSS OR ISSUES
---------------------------------------------------------------------------------
-To the maximum extent permitted by applicable law, the author, developer, and
-contributors shall NOT be held liable for any direct, indirect, incidental,
-special, exemplary, or consequential damages whatsoever — including, without
-limitation, loss of data, database/table/index/memo corruption (.DBF/.FPT/.CDX),
-file damage, security incidents, printing/hardware misbehavior, lost profits,
-business interruption, or application failure — arising out of or relating to
-the use of or inability to use this utility, even if advised of the possibility
-of such damages.
+2. LIMITATION OF LIABILITY (FINANCIAL CAP)
+To the maximum extent permitted by law, the Company's total aggregate liability
+arising out of or relating to FoxPlus, under any theory of liability, shall not
+exceed the total license fees actually paid by you to the Company for FoxPlus in
+the twelve (12) months preceding the event giving rise to the claim. Where
+FoxPlus is used under a free trial or beta for which no fee has been paid, that
+cap is zero.
 
-3. MANDATORY DEVELOPER TESTING & BACKUP RESPONSIBILITY
---------------------------------------------------------------------------------
-Every application developer integrating FoxPlus into their xBase
-application assumes sole responsibility for:
-  a) Thoroughly testing all features used by their application in an isolated
-     QA/staging environment before moving into production — including:
-     - Native 4 GB DBF / >4 GB USEX/DBFX tables, repairs, and multi-user LAN locks
-     - Runtime hooks (Unicode UI, MESSAGEBOX, .FRX reports, SET PROTECTION / EXE seal)
-     - Real-world third-party file interoperability (Excel .XLSX, Adobe PDF
-       reading/merging/splitting/watermarking, UTF-8 XML/JSON)
-     - Live external servers/services (SMTP TLS/OAuth2, IMAP, HTTPS/WebSocket,
-       FTP/FTPS/SFTP, ODBC/64-bit .NET)
-     - Physical hardware integration (ESC/POS thermal/ZPL printers, COM/serial
-       devices) and clean target Windows 10/11 end-user machines with antivirus
-       / Defender enabled
-  b) Maintaining verified, restorable backups of all production databases, source
-     code, and certificates prior to testing, repairing, sealing, or deployment.
+3. EXCLUSION OF CONSEQUENTIAL & INDIRECT DAMAGES
+In no event shall the Company be liable for any indirect, incidental, special,
+punitive, or consequential damages whatsoever - including loss of data;
+database/table/index/memo corruption (.DBF/.FPT/.CDX); file damage; security
+incidents; lost profits, revenue, goodwill, or anticipated savings; business
+interruption; or application failure - arising out of the use of or inability
+to use FoxPlus, even if advised of the possibility of such damages.
 
-4. ACCEPTANCE
---------------------------------------------------------------------------------
-By loading FoxPlus.fll, launching FoxPlus64.exe, running sample scripts, or
-distributing compiled applications built with FoxPlus, you acknowledge that you
-have read, understood, and accepted these terms and assume all risks associated
-with deployment in your applications.
-================================================================================
+4. BACKUP RESPONSIBILITY
+You are solely responsible for maintaining complete, current, and independently
+verified backups of all data and source code before and during any use of
+FoxPlus. The Company is not responsible for any data that is not backed up.
+
+5. MANDATORY PRE-PRODUCTION TESTING
+You assume sole responsibility for thoroughly testing every FoxPlus feature you
+use (large tables, runtime hooks, Excel/PDF compatibility, live network/mail
+servers, physical printers/COM devices, and clean target Windows machines) in a
+QA/staging environment BEFORE deploying to production.
+
+6. DATA RECOVERY POLICY
+The Company does not guarantee recovery of any lost or corrupted data. Any data
+recovery assistance, if offered, is provided on a best-effort, as-available
+basis, without warranty, and does not expand the liability cap in section 2.
+
+7. SUPPORT AGREEMENT
+Support is provided using commercially reasonable efforts via
+contact@sam-kalp.com. Any stated response targets are guidelines, not
+guaranteed resolution times, and may be limited for trial/beta users. You are
+responsible for providing a reproducible test case to receive support.
+
+8. THIRD-PARTY INTEGRATION
+FoxPlus interoperates with third-party software and systems (Visual FoxPro,
+Windows, Office/Excel, PDF tooling, ODBC drivers, mail/FTP servers, printers
+and COM devices, the .NET runtime, and others). The Company is not responsible
+for failures, incompatibilities, or changes in such third-party components, and
+such failures are excluded from any warranty or liability.
+
+9. GOVERNING LAW & JURISDICTION
+These terms are governed by and construed in accordance with the laws of
+India, without regard to conflict-of-law rules. The courts at Jamnagar,
+Gujarat, India shall have exclusive jurisdiction over any dispute arising out
+of or relating to FoxPlus or these terms.
+
+10. ACCEPTANCE (DEVELOPMENT TIME ONLY)
+This prompt appears once during FoxPlus development setup and is never
+shown to end users in compiled applications. By clicking "I Accept", your
+acceptance date & time is recorded locally and you accept these terms.

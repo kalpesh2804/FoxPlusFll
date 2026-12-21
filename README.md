@@ -1,4 +1,4 @@
-# FoxPlus 0.2.7.0 (Beta)
+# FoxPlus 0.3.0.0 (Beta)
 
 **One library file that modernises Visual FoxPro 9.** Load `FoxPlus.fll` and your existing VFP 9 application gets Unicode, tables larger than 2 GB, encryption, JSON, Excel, PDF, email, web, multi-threading, .NET, 64-bit memory and much more.
 
